@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/buttons.dart';
+import '../providers/auth_provider.dart';
+import '../widgets/auth_feedback.dart';
 import '../widgets/auth_layout.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -26,14 +29,26 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) showAuthUnavailable(context);
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final failure = await context.read<AuthProvider>().signIn(
+      _email.text,
+      _password.text,
+    );
+    if (!mounted) return;
+    showAuthFailure(context, failure);
+  }
+
+  Future<void> _signInWithGoogle() async {
+    final failure = await context.read<AuthProvider>().signInWithGoogle();
+    if (mounted) showAuthFailure(context, failure);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final validators = Validators(l10n);
+    final running = context.watch<AuthProvider>().running;
     return AuthLayout(
       title: l10n.loginTitle,
       subtitle: l10n.loginSubtitle,
@@ -73,7 +88,11 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        PrimaryButton(label: l10n.loginButton, onPressed: _submit),
+        PrimaryButton(
+          label: l10n.loginButton,
+          onPressed: running == null ? _submit : null,
+          isLoading: running == AuthAction.email,
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Text(l10n.loginOr, textAlign: TextAlign.center),
@@ -81,7 +100,8 @@ class _LoginScreenState extends State<LoginScreen> {
         SecondaryButton(
           label: l10n.loginGoogle,
           icon: Icons.account_circle_outlined,
-          onPressed: () => showAuthUnavailable(context),
+          onPressed: running == null ? _signInWithGoogle : null,
+          isLoading: running == AuthAction.google,
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -97,8 +117,9 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
         TextButton.icon(
-          onPressed: () =>
-              Navigator.of(context).pushReplacementNamed(AppRoutes.home),
+          onPressed: running == null
+              ? context.read<AuthProvider>().enterDemo
+              : null,
           icon: const Icon(Icons.explore_outlined),
           label: Text(l10n.demoEnter),
         ),

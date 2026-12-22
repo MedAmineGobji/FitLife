@@ -373,12 +373,6 @@ abstract class AppLocalizations {
   /// **'Les mots de passe ne correspondent pas.'**
   String get validationPasswordMismatch;
 
-  /// No description provided for @demoNotice.
-  ///
-  /// In fr, this message translates to:
-  /// **'La connexion sera activée à l\'étape 5. Utilisez le mode démo.'**
-  String get demoNotice;
-
   /// No description provided for @demoEnter.
   ///
   /// In fr, this message translates to:
@@ -691,6 +685,156 @@ abstract class AppLocalizations {
   /// **'Firebase non configuré'**
   String get settingsFirebaseMissing;
 
+  /// No description provided for @settingsDataCloud.
+  ///
+  /// In fr, this message translates to:
+  /// **'Synchronisées avec votre compte'**
+  String get settingsDataCloud;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get settingsSignOut;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get actionSave;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion. Vérifiez votre réseau et réessayez.'**
+  String get errorOffline;
+
+  /// No description provided for @errorPermission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès refusé. Déconnectez-vous, puis reconnectez-vous.'**
+  String get errorPermission;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une erreur est survenue. Réessayez.'**
+  String get errorUnknown;
+
+  /// No description provided for @errorLoadProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger votre profil. Réessayez.'**
+  String get errorLoadProfile;
+
+  /// No description provided for @savedOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistré sur l\'appareil. L\'envoi se fera au retour du réseau.'**
+  String get savedOffline;
+
+  /// No description provided for @authInvalidCredentials.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email ou mot de passe incorrect.'**
+  String get authInvalidCredentials;
+
+  /// No description provided for @authEmailInUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte existe déjà avec cet email.'**
+  String get authEmailInUse;
+
+  /// No description provided for @authAccountDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte est désactivé.'**
+  String get authAccountDisabled;
+
+  /// No description provided for @authOtherMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet email utilise une autre méthode de connexion.'**
+  String get authOtherMethod;
+
+  /// No description provided for @authTooManyRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de tentatives. Patientez quelques minutes.'**
+  String get authTooManyRequests;
+
+  /// No description provided for @authGoogleNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion Google n\'est pas encore configurée.'**
+  String get authGoogleNotConfigured;
+
+  /// No description provided for @authNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion n\'est pas configurée. Utilisez le mode démo.'**
+  String get authNotConfigured;
+
+  /// No description provided for @forgotSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si un compte existe pour cet email, vous allez recevoir un lien.'**
+  String get forgotSent;
+
+  /// No description provided for @validationNameTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'40 caractères maximum.'**
+  String get validationNameTooLong;
+
+  /// No description provided for @validationHeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 50 et 260 cm.'**
+  String get validationHeight;
+
+  /// No description provided for @validationWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 20 et 400 kg.'**
+  String get validationWeight;
+
+  /// No description provided for @fieldHeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille (cm)'**
+  String get fieldHeight;
+
+  /// No description provided for @fieldWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids (kg)'**
+  String get fieldWeight;
+
+  /// No description provided for @profileHeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get profileHeight;
+
+  /// No description provided for @profileWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids'**
+  String get profileWeight;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get profileEdit;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil enregistré.'**
+  String get profileSaved;
+
   /// No description provided for @settingsSaveError.
   ///
   /// In fr, this message translates to:
@@ -888,6 +1032,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Passez un bras devant la poitrine et maintenez-le avec l\'autre. Gardez l\'épaule basse, puis changez de côté.'**
   String get exerciseShoulderStretchDesc;
+
+  /// No description provided for @unitCm.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} cm'**
+  String unitCm(double value);
+
+  /// No description provided for @unitKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} kg'**
+  String unitKg(double value);
+
+  /// No description provided for @homeGreetingName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour {name}'**
+  String homeGreetingName(String name);
 
   /// No description provided for @homeWeekProgress.
   ///

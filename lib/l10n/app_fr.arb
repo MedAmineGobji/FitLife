@@ -46,7 +46,6 @@
   "validationPasswordRequired": "Le mot de passe est requis.",
   "validationPasswordWeak": "8 caractères minimum, avec une lettre et un chiffre.",
   "validationPasswordMismatch": "Les mots de passe ne correspondent pas.",
-  "demoNotice": "La connexion sera activée à l'étape 5. Utilisez le mode démo.",
   "demoEnter": "Explorer en mode démo",
   "demoLeave": "Quitter le mode démo",
   "demoUser": "Invité",
@@ -99,6 +98,31 @@
   "settingsDataLocal": "Enregistrées sur cet appareil",
   "settingsFirebaseReady": "Firebase configuré",
   "settingsFirebaseMissing": "Firebase non configuré",
+  "settingsDataCloud": "Synchronisées avec votre compte",
+  "settingsSignOut": "Se déconnecter",
+  "actionSave": "Enregistrer",
+  "errorOffline": "Pas de connexion. Vérifiez votre réseau et réessayez.",
+  "errorPermission": "Accès refusé. Déconnectez-vous, puis reconnectez-vous.",
+  "errorUnknown": "Une erreur est survenue. Réessayez.",
+  "errorLoadProfile": "Impossible de charger votre profil. Réessayez.",
+  "savedOffline": "Enregistré sur l'appareil. L'envoi se fera au retour du réseau.",
+  "authInvalidCredentials": "Email ou mot de passe incorrect.",
+  "authEmailInUse": "Un compte existe déjà avec cet email.",
+  "authAccountDisabled": "Ce compte est désactivé.",
+  "authOtherMethod": "Cet email utilise une autre méthode de connexion.",
+  "authTooManyRequests": "Trop de tentatives. Patientez quelques minutes.",
+  "authGoogleNotConfigured": "La connexion Google n'est pas encore configurée.",
+  "authNotConfigured": "La connexion n'est pas configurée. Utilisez le mode démo.",
+  "forgotSent": "Si un compte existe pour cet email, vous allez recevoir un lien.",
+  "validationNameTooLong": "40 caractères maximum.",
+  "validationHeight": "Entre 50 et 260 cm.",
+  "validationWeight": "Entre 20 et 400 kg.",
+  "fieldHeight": "Taille (cm)",
+  "fieldWeight": "Poids (kg)",
+  "profileHeight": "Taille",
+  "profileWeight": "Poids",
+  "profileEdit": "Modifier le profil",
+  "profileSaved": "Profil enregistré.",
   "settingsSaveError": "Le réglage n'a pas pu être enregistré.",
   "muscleChest": "Pectoraux",
   "muscleTriceps": "Triceps",
@@ -132,6 +156,32 @@
   "exerciseHamstringStretchDesc": "Assis, une jambe tendue, penchez-vous vers l'avant sans arrondir le dos. Maintenez sans à-coups, puis changez de jambe.",
   "exerciseShoulderStretch": "Étirement des épaules",
   "exerciseShoulderStretchDesc": "Passez un bras devant la poitrine et maintenez-le avec l'autre. Gardez l'épaule basse, puis changez de côté.",
+  "unitCm": "{value} cm",
+  "@unitCm": {
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "unitKg": "{value} kg",
+  "@unitKg": {
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "homeGreetingName": "Bonjour {name}",
+  "@homeGreetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeWeekProgress": "{done} / {goal} séances",
   "@homeWeekProgress": {
     "placeholders": {

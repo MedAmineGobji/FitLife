@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
-import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../data/data_source.dart';
+import '../../auth/providers/auth_provider.dart';
+import '../../auth/widgets/auth_feedback.dart';
 import '../providers/locale_provider.dart';
 import '../providers/theme_provider.dart';
 
@@ -25,6 +26,8 @@ class SettingsScreen extends StatelessWidget {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final theme = context.watch<ThemeProvider>();
+    final auth = context.watch<AuthProvider>();
+    final signedIn = auth.user != null;
     final currentLanguage = Localizations.localeOf(context).languageCode;
 
     Future<void> save(Future<bool> Function() write) async {
@@ -110,7 +113,9 @@ class SettingsScreen extends StatelessWidget {
           Card(
             child: ListTile(
               leading: Icon(Icons.storage_rounded, color: scheme.primary),
-              title: Text(l10n.settingsDataLocal),
+              title: Text(
+                signedIn ? l10n.settingsDataCloud : l10n.settingsDataLocal,
+              ),
               subtitle: Text(
                 context.read<AppData>().isFirebaseReady
                     ? l10n.settingsFirebaseReady
@@ -120,11 +125,13 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           SecondaryButton(
-            label: l10n.demoLeave,
+            label: signedIn ? l10n.settingsSignOut : l10n.demoLeave,
             icon: Icons.logout_rounded,
-            onPressed: () =>
-                Navigator.of(context)
-                    .pushNamedAndRemoveUntil(AppRoutes.login, (_) => false),
+            isLoading: auth.running == AuthAction.signOut,
+            onPressed: () async {
+              final failure = await auth.signOut();
+              if (context.mounted) showAuthFailure(context, failure);
+            },
           ),
         ],
       ),

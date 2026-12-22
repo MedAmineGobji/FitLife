@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/buttons.dart';
+import '../providers/auth_provider.dart';
+import '../widgets/auth_feedback.dart';
 import '../widgets/auth_layout.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -29,14 +32,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) showAuthUnavailable(context);
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    final failure = await context.read<AuthProvider>().register(
+      _name.text,
+      _email.text,
+      _password.text,
+    );
+    if (!mounted) return;
+    showAuthFailure(context, failure);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final validators = Validators(l10n);
+    final running = context.watch<AuthProvider>().running;
     return AuthLayout(
       title: l10n.registerTitle,
       subtitle: l10n.registerSubtitle,
@@ -86,7 +97,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
         ),
         const SizedBox(height: 24),
-        PrimaryButton(label: l10n.registerButton, onPressed: _submit),
+        PrimaryButton(
+          label: l10n.registerButton,
+          onPressed: _submit,
+          isLoading: running != null,
+        ),
         const SizedBox(height: 12),
         Wrap(
           alignment: WrapAlignment.center,

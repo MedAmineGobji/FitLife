@@ -7,6 +7,7 @@ import '../../features/goals/screens/goals_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
 import '../../features/nutrition/screens/nutrition_screen.dart';
+import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/progress/screens/progress_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
@@ -39,6 +40,7 @@ abstract final class AppRouter {
       AppRoutes.workoutSummary => const WorkoutSummaryScreen(),
       AppRoutes.goals => const GoalsScreen(),
       AppRoutes.nutrition => const NutritionScreen(),
+      AppRoutes.editProfile => const EditProfileScreen(),
       AppRoutes.settings => const SettingsScreen(),
       AppRoutes.notifications => const NotificationsScreen(),
       _ => const NotFoundScreen(),

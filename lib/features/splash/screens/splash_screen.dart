@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/widgets/fitlife_logo.dart';
+import '../../auth/providers/auth_provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,6 +18,8 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   bool _visible = false;
   Timer? _timer;
+  bool _elapsed = false;
+  bool _left = false;
 
   @override
   void initState() {
@@ -23,10 +27,32 @@ class _SplashScreenState extends State<SplashScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) setState(() => _visible = true);
     });
-    // Le contrôle de session Firebase remplacera cette redirection (étape 5).
     _timer = Timer(const Duration(milliseconds: 1800), () {
-      Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+      _elapsed = true;
+      _leaveWhenReady();
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.watch<AuthProvider>();
+    _leaveWhenReady();
+  }
+
+  /// Attend la fin de l'animation et la réponse de Firebase sur la session.
+  void _leaveWhenReady() {
+    final session = context.read<AuthProvider>().session;
+    if (_left || !_elapsed || session is SessionUnknown) return;
+    _left = true;
+    final route = session is SessionSignedOut
+        ? AppRoutes.login
+        : AppRoutes.home;
+    WidgetsBinding.instance
+      ..addPostFrameCallback((_) {
+        if (mounted) Navigator.of(context).pushReplacementNamed(route);
+      })
+      ..ensureVisualUpdate();
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,7 +10,9 @@ import 'models/device_token.dart';
 import 'models/goal.dart';
 import 'models/nutrition_entry.dart';
 import 'models/workout.dart';
+import 'repositories/auth_repository.dart';
 import 'repositories/exercise_repository.dart';
+import 'repositories/firebase_auth_repository.dart';
 import 'repositories/firestore_repositories.dart';
 import 'repositories/local_repositories.dart';
 import 'repositories/user_record_repository.dart';
@@ -72,13 +75,15 @@ class DataSource {
   final UserRecordRepository<DeviceToken> deviceTokens;
 }
 
-/// Le mode démo utilise [local] ; un utilisateur connecté utilisera [remote]
-/// (étape 5). [remote] est nul tant que Firebase n'est pas configuré.
+/// Le mode démo utilise [local] ; un utilisateur connecté utilise [remote].
+/// [remote] et [auth] sont nuls ensemble si Firebase n'est pas configuré.
 class AppData {
-  const AppData({required this.local, this.remote});
+  const AppData({required this.local, this.remote, this.auth})
+    : assert((remote == null) == (auth == null));
 
   final DataSource local;
   final DataSource? remote;
+  final AuthRepository? auth;
 
   bool get isFirebaseReady => remote != null;
 
@@ -91,6 +96,7 @@ class AppData {
       return AppData(
         local: local,
         remote: DataSource.firestore(FirebaseFirestore.instance),
+        auth: FirebaseAuthRepository(FirebaseAuth.instance),
       );
     } catch (error) {
       debugPrint('Firebase indisponible, données locales : $error');

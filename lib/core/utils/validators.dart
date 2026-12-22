@@ -1,4 +1,5 @@
 import '../../l10n/app_localizations.dart';
+import 'number_input.dart';
 
 /// Validateurs de formulaires. `null` signifie que la valeur est valide.
 class Validators {
@@ -8,8 +9,26 @@ class Validators {
 
   static final _email = RegExp(r'^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$');
 
-  String? name(String? value) =>
-      (value ?? '').trim().isEmpty ? _l10n.validationNameRequired : null;
+  /// 40 caractères au plus : l'écran et les règles Firestore le supposent.
+  String? name(String? value) {
+    final name = (value ?? '').trim();
+    if (name.isEmpty) return _l10n.validationNameRequired;
+    return name.length > 40 ? _l10n.validationNameTooLong : null;
+  }
+
+  /// Facultatifs. Mêmes limites que dans firestore.rules.
+  String? height(String? value) =>
+      _optionalNumber(value, 50, 260, _l10n.validationHeight);
+
+  String? weight(String? value) =>
+      _optionalNumber(value, 20, 400, _l10n.validationWeight);
+
+  String? _optionalNumber(String? value, num min, num max, String message) {
+    final text = (value ?? '').trim();
+    if (text.isEmpty) return null;
+    final number = parseDecimal(text);
+    return number != null && number >= min && number <= max ? null : message;
+  }
 
   String? email(String? value) {
     final email = (value ?? '').trim();

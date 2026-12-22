@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/fitlife_logo.dart';
 
@@ -58,12 +57,4 @@ class AuthLayout extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Tant que Firebase n'est pas configuré, aucun compte n'est vérifié ni créé :
-/// on l'annonce au lieu de simuler une réussite. Remplacé à l'étape 5.
-void showAuthUnavailable(BuildContext context) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(context.l10n.demoNotice)));
 }
