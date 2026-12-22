@@ -1,0 +1,503 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTagline => 'Train · Track · Achieve';
+
+  @override
+  String get actionRetry => 'Retry';
+
+  @override
+  String get actionSeeAll => 'See all';
+
+  @override
+  String get actionStart => 'Start';
+
+  @override
+  String get actionBackHome => 'Back to home';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navWorkouts => 'Workouts';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get navGoals => 'Goals';
+
+  @override
+  String get navNutrition => 'Nutrition';
+
+  @override
+  String get navNotifications => 'Notifications';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get menuOpen => 'Open menu';
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get errorTitle => 'Something went wrong';
+
+  @override
+  String get errorLoadExercises =>
+      'Couldn\'t load the exercises. Please try again.';
+
+  @override
+  String get errorPageNotFound => 'This page can\'t be found.';
+
+  @override
+  String get errorExerciseNotFound => 'This exercise can\'t be found.';
+
+  @override
+  String get loginTitle => 'Welcome back!';
+
+  @override
+  String get loginSubtitle => 'Sign in to continue';
+
+  @override
+  String get loginButton => 'Sign in';
+
+  @override
+  String get loginGoogle => 'Continue with Google';
+
+  @override
+  String get loginOr => 'or';
+
+  @override
+  String get loginForgot => 'Forgot password?';
+
+  @override
+  String get loginNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get loginCreate => 'Sign up';
+
+  @override
+  String get registerTitle => 'Create account';
+
+  @override
+  String get registerSubtitle => 'Join the FitLife community';
+
+  @override
+  String get registerButton => 'Register';
+
+  @override
+  String get registerHaveAccount => 'Already have an account?';
+
+  @override
+  String get forgotTitle => 'Forgot password';
+
+  @override
+  String get forgotSubtitle => 'Enter your email to receive a reset link.';
+
+  @override
+  String get forgotButton => 'Send link';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldConfirmPassword => 'Confirm password';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get validationNameRequired => 'Name is required.';
+
+  @override
+  String get validationEmailRequired => 'Email is required.';
+
+  @override
+  String get validationEmailInvalid => 'Invalid email address.';
+
+  @override
+  String get validationPasswordRequired => 'Password is required.';
+
+  @override
+  String get validationPasswordWeak =>
+      'At least 8 characters, with a letter and a number.';
+
+  @override
+  String get validationPasswordMismatch => 'Passwords don\'t match.';
+
+  @override
+  String get demoNotice => 'Sign-in will be enabled in step 5. Use demo mode.';
+
+  @override
+  String get demoEnter => 'Explore in demo mode';
+
+  @override
+  String get demoLeave => 'Leave demo mode';
+
+  @override
+  String get demoUser => 'Guest';
+
+  @override
+  String get demoBadge => 'Demo mode';
+
+  @override
+  String get homeGreeting => 'Hello';
+
+  @override
+  String get homeSubtitle => 'Let\'s get stronger!';
+
+  @override
+  String get homeWeek => 'Your week';
+
+  @override
+  String get homeNoSessions => 'No workouts recorded this week';
+
+  @override
+  String get homeSuggestion => 'Today\'s suggestion';
+
+  @override
+  String get homeQuickAccess => 'Quick access';
+
+  @override
+  String get homeViewExercise => 'View exercise';
+
+  @override
+  String get statWorkouts => 'Workouts';
+
+  @override
+  String get statCalories => 'Calories (est.)';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get categoryStrength => 'Strength';
+
+  @override
+  String get categoryCardio => 'Cardio';
+
+  @override
+  String get categoryYoga => 'Yoga';
+
+  @override
+  String get categoryStretching => 'Stretching';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get popularTitle => 'Popular exercises';
+
+  @override
+  String get exercisesTitle => 'Exercises';
+
+  @override
+  String get exercisesSearch => 'Search exercises';
+
+  @override
+  String get exercisesEmpty => 'No exercises found';
+
+  @override
+  String get exercisesEmptyHint => 'Try another word or category.';
+
+  @override
+  String get exercisesClear => 'Clear filters';
+
+  @override
+  String get detailsMuscles => 'Target muscles';
+
+  @override
+  String get detailsHowTo => 'How to do it';
+
+  @override
+  String get detailsVolume => 'Volume';
+
+  @override
+  String get detailsDuration => 'Duration';
+
+  @override
+  String get detailsStart => 'Start exercise';
+
+  @override
+  String get detailsDisclaimer =>
+      'For information only. This is not medical advice.';
+
+  @override
+  String get difficultyBeginner => 'Beginner';
+
+  @override
+  String get difficultyIntermediate => 'Intermediate';
+
+  @override
+  String get difficultyAdvanced => 'Advanced';
+
+  @override
+  String get progressWeek => 'Week';
+
+  @override
+  String get progressMonth => 'Month';
+
+  @override
+  String get progressYear => 'Year';
+
+  @override
+  String get progressEmpty => 'No workouts in this period';
+
+  @override
+  String get progressEmptyHint =>
+      'Your charts will appear after your first workouts.';
+
+  @override
+  String get progressExplore => 'Browse exercises';
+
+  @override
+  String get activeWorkoutTitle => 'Active workout';
+
+  @override
+  String get summaryTitle => 'Workout summary';
+
+  @override
+  String get upcomingTitle => 'Under construction';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsNotificationsHint => 'Available in step 10';
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get settingsDataLocal => 'Stored on this device';
+
+  @override
+  String get settingsFirebaseReady => 'Firebase is set up';
+
+  @override
+  String get settingsFirebaseMissing => 'Firebase isn\'t set up';
+
+  @override
+  String get settingsSaveError => 'The setting couldn\'t be saved.';
+
+  @override
+  String get muscleChest => 'Chest';
+
+  @override
+  String get muscleTriceps => 'Triceps';
+
+  @override
+  String get muscleShoulders => 'Shoulders';
+
+  @override
+  String get muscleCore => 'Core';
+
+  @override
+  String get muscleQuads => 'Quads';
+
+  @override
+  String get muscleGlutes => 'Glutes';
+
+  @override
+  String get muscleHamstrings => 'Hamstrings';
+
+  @override
+  String get muscleCalves => 'Calves';
+
+  @override
+  String get muscleBack => 'Back';
+
+  @override
+  String get muscleFullBody => 'Full body';
+
+  @override
+  String get exercisePushUps => 'Push-ups';
+
+  @override
+  String get exercisePushUpsDesc =>
+      'Place your hands under your shoulders and keep a straight line from head to heels. Lower your chest close to the floor, then push up without arching your back.';
+
+  @override
+  String get exerciseSquats => 'Squats';
+
+  @override
+  String get exerciseSquatsDesc =>
+      'Stand with feet shoulder-width apart and back straight. Push your hips back, bend your knees, then drive up through your heels.';
+
+  @override
+  String get exercisePlank => 'Plank';
+
+  @override
+  String get exercisePlankDesc =>
+      'Rest on your forearms and toes. Keep your hips level, brace your abs and breathe steadily.';
+
+  @override
+  String get exerciseLunges => 'Lunges';
+
+  @override
+  String get exerciseLungesDesc =>
+      'Take a long step forward and lower until both knees are bent. Push back up, then switch legs.';
+
+  @override
+  String get exerciseJumpingJacks => 'Jumping jacks';
+
+  @override
+  String get exerciseJumpingJacksDesc =>
+      'Jump your feet apart while raising your arms, then return. Land softly.';
+
+  @override
+  String get exerciseHighKnees => 'High knees';
+
+  @override
+  String get exerciseHighKneesDesc =>
+      'Run on the spot, lifting your knees to hip height. Keep your chest up and swing your arms.';
+
+  @override
+  String get exerciseBurpees => 'Burpees';
+
+  @override
+  String get exerciseBurpeesDesc =>
+      'Squat down, place your hands on the floor and kick your feet back. Bring them in, then finish with a jump.';
+
+  @override
+  String get exerciseChildsPose => 'Child\'s pose';
+
+  @override
+  String get exerciseChildsPoseDesc =>
+      'Kneel, sit back on your heels and stretch your arms forward. Relax your back and breathe slowly.';
+
+  @override
+  String get exerciseDownwardDog => 'Downward dog';
+
+  @override
+  String get exerciseDownwardDogDesc =>
+      'From all fours, lift your hips into an inverted V. Lengthen your back and keep your knees soft.';
+
+  @override
+  String get exerciseHamstringStretch => 'Hamstring stretch';
+
+  @override
+  String get exerciseHamstringStretchDesc =>
+      'Sit with one leg straight and lean forward without rounding your back. Hold without bouncing, then switch legs.';
+
+  @override
+  String get exerciseShoulderStretch => 'Shoulder stretch';
+
+  @override
+  String get exerciseShoulderStretchDesc =>
+      'Bring one arm across your chest and hold it with the other. Keep your shoulder down, then switch sides.';
+
+  @override
+  String homeWeekProgress(int done, int goal) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat goalNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String goalString = goalNumberFormat.format(goal);
+
+    return '$doneString / $goalString workouts';
+  }
+
+  @override
+  String unitMinutes(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString min';
+  }
+
+  @override
+  String volumeReps(int sets, int reps) {
+    final intl.NumberFormat setsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String setsString = setsNumberFormat.format(sets);
+    final intl.NumberFormat repsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String repsString = repsNumberFormat.format(reps);
+
+    return '$setsString × $repsString reps';
+  }
+
+  @override
+  String volumeHold(int sets, int seconds) {
+    final intl.NumberFormat setsNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String setsString = setsNumberFormat.format(sets);
+    final intl.NumberFormat secondsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String secondsString = secondsNumberFormat.format(seconds);
+
+    return '$setsString × $secondsString s';
+  }
+
+  @override
+  String percentValue(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String upcomingMessage(int step) {
+    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String stepString = stepNumberFormat.format(step);
+
+    return 'This screen will be built in step $stepString of the plan.';
+  }
+
+  @override
+  String exercisesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '$count exercise',
+      zero: 'No exercises',
+    );
+    return '$_temp0';
+  }
+}

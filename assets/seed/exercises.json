@@ -1,0 +1,189 @@
+[
+  {
+    "id": "push_ups",
+    "nameKey": "exercisePushUps",
+    "descriptionKey": "exercisePushUpsDesc",
+    "category": "strength",
+    "imageUrl": null,
+    "muscleGroups": [
+      "chest",
+      "triceps",
+      "shoulders"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 5,
+    "defaultSets": 3,
+    "defaultReps": 15,
+    "holdSeconds": null,
+    "isActive": true
+  },
+  {
+    "id": "squats",
+    "nameKey": "exerciseSquats",
+    "descriptionKey": "exerciseSquatsDesc",
+    "category": "strength",
+    "imageUrl": null,
+    "muscleGroups": [
+      "quads",
+      "glutes"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 5,
+    "defaultSets": 3,
+    "defaultReps": 15,
+    "holdSeconds": null,
+    "isActive": true
+  },
+  {
+    "id": "plank",
+    "nameKey": "exercisePlank",
+    "descriptionKey": "exercisePlankDesc",
+    "category": "strength",
+    "imageUrl": null,
+    "muscleGroups": [
+      "core",
+      "shoulders"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 4,
+    "defaultSets": 3,
+    "defaultReps": null,
+    "holdSeconds": 30,
+    "isActive": true
+  },
+  {
+    "id": "lunges",
+    "nameKey": "exerciseLunges",
+    "descriptionKey": "exerciseLungesDesc",
+    "category": "strength",
+    "imageUrl": null,
+    "muscleGroups": [
+      "quads",
+      "glutes",
+      "hamstrings"
+    ],
+    "difficulty": "intermediate",
+    "durationMinutes": 6,
+    "defaultSets": 3,
+    "defaultReps": 12,
+    "holdSeconds": null,
+    "isActive": true
+  },
+  {
+    "id": "jumping_jacks",
+    "nameKey": "exerciseJumpingJacks",
+    "descriptionKey": "exerciseJumpingJacksDesc",
+    "category": "cardio",
+    "imageUrl": null,
+    "muscleGroups": [
+      "fullBody",
+      "calves"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 4,
+    "defaultSets": 3,
+    "defaultReps": 30,
+    "holdSeconds": null,
+    "isActive": true
+  },
+  {
+    "id": "high_knees",
+    "nameKey": "exerciseHighKnees",
+    "descriptionKey": "exerciseHighKneesDesc",
+    "category": "cardio",
+    "imageUrl": null,
+    "muscleGroups": [
+      "quads",
+      "core",
+      "calves"
+    ],
+    "difficulty": "intermediate",
+    "durationMinutes": 4,
+    "defaultSets": 3,
+    "defaultReps": null,
+    "holdSeconds": 30,
+    "isActive": true
+  },
+  {
+    "id": "burpees",
+    "nameKey": "exerciseBurpees",
+    "descriptionKey": "exerciseBurpeesDesc",
+    "category": "cardio",
+    "imageUrl": null,
+    "muscleGroups": [
+      "fullBody"
+    ],
+    "difficulty": "advanced",
+    "durationMinutes": 8,
+    "defaultSets": 3,
+    "defaultReps": 10,
+    "holdSeconds": null,
+    "isActive": true
+  },
+  {
+    "id": "childs_pose",
+    "nameKey": "exerciseChildsPose",
+    "descriptionKey": "exerciseChildsPoseDesc",
+    "category": "yoga",
+    "imageUrl": null,
+    "muscleGroups": [
+      "back"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 3,
+    "defaultSets": 2,
+    "defaultReps": null,
+    "holdSeconds": 45,
+    "isActive": true
+  },
+  {
+    "id": "downward_dog",
+    "nameKey": "exerciseDownwardDog",
+    "descriptionKey": "exerciseDownwardDogDesc",
+    "category": "yoga",
+    "imageUrl": null,
+    "muscleGroups": [
+      "back",
+      "hamstrings",
+      "shoulders"
+    ],
+    "difficulty": "intermediate",
+    "durationMinutes": 3,
+    "defaultSets": 3,
+    "defaultReps": null,
+    "holdSeconds": 30,
+    "isActive": true
+  },
+  {
+    "id": "hamstring_stretch",
+    "nameKey": "exerciseHamstringStretch",
+    "descriptionKey": "exerciseHamstringStretchDesc",
+    "category": "stretching",
+    "imageUrl": null,
+    "muscleGroups": [
+      "hamstrings"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 3,
+    "defaultSets": 2,
+    "defaultReps": null,
+    "holdSeconds": 30,
+    "isActive": true
+  },
+  {
+    "id": "shoulder_stretch",
+    "nameKey": "exerciseShoulderStretch",
+    "descriptionKey": "exerciseShoulderStretchDesc",
+    "category": "stretching",
+    "imageUrl": null,
+    "muscleGroups": [
+      "shoulders"
+    ],
+    "difficulty": "beginner",
+    "durationMinutes": 2,
+    "defaultSets": 2,
+    "defaultReps": null,
+    "holdSeconds": 30,
+    "isActive": true
+  }
+]

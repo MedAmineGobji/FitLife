@@ -1,0 +1,37 @@
+import '../../data/models/exercise.dart';
+
+abstract final class AppRoutes {
+  static const splash = '/splash';
+  static const login = '/login';
+  static const register = '/register';
+  static const forgotPassword = '/forgot-password';
+  static const home = '/home';
+  static const workouts = '/workouts';
+  static const exercises = '/exercises';
+  static const exerciseDetails = '/exercise-details';
+  static const activeWorkout = '/active-workout';
+  static const workoutSummary = '/workout-summary';
+  static const progress = '/progress';
+  static const goals = '/goals';
+  static const nutrition = '/nutrition';
+  static const profile = '/profile';
+  static const settings = '/settings';
+  static const notifications = '/notifications';
+}
+
+// Arguments typés : des identifiants stables, jamais d'objets Firestore.
+
+class ExerciseListArgs {
+  const ExerciseListArgs({this.category});
+  final ExerciseCategory? category;
+}
+
+class ExerciseDetailsArgs {
+  const ExerciseDetailsArgs({required this.exerciseId});
+  final String exerciseId;
+}
+
+class ActiveWorkoutArgs {
+  const ActiveWorkoutArgs({required this.exerciseId});
+  final String exerciseId;
+}

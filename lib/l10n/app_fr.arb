@@ -1,0 +1,209 @@
+{
+  "@@locale": "fr",
+  "appTagline": "Train · Track · Achieve",
+  "actionRetry": "Réessayer",
+  "actionSeeAll": "Tout voir",
+  "actionStart": "Commencer",
+  "actionBackHome": "Retour à l'accueil",
+  "navHome": "Accueil",
+  "navWorkouts": "Entraînements",
+  "navProgress": "Progression",
+  "navGoals": "Objectifs",
+  "navNutrition": "Nutrition",
+  "navNotifications": "Notifications",
+  "navProfile": "Profil",
+  "navSettings": "Paramètres",
+  "menuOpen": "Ouvrir le menu",
+  "loading": "Chargement…",
+  "errorTitle": "Un problème est survenu",
+  "errorLoadExercises": "Impossible de charger les exercices. Réessayez.",
+  "errorPageNotFound": "Cette page est introuvable.",
+  "errorExerciseNotFound": "Cet exercice est introuvable.",
+  "loginTitle": "Bon retour !",
+  "loginSubtitle": "Connectez-vous pour continuer",
+  "loginButton": "Se connecter",
+  "loginGoogle": "Continuer avec Google",
+  "loginOr": "ou",
+  "loginForgot": "Mot de passe oublié ?",
+  "loginNoAccount": "Pas encore de compte ?",
+  "loginCreate": "Créer un compte",
+  "registerTitle": "Créer un compte",
+  "registerSubtitle": "Rejoignez la communauté FitLife",
+  "registerButton": "S'inscrire",
+  "registerHaveAccount": "Déjà un compte ?",
+  "forgotTitle": "Mot de passe oublié",
+  "forgotSubtitle": "Saisissez votre email pour recevoir un lien de réinitialisation.",
+  "forgotButton": "Envoyer le lien",
+  "fieldName": "Nom",
+  "fieldEmail": "Email",
+  "fieldPassword": "Mot de passe",
+  "fieldConfirmPassword": "Confirmer le mot de passe",
+  "passwordShow": "Afficher le mot de passe",
+  "passwordHide": "Masquer le mot de passe",
+  "validationNameRequired": "Le nom est requis.",
+  "validationEmailRequired": "L'email est requis.",
+  "validationEmailInvalid": "Adresse email invalide.",
+  "validationPasswordRequired": "Le mot de passe est requis.",
+  "validationPasswordWeak": "8 caractères minimum, avec une lettre et un chiffre.",
+  "validationPasswordMismatch": "Les mots de passe ne correspondent pas.",
+  "demoNotice": "La connexion sera activée à l'étape 5. Utilisez le mode démo.",
+  "demoEnter": "Explorer en mode démo",
+  "demoLeave": "Quitter le mode démo",
+  "demoUser": "Invité",
+  "demoBadge": "Mode démo",
+  "homeGreeting": "Bonjour",
+  "homeSubtitle": "Prêt à progresser aujourd'hui ?",
+  "homeWeek": "Votre semaine",
+  "homeNoSessions": "Aucune séance enregistrée cette semaine",
+  "homeSuggestion": "Suggestion du jour",
+  "homeQuickAccess": "Accès rapide",
+  "homeViewExercise": "Voir l'exercice",
+  "statWorkouts": "Séances",
+  "statCalories": "Calories (est.)",
+  "categoriesTitle": "Catégories",
+  "categoryStrength": "Musculation",
+  "categoryCardio": "Cardio",
+  "categoryYoga": "Yoga",
+  "categoryStretching": "Étirements",
+  "categoryAll": "Tous",
+  "popularTitle": "Exercices populaires",
+  "exercisesTitle": "Exercices",
+  "exercisesSearch": "Rechercher un exercice",
+  "exercisesEmpty": "Aucun exercice trouvé",
+  "exercisesEmptyHint": "Essayez un autre mot ou une autre catégorie.",
+  "exercisesClear": "Effacer les filtres",
+  "detailsMuscles": "Muscles sollicités",
+  "detailsHowTo": "Consignes",
+  "detailsVolume": "Volume",
+  "detailsDuration": "Durée",
+  "detailsStart": "Démarrer l'exercice",
+  "detailsDisclaimer": "Informations indicatives, sans valeur de conseil médical.",
+  "difficultyBeginner": "Débutant",
+  "difficultyIntermediate": "Intermédiaire",
+  "difficultyAdvanced": "Avancé",
+  "progressWeek": "Semaine",
+  "progressMonth": "Mois",
+  "progressYear": "Année",
+  "progressEmpty": "Aucune séance sur cette période",
+  "progressEmptyHint": "Vos graphiques apparaîtront après vos premières séances.",
+  "progressExplore": "Explorer les exercices",
+  "activeWorkoutTitle": "Séance en cours",
+  "summaryTitle": "Résumé de la séance",
+  "upcomingTitle": "En cours de construction",
+  "settingsLanguage": "Langue",
+  "settingsTheme": "Thème",
+  "settingsThemeLight": "Clair",
+  "settingsThemeDark": "Sombre",
+  "settingsNotificationsHint": "Disponible à l'étape 10",
+  "settingsData": "Données",
+  "settingsDataLocal": "Enregistrées sur cet appareil",
+  "settingsFirebaseReady": "Firebase configuré",
+  "settingsFirebaseMissing": "Firebase non configuré",
+  "settingsSaveError": "Le réglage n'a pas pu être enregistré.",
+  "muscleChest": "Pectoraux",
+  "muscleTriceps": "Triceps",
+  "muscleShoulders": "Épaules",
+  "muscleCore": "Abdos et gainage",
+  "muscleQuads": "Quadriceps",
+  "muscleGlutes": "Fessiers",
+  "muscleHamstrings": "Ischio-jambiers",
+  "muscleCalves": "Mollets",
+  "muscleBack": "Dos",
+  "muscleFullBody": "Corps entier",
+  "exercisePushUps": "Pompes",
+  "exercisePushUpsDesc": "Mains sous les épaules, corps aligné de la tête aux talons. Descendez la poitrine près du sol, puis poussez sans creuser le dos.",
+  "exerciseSquats": "Squats",
+  "exerciseSquatsDesc": "Pieds à largeur d'épaules, dos droit. Poussez les hanches en arrière, pliez les genoux, puis remontez en appuyant sur les talons.",
+  "exercisePlank": "Planche",
+  "exercisePlankDesc": "Appuyez-vous sur les avant-bras et les orteils. Gardez le bassin aligné, contractez les abdominaux et respirez régulièrement.",
+  "exerciseLunges": "Fentes",
+  "exerciseLungesDesc": "Faites un grand pas en avant et descendez jusqu'à plier les deux genoux. Remontez, puis changez de jambe.",
+  "exerciseJumpingJacks": "Jumping jacks",
+  "exerciseJumpingJacksDesc": "Sautez en écartant les jambes et en levant les bras, puis revenez. Réceptionnez-vous en souplesse.",
+  "exerciseHighKnees": "Montées de genoux",
+  "exerciseHighKneesDesc": "Courez sur place en montant les genoux à hauteur de hanches. Gardez le buste droit et balancez les bras.",
+  "exerciseBurpees": "Burpees",
+  "exerciseBurpeesDesc": "Accroupissez-vous, posez les mains et lancez les pieds en arrière. Ramenez-les, puis terminez par un saut.",
+  "exerciseChildsPose": "Posture de l'enfant",
+  "exerciseChildsPoseDesc": "À genoux, asseyez-vous sur les talons et allongez les bras devant vous. Relâchez le dos en respirant lentement.",
+  "exerciseDownwardDog": "Chien tête en bas",
+  "exerciseDownwardDogDesc": "À quatre pattes, levez les hanches pour former un V inversé. Allongez le dos et gardez les genoux souples.",
+  "exerciseHamstringStretch": "Étirement des ischio-jambiers",
+  "exerciseHamstringStretchDesc": "Assis, une jambe tendue, penchez-vous vers l'avant sans arrondir le dos. Maintenez sans à-coups, puis changez de jambe.",
+  "exerciseShoulderStretch": "Étirement des épaules",
+  "exerciseShoulderStretchDesc": "Passez un bras devant la poitrine et maintenez-le avec l'autre. Gardez l'épaule basse, puis changez de côté.",
+  "homeWeekProgress": "{done} / {goal} séances",
+  "@homeWeekProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "goal": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "unitMinutes": "{count} min",
+  "@unitMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "volumeReps": "{sets} × {reps} reps",
+  "@volumeReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "reps": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "volumeHold": "{sets} × {seconds} s",
+  "@volumeHold": {
+    "placeholders": {
+      "sets": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seconds": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "percentValue": "{value}",
+  "@percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "upcomingMessage": "Cet écran sera développé à l'étape {step} du plan.",
+  "@upcomingMessage": {
+    "placeholders": {
+      "step": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "exercisesCount": "{count, plural, =0{Aucun exercice} one{{count} exercice} other{{count} exercices}}",
+  "@exercisesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    // Rôle attribué uniquement côté serveur, avec le SDK Admin.
+    function isAdmin() {
+      return signedIn() && request.auth.token.get('admin', false) == true;
+    }
+
+    // Accès aux documents qui portent un champ userId.
+    function ownsExisting() {
+      return isOwner(resource.data.userId);
+    }
+    // « resource == null » : chercher un document absent n'est pas une erreur.
+    function canGet() {
+      return signedIn() && (resource == null || ownsExisting());
+    }
+    function ownsIncoming() {
+      return isOwner(request.resource.data.userId);
+    }
+
+    function hasExactly(fields) {
+      return request.resource.data.keys().hasOnly(fields)
+        && request.resource.data.keys().hasAll(fields);
+    }
+    function isText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+    function isBetween(value, min, max) {
+      return value is number && value >= min && value <= max;
+    }
+    function changedOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys()
+        .hasOnly(fields);
+    }
+
+    // ---------- Profils ----------
+    function validProfile(data) {
+      return hasExactly(['displayName', 'email', 'photoUrl', 'heightCm',
+          'weightKg', 'preferredLanguage', 'themeMode', 'createdAt',
+          'updatedAt'])
+        && isText(data.displayName, 80)
+        && data.email == request.auth.token.email
+        && (data.photoUrl == null || isText(data.photoUrl, 2048))
+        && (data.heightCm == null || isBetween(data.heightCm, 50, 260))
+        && (data.weightKg == null || isBetween(data.weightKg, 20, 400))
+        && (data.preferredLanguage == null
+          || data.preferredLanguage in ['fr', 'en', 'ar'])
+        && (data.themeMode == null || data.themeMode in ['light', 'dark'])
+        && data.createdAt is timestamp
+        && (data.updatedAt == null || data.updatedAt is timestamp);
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && validProfile(request.resource.data);
+      allow update: if isOwner(uid) && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // ---------- Catalogue : lecture seule, sauf administrateur ----------
+    match /exercises/{exerciseId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- Séances ----------
+    function validWorkout(data) {
+      return hasExactly(['userId', 'title', 'category', 'startedAt',
+          'completedAt', 'durationSeconds', 'estimatedCalories', 'status',
+          'exerciseResults'])
+        && isText(data.title, 120)
+        && data.category in ['strength', 'cardio', 'yoga', 'stretching']
+        && data.startedAt is timestamp
+        && (data.completedAt == null || (data.completedAt is timestamp
+          && data.completedAt >= data.startedAt))
+        && isBetween(data.durationSeconds, 0, 86400)
+        && isBetween(data.estimatedCalories, 0, 10000)
+        && data.status in ['inProgress', 'completed', 'abandoned']
+        && (data.status != 'completed' || data.completedAt != null)
+        && data.exerciseResults is list
+        && data.exerciseResults.size() <= 50;
+    }
+
+    match /workouts/{workoutId} {
+      allow get: if canGet();
+      allow list, delete: if ownsExisting();
+      allow create: if ownsIncoming() && validWorkout(request.resource.data);
+      allow update: if ownsExisting() && ownsIncoming()
+        && validWorkout(request.resource.data);
+    }
+
+    // ---------- Objectifs ----------
+    function validGoal(data) {
+      return hasExactly(['userId', 'type', 'startValue', 'targetValue',
+          'currentValue', 'unit', 'deadline', 'status', 'createdAt'])
+        && data.type in ['weight', 'workouts', 'activeMinutes']
+        && data.unit in ['kg', 'workouts', 'min']
+        && isBetween(data.startValue, 0, 100000)
+        && isBetween(data.targetValue, 0, 100000) && data.targetValue > 0
+        && isBetween(data.currentValue, 0, 100000)
+        && data.deadline is timestamp
+        && data.status in ['active', 'completed', 'cancelled']
+        && data.createdAt is timestamp;
+    }
+
+    match /goals/{goalId} {
+      allow get: if canGet();
+      allow list, delete: if ownsExisting();
+      allow create: if ownsIncoming() && validGoal(request.resource.data);
+      allow update: if ownsExisting() && ownsIncoming()
+        && validGoal(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // ---------- Nutrition ----------
+    function validNutritionEntry(data) {
+      return hasExactly(['userId', 'mealType', 'foodName', 'calories',
+          'quantity', 'consumedAt'])
+        && data.mealType in ['breakfast', 'lunch', 'dinner', 'snack']
+        && isText(data.foodName, 120)
+        && isBetween(data.calories, 1, 10000)
+        && isBetween(data.quantity, 0, 10000) && data.quantity > 0
+        && data.consumedAt is timestamp;
+    }
+
+    match /nutrition_entries/{entryId} {
+      allow get: if canGet();
+      allow list, delete: if ownsExisting();
+      allow create: if ownsIncoming()
+        && validNutritionEntry(request.resource.data);
+      allow update: if ownsExisting() && ownsIncoming()
+        && validNutritionEntry(request.resource.data);
+    }
+
+    // ---------- Notifications ----------
+    function validNotification(data) {
+      return hasExactly(['userId', 'title', 'body', 'type', 'targetRoute',
+          'targetId', 'isRead', 'createdAt'])
+        && isText(data.title, 120)
+        && isText(data.body, 500)
+        && data.type in ['workoutCompleted', 'workoutReminder', 'goalAchieved']
+        && data.targetRoute in ['/home', '/workouts', '/workout-summary',
+          '/progress', '/goals', '/nutrition', '/notifications']
+        && (data.targetId == null || isText(data.targetId, 128))
+        && data.isRead is bool
+        && data.createdAt is timestamp;
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if canGet();
+      allow list, delete: if ownsExisting();
+      allow create: if ownsIncoming()
+        && validNotification(request.resource.data);
+      // Une fois créée, elle peut seulement être marquée comme lue ou non lue.
+      allow update: if ownsExisting() && changedOnly(['isRead'])
+        && request.resource.data.isRead is bool;
+    }
+
+    // ---------- Appareils (notifications push) ----------
+    function validDeviceToken(data) {
+      return hasExactly(['userId', 'token', 'platform', 'updatedAt'])
+        && isText(data.token, 4096)
+        && data.platform in ['android', 'ios']
+        && data.updatedAt is timestamp;
+    }
+
+    match /device_tokens/{tokenId} {
+      allow get: if canGet();
+      allow list, delete: if ownsExisting();
+      allow create: if ownsIncoming()
+        && validDeviceToken(request.resource.data);
+      allow update: if ownsExisting() && ownsIncoming()
+        && validDeviceToken(request.resource.data);
+    }
+
+    // Toute autre collection est refusée par défaut.
+  }
+}

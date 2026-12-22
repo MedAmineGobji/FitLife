@@ -1,0 +1,67 @@
+{
+  "users": {
+    "displayName": "Alice",
+    "email": "alice@example.com",
+    "photoUrl": null,
+    "heightCm": 168.0,
+    "weightKg": 65.0,
+    "preferredLanguage": "ar",
+    "themeMode": "dark",
+    "createdAt": "2026-12-22T08:00:00.000Z",
+    "updatedAt": null
+  },
+  "workouts": {
+    "userId": "alice",
+    "title": "Pompes",
+    "category": "strength",
+    "startedAt": "2026-12-22T08:00:00.000Z",
+    "completedAt": "2026-12-22T08:05:00.000Z",
+    "durationSeconds": 300,
+    "estimatedCalories": 35,
+    "status": "completed",
+    "exerciseResults": [
+      {
+        "exerciseId": "push_ups",
+        "completedSets": 3,
+        "targetSets": 3,
+        "reps": 15,
+        "holdSeconds": null
+      }
+    ]
+  },
+  "goals": {
+    "userId": "alice",
+    "type": "weight",
+    "startValue": 75.0,
+    "targetValue": 70.0,
+    "currentValue": 72.0,
+    "unit": "kg",
+    "deadline": "2027-02-20T08:00:00.000Z",
+    "status": "active",
+    "createdAt": "2026-12-22T08:00:00.000Z"
+  },
+  "nutrition_entries": {
+    "userId": "alice",
+    "mealType": "lunch",
+    "foodName": "Couscous",
+    "calories": 450,
+    "quantity": 1.5,
+    "consumedAt": "2026-12-22T08:00:00.000Z"
+  },
+  "notifications": {
+    "userId": "alice",
+    "title": "Séance enregistrée",
+    "body": "Bravo !",
+    "type": "workoutCompleted",
+    "targetRoute": "/workout-summary",
+    "targetId": "one",
+    "isRead": false,
+    "createdAt": "2026-12-22T08:00:00.000Z"
+  },
+  "device_tokens": {
+    "userId": "alice",
+    "token": "jeton-de-test",
+    "platform": "android",
+    "updatedAt": "2026-12-22T08:00:00.000Z"
+  }
+}
