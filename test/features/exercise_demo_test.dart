@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:fitlife/app.dart';
 import 'package:fitlife/core/routing/app_routes.dart';
 import 'package:fitlife/data/data_source.dart';
+import 'package:fitlife/features/workouts/demo/demo_figure.dart';
 import 'package:fitlife/features/workouts/demo/exercise_demos.dart';
 import 'package:fitlife/features/workouts/demo/exercise_guides.dart';
 import 'package:fitlife/features/workouts/demo/figure_painter.dart';
@@ -155,4 +156,73 @@ void main() {
     await open(tester);
     expect(find.byTooltip('Lancer la démonstration'), findsOneWidget);
   });
+
+  testWidgets('pendant la séance : bouge à l’effort, attend au repos', (
+    tester,
+  ) async {
+    await open(tester);
+    expect(find.byType(DemoThumbnail, skipOffstage: false), findsWidgets);
+    Future<void> step([int times = 4]) async {
+      for (var i = 0; i < times; i++) {
+        await tester.pump(const Duration(milliseconds: 250));
+      }
+    }
+
+    Offset companion() => tester
+        .widget<CustomPaint>(
+          find.descendant(
+            of: find.byType(DemoCompanion),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .painter
+        .let((painter) => (painter! as FigurePainter).pose.hip);
+
+    Future<bool> moves() async {
+      final seen = <Offset>{};
+      for (var i = 0; i < 8; i++) {
+        seen.add(companion());
+        await step(1);
+      }
+      return seen.length > 1;
+    }
+
+    await tester.tap(find.text("Démarrer l'exercice"));
+    await step();
+    expect(find.text('Préparez-vous'), findsOneWidget);
+    expect(await moves(), isTrue);
+    await tester.tap(find.text('Passer'));
+    await step();
+    expect(find.text('répétitions'), findsOneWidget);
+    expect(await moves(), isTrue);
+    await tester.tap(find.text('Pause'));
+    await step();
+    expect(await moves(), isFalse);
+    await tester.tap(find.text('Reprendre'));
+    await step();
+    expect(await moves(), isTrue);
+    await tester.tap(find.text('Série terminée'));
+    await step();
+    expect(find.text('Repos'), findsOneWidget);
+    expect(await moves(), isFalse);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('posture tenue pour les exercices chronométrés sans mouvement', () {
+    final held = {
+      for (final MapEntry(:key, :value) in exerciseDemos.entries)
+        if (value.holding != null) key,
+    };
+    expect(held, {
+      'plank',
+      'childs_pose',
+      'downward_dog',
+      'hamstring_stretch',
+      'shoulder_stretch',
+    });
+  });
+}
+
+extension<T> on T {
+  R let<R>(R Function(T value) use) => use(this);
 }

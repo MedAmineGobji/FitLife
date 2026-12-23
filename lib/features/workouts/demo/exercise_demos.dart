@@ -10,6 +10,8 @@ class ExerciseDemo {
     this.isFront = false,
     this.farLeg = 40,
     this.top = -24,
+    this.poster = 1,
+    this.holding,
   });
 
   final DemoMotion correct;
@@ -22,8 +24,15 @@ class ExerciseDemo {
   /// vers le côté).
   final double farLeg;
 
-  /// Haut du cadre (voir `FigurePainter.top`).
+  /// Haut du cadre : plus bas pour les exercices au sol, dessinés plus grand.
   final double top;
+
+  /// Numéro, dans [correct], de la pose la plus reconnaissable.
+  final int poster;
+
+  /// Posture à tenir pendant un exercice chronométré. `null` si l'exercice
+  /// se fait en mouvement.
+  final DemoMotion? holding;
 }
 
 /// Démonstrations dessinées pour FitLife, par identifiant d'exercice.
@@ -33,11 +42,17 @@ final exerciseDemos = <String, ExerciseDemo>{
     mistake: _repeat(_stand, _squatWrong, down: 1.4, hold: 0.8, up: 1.2),
   ),
   'push_ups': ExerciseDemo(
+    poster: 0,
     top: 66,
     correct: _repeat(_pushUp, _pushDown, down: 1.4, hold: 0.3, up: 1),
     mistake: _repeat(_pushUpWrong, _pushDownWrong, down: 1.4, hold: 0.5, up: 1),
   ),
   'plank': ExerciseDemo(
+    holding: const DemoMotion([
+      DemoFrame(_plank, step: 2),
+      DemoFrame(_plankBreath, step: 2, move: 1.6),
+      DemoFrame(_plank, step: 2, move: 1.6),
+    ]),
     top: 66,
     correct: const DemoMotion([
       DemoFrame(_plankStart, step: 0, hold: 1.2),
@@ -95,6 +110,7 @@ final exerciseDemos = <String, ExerciseDemo>{
     ]),
   ),
   'burpees': const ExerciseDemo(
+    poster: 4,
     correct: DemoMotion([
       DemoFrame(_stand, step: 0, hold: 0.5),
       DemoFrame(_burpeeSquat, step: 0, move: 0.9, hold: 0.2),
@@ -112,6 +128,11 @@ final exerciseDemos = <String, ExerciseDemo>{
     ]),
   ),
   'childs_pose': const ExerciseDemo(
+    holding: DemoMotion([
+      DemoFrame(_child, step: 2),
+      DemoFrame(_childBreath, step: 2, move: 2),
+      DemoFrame(_child, step: 2, move: 2),
+    ]),
     top: 66,
     correct: DemoMotion([
       DemoFrame(_kneel, step: 0, hold: 1.2),
@@ -127,6 +148,8 @@ final exerciseDemos = <String, ExerciseDemo>{
     ]),
   ),
   'downward_dog': const ExerciseDemo(
+    holding: DemoMotion([DemoFrame(_dogHeels, step: 2, hold: 1)]),
+    poster: 2,
     top: 66,
     correct: DemoMotion([
       DemoFrame(_allFours, step: 0, hold: 1.2),
@@ -141,6 +164,7 @@ final exerciseDemos = <String, ExerciseDemo>{
     ]),
   ),
   'hamstring_stretch': const ExerciseDemo(
+    holding: DemoMotion([DemoFrame(_reach, step: 2, hold: 1)]),
     farLeg: 25,
     top: 66,
     correct: DemoMotion([
@@ -156,6 +180,8 @@ final exerciseDemos = <String, ExerciseDemo>{
     ]),
   ),
   'shoulder_stretch': ExerciseDemo(
+    holding: const DemoMotion([DemoFrame(_armHeld, step: 1, hold: 1)]),
+    poster: 2,
     isFront: true,
     correct: DemoMotion([
       const DemoFrame(_front, step: 0, hold: 0.5),

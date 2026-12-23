@@ -75,6 +75,16 @@ class Pose {
     );
   }
 
+  /// Rectangle qui contient tous les points de la pose.
+  Rect get outline {
+    final points = [hip, chest, head, hand, foot, farHand, farFoot];
+    return points.fold(
+      Rect.fromCircle(center: head, radius: 0),
+      (box, point) =>
+          box.expandToInclude(Rect.fromCircle(center: point, radius: 0)),
+    );
+  }
+
   /// Même pose, côtés échangés : pour changer de jambe ou de bras.
   Pose get switched => Pose(
     hip: hip,
@@ -154,6 +164,14 @@ class DemoMotion {
 
   double get seconds =>
       frames.fold(0, (total, frame) => total + frame.move + frame.hold);
+
+  /// Rectangle qui contient tout le mouvement.
+  Rect get outline => [
+    for (final frame in frames)
+      frame.pose.outline.expandToInclude(
+        frame.pose.outline.translate(0, -frame.hop),
+      ),
+  ].reduce((all, box) => all.expandToInclude(box));
 
   /// Pose, hauteur de saut et consigne à l'instant [time], en secondes.
   ({Pose pose, double lift, int step}) at(double time) {

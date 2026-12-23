@@ -102,8 +102,11 @@ La fiche de chaque exercice montre un personnage animé : bon geste ou erreur co
 | `pose.dart` | Une pose, le calcul des coudes et genoux, le passage d'une pose à l'autre |
 | `exercise_demos.dart` | Les poses des 11 exercices, bon geste et erreur |
 | `figure_painter.dart` | Le dessin (`CustomPainter`) |
+| `demo_figure.dart` | Le personnage pendant la séance, et la vignette des listes |
 | `exercise_guides.dart` | Les conseils traduits |
 | `exercise_demo_view.dart` | L'affichage et les boutons |
+
+Pendant la séance, le personnage accompagne chaque série : il répète le geste, ou tient la posture pour un exercice chronométré. Il attend au repos et en pause.
 
 Tout est dessiné par l'application : ni vidéo, ni connexion, ni droit d'auteur. La démonstration s'arrête après cinq répétitions, et ne démarre pas seule si le téléphone réduit les animations.
 

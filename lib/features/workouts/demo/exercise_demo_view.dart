@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/section_header.dart';
+import 'demo_figure.dart';
 import 'exercise_demos.dart';
 import 'exercise_guides.dart';
-import 'figure_painter.dart';
 import 'pose.dart';
 
 /// Personnage animé et étapes : la consigne en cours s'éclaire pendant que le
@@ -90,36 +89,17 @@ class _ExerciseDemoViewState extends State<ExerciseDemoView>
             child: Container(
               height: 230,
               padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppColors.primaryDark, AppColors.surfaceDark],
-                ),
-              ),
+              decoration: const BoxDecoration(gradient: demoBackground),
               child: Semantics(
                 label: l10n.demoLabel,
                 image: true,
                 child: AnimatedBuilder(
                   animation: _controller,
-                  builder: (_, _) {
-                    final now = _motion.at(_controller.value % _motion.seconds);
-                    return CustomPaint(
-                      size: Size.infinite,
-                      painter: FigurePainter(
-                        pose: now.pose,
-                        lift: now.lift,
-                        isFront: widget.demo.isFront,
-                        farLeg: widget.demo.farLeg,
-                        top: widget.demo.top,
-                        body: _showMistake
-                            ? AppColors.error
-                            : AppColors.primary,
-                        arms: AppColors.textDark,
-                        ground: AppColors.primaryDark,
-                      ),
-                    );
-                  },
+                  builder: (_, _) => DemoFigure(
+                    demo: widget.demo,
+                    motion: _motion,
+                    time: _controller.value,
+                  ),
                 ),
               ),
             ),

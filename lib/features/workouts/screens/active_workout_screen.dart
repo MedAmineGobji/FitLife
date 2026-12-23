@@ -10,6 +10,8 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
 import '../../profile/providers/profile_provider.dart';
+import '../demo/demo_figure.dart';
+import '../demo/exercise_demos.dart';
 import '../providers/workout_provider.dart';
 import '../providers/workout_session.dart';
 import '../widgets/exercises_builder.dart';
@@ -203,9 +205,9 @@ class _SessionViewState extends State<_SessionView> {
                         style: muted,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 20),
                       _PhaseRing(session: session),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 16),
                       _SetsBar(progress: session.progress),
                       const SizedBox(height: 8),
                       Text(
@@ -293,8 +295,23 @@ class _PhaseRing extends StatelessWidget {
       ),
       _ => ('${session.exercise.defaultReps}', l10n.workoutReps),
     };
-    return SizedBox.square(
-      dimension: 220,
+    final demo = exerciseDemos[session.exercise.id];
+    final number = session.isPaused
+        ? Icon(
+            Icons.pause_rounded,
+            size: 56,
+            color: theme.colorScheme.onSurfaceVariant,
+          )
+        : Text(
+            big,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontSize: demo == null ? 56 : 48,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          );
+    final label = Text(small, style: theme.textTheme.titleMedium);
+    final ring = SizedBox.square(
+      dimension: demo == null ? 220 : 240,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -309,29 +326,48 @@ class _PhaseRing extends StatelessWidget {
                 : theme.colorScheme.tertiary,
             backgroundColor: theme.colorScheme.surfaceContainerHigh,
           ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (session.isPaused)
-                  Icon(
-                    Icons.pause_rounded,
-                    size: 64,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  )
-                else
-                  Text(
-                    big,
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontSize: 56,
-                    ),
-                  ),
-                Text(small, style: theme.textTheme.titleMedium),
-              ],
+          if (demo == null)
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [number, label],
+              ),
+            )
+          else
+            Container(
+              margin: const EdgeInsets.all(12),
+              // Le dessin tient dans le cercle, sans toucher les bords.
+              padding: const EdgeInsets.all(22),
+              clipBehavior: Clip.antiAlias,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: demoBackground,
+              ),
+              child: ExcludeSemantics(
+                child: DemoCompanion(
+                  demo: demo,
+                  // Au repos, il attend. Avant de commencer, il montre.
+                  isMoving:
+                      !session.isPaused && session.phase != SessionPhase.rest,
+                  isHolding: working && remaining != null,
+                ),
+              ),
             ),
-          ),
         ],
       ),
+    );
+    if (demo == null) return ring;
+    return Column(
+      children: [
+        ring,
+        const SizedBox(height: 12),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          children: [number, label],
+        ),
+      ],
     );
   }
 }

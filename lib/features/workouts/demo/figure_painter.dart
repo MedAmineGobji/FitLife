@@ -11,7 +11,8 @@ class FigurePainter extends CustomPainter {
     required this.lift,
     required this.isFront,
     required this.farLeg,
-    required this.top,
+    required this.frame,
+    this.showGround = true,
     required this.body,
     required this.arms,
     required this.ground,
@@ -22,8 +23,9 @@ class FigurePainter extends CustomPainter {
   final bool isFront;
   final double farLeg;
 
-  /// Haut du cadre : plus bas pour les exercices au sol, dessinés plus grand.
-  final double top;
+  /// Partie du dessin à montrer (voir [Pose]).
+  final Rect frame;
+  final bool showGround;
   final Color body;
   final Color arms;
   final Color ground;
@@ -33,24 +35,25 @@ class FigurePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final bounds = Rect.fromLTRB(0, top, 240, 190);
     final scale = math.min(
-      size.width / bounds.width,
-      size.height / bounds.height,
+      size.width / frame.width,
+      size.height / frame.height,
     );
     canvas
       ..save()
       ..translate(
-        (size.width - bounds.width * scale) / 2 - bounds.left * scale,
-        (size.height - bounds.height * scale) / 2 - bounds.top * scale,
+        (size.width - frame.width * scale) / 2 - frame.left * scale,
+        (size.height - frame.height * scale) / 2 - frame.top * scale,
       )
-      ..scale(scale)
-      ..drawLine(
+      ..scale(scale);
+    if (showGround) {
+      canvas.drawLine(
         const Offset(8, Pose.floor + 4),
         const Offset(232, Pose.floor + 4),
         _stroke(ground, 3),
-      )
-      ..translate(0, -lift);
+      );
+    }
+    canvas.translate(0, -lift);
     isFront ? _paintFront(canvas) : _paintSide(canvas);
     canvas.restore();
   }
@@ -157,5 +160,6 @@ class FigurePainter extends CustomPainter {
   bool shouldRepaint(FigurePainter oldDelegate) =>
       pose != oldDelegate.pose ||
       lift != oldDelegate.lift ||
-      body != oldDelegate.body;
+      body != oldDelegate.body ||
+      frame != oldDelegate.frame;
 }
