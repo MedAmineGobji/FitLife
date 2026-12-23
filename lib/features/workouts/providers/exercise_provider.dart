@@ -12,6 +12,11 @@ class ExerciseProvider extends ChangeNotifier {
   ViewState<List<Exercise>> _state = const ViewLoading();
   ViewState<List<Exercise>> get state => _state;
 
+  List<Exercise> get exercises => switch (_state) {
+    ViewData(:final value) => value,
+    _ => const [],
+  };
+
   /// Change de source avec la session. Appelé pendant la construction : le
   /// chargement est donc différé.
   void follow(ExerciseRepository repository) {

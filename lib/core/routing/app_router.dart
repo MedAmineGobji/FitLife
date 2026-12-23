@@ -36,8 +36,12 @@ abstract final class AppRouter {
       AppRoutes.progress => const MainShell(initialTab: ShellTab.progress),
       AppRoutes.profile => const MainShell(initialTab: ShellTab.profile),
       AppRoutes.activeWorkout when arguments is ActiveWorkoutArgs =>
-        ActiveWorkoutScreen(exerciseId: arguments.exerciseId),
-      AppRoutes.workoutSummary => const WorkoutSummaryScreen(),
+        ActiveWorkoutScreen(exerciseIds: arguments.exerciseIds),
+      AppRoutes.workoutSummary when arguments is WorkoutSummaryArgs =>
+        WorkoutSummaryScreen(
+          workoutId: arguments.workoutId,
+          justFinished: arguments.justFinished,
+        ),
       AppRoutes.goals => const GoalsScreen(),
       AppRoutes.nutrition => const NutritionScreen(),
       AppRoutes.editProfile => const EditProfileScreen(),

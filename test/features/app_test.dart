@@ -147,12 +147,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ExerciseDetailsScreen), findsOneWidget);
     await tester.tap(find.text("Démarrer l'exercice"));
-    await tester.pumpAndSettle();
+    // Un minuteur tourne : pumpAndSettle n'aurait pas de fin.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     expect(
       tester
           .widget<ActiveWorkoutScreen>(find.byType(ActiveWorkoutScreen))
-          .exerciseId,
-      'squats',
+          .exerciseIds,
+      ['squats'],
     );
   });
 

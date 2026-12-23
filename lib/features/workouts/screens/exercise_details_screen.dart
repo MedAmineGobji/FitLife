@@ -130,7 +130,7 @@ class _Details extends StatelessWidget {
             onPressed: () =>
                 Navigator.of(context, rootNavigator: true).pushNamed(
                   AppRoutes.activeWorkout,
-                  arguments: ActiveWorkoutArgs(exerciseId: exercise.id),
+                  arguments: ActiveWorkoutArgs(exerciseIds: [exercise.id]),
                 ),
           ),
         ),

@@ -12,6 +12,7 @@ import 'features/profile/providers/profile_provider.dart';
 import 'features/settings/providers/locale_provider.dart';
 import 'features/settings/providers/theme_provider.dart';
 import 'features/workouts/providers/exercise_provider.dart';
+import 'features/workouts/providers/workout_provider.dart';
 import 'l10n/app_localizations.dart';
 
 class FitLifeApp extends StatefulWidget {
@@ -43,6 +44,10 @@ class _FitLifeAppState extends State<FitLifeApp> {
       ChangeNotifierProxyProvider<AuthProvider, ExerciseProvider>(
         create: (_) => ExerciseProvider(widget.data.local.exercises)..load(),
         update: (_, auth, exercises) => exercises!..follow(auth.data.exercises),
+      ),
+      ChangeNotifierProxyProvider<AuthProvider, WorkoutProvider>(
+        create: (_) => WorkoutProvider(),
+        update: (_, auth, workouts) => workouts!..follow(auth),
       ),
       ChangeNotifierProxyProvider<AuthProvider, ProfileProvider>(
         create: (_) => ProfileProvider(),

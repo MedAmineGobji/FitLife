@@ -32,7 +32,8 @@ flutter test
 4. Bouton retour Android : écran précédent, puis Accueil, puis fermeture.
 5. Créer un compte, fermer l'application, la rouvrir : la session est conservée.
 6. Profil > Modifier le profil : la taille et le poids apparaissent dans Firestore, collection `users`.
-7. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
+7. Faire une séance : elle apparaît dans Progression et sur l'accueil, et dans la collection `workouts` si vous avez un compte.
+8. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
 
 ## Organisation
 
@@ -62,6 +63,7 @@ test/               tests unitaires et de navigation
 | `firebase_core`, `cloud_firestore` | Connexion à Firebase et base de données |
 | `firebase_auth`, `google_sign_in` | Comptes par email et connexion Google |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
+| `clock`, `fake_async` (tests) | Heure remplaçable, pour tester le chronomètre |
 | `cupertino_icons` | Icônes iOS |
 
 ## Données
@@ -74,6 +76,12 @@ Les écrans passent par des repositories, qui existent en deux versions intercha
 Paramètres > Données indique si Firebase est configuré. Sans configuration, l'application reste en local et fonctionne normalement.
 
 Trois champs complètent le schéma : `goals.startValue` (nécessaire pour calculer l'avancement d'une perte de poids), `notifications.targetId` (élément à ouvrir) et `exercises.holdSeconds` (durée des postures).
+
+### Déroulé d'une séance
+
+5 secondes de préparation, puis pour chaque série : répétitions validées à la main ou posture chronométrée, et 30 secondes de repos. Ces durées sont dans `workout_session.dart`.
+
+Les calories sont une estimation : MET × 3,5 × poids ÷ 200 par minute, avec un MET moyen par catégorie (`calorie_estimate.dart`) et 70 kg si le poids n'est pas renseigné.
 
 ## Relier Firebase
 

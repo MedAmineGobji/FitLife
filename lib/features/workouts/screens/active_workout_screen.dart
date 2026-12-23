@@ -1,16 +1,370 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
-import '../../../core/widgets/upcoming_view.dart';
+import '../../../core/routing/app_routes.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/duration_format.dart';
+import '../../../core/widgets/buttons.dart';
+import '../../../core/widgets/state_views.dart';
+import '../../../data/models/exercise.dart';
+import '../../profile/providers/profile_provider.dart';
+import '../providers/workout_provider.dart';
+import '../providers/workout_session.dart';
+import '../widgets/exercises_builder.dart';
 
 class ActiveWorkoutScreen extends StatelessWidget {
-  const ActiveWorkoutScreen({super.key, required this.exerciseId});
+  const ActiveWorkoutScreen({super.key, required this.exerciseIds});
 
-  final String exerciseId;
+  final List<String> exerciseIds;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(context.l10n.activeWorkoutTitle)),
-    body: const UpcomingView(icon: Icons.timer_rounded, step: 7),
+  Widget build(BuildContext context) => ExercisesBuilder(
+    fullScreen: true,
+    builder: (context, all) {
+      final exercises = [
+        for (final id in exerciseIds) ...all.where((item) => item.id == id),
+      ];
+      if (exercises.isEmpty) {
+        return Scaffold(
+          appBar: AppBar(),
+          body: ErrorState(message: context.l10n.errorExerciseNotFound),
+        );
+      }
+      return _SessionView(exercises: exercises);
+    },
   );
+}
+
+class _SessionView extends StatefulWidget {
+  const _SessionView({required this.exercises});
+
+  final List<Exercise> exercises;
+
+  @override
+  State<_SessionView> createState() => _SessionViewState();
+}
+
+class _SessionViewState extends State<_SessionView> {
+  late final WorkoutSession _session = WorkoutSession(widget.exercises)
+    ..addListener(_onChange);
+  late (SessionPhase, int, int) _step = _currentStep;
+  bool _left = false;
+
+  (SessionPhase, int, int) get _currentStep =>
+      (_session.phase, _session.exerciseIndex, _session.completedSets);
+
+  @override
+  void dispose() {
+    _session.dispose();
+    super.dispose();
+  }
+
+  void _onChange() {
+    if (_step == _currentStep) return;
+    _step = _currentStep;
+    HapticFeedback.mediumImpact();
+    if (_session.phase == SessionPhase.finished) _complete();
+  }
+
+  void _complete() {
+    if (_left) return;
+    _left = true;
+    final l10n = context.l10n;
+    final provider = context.read<WorkoutProvider>();
+    final workout = _session.toWorkout(
+      id: provider.newId(),
+      userId: provider.userId,
+      title: widget.exercises.length == 1
+          ? l10n.exerciseText(widget.exercises.single.nameKey)
+          : l10n.category(widget.exercises.first.category),
+      weightKg: context.read<ProfileProvider>().profile?.weightKg,
+    );
+    final navigator = Navigator.of(context);
+    // Ferme une éventuelle boîte de dialogue ouverte à cet instant.
+    navigator.popUntil((route) => route is! PopupRoute);
+    if (workout == null) {
+      navigator.pop();
+      return;
+    }
+    provider.save(workout);
+    navigator.pushReplacementNamed(
+      AppRoutes.workoutSummary,
+      arguments: WorkoutSummaryArgs(workoutId: workout.id, justFinished: true),
+    );
+  }
+
+  Future<void> _confirmStop() async {
+    if (_session.phase == SessionPhase.finished) return;
+    final wasPaused = _session.isPaused;
+    if (!wasPaused) _session.togglePause();
+    final l10n = context.l10n;
+    final hasSets = _session.completedSets > 0;
+    final stop = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.workoutStopTitle),
+        content: Text(
+          hasSets ? l10n.workoutStopSaved : l10n.workoutStopNothing,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.workoutContinue),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.workoutStop),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (stop ?? false) {
+      _session.finish();
+    } else if (!wasPaused) {
+      _session.togglePause();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop && !_left) _confirmStop();
+    },
+    child: ListenableBuilder(
+      listenable: _session,
+      builder: (context, _) => _content(context),
+    ),
+  );
+
+  Widget _content(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final session = _session;
+    final exercise = session.exercise;
+    final muted = theme.textTheme.bodyLarge?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final resting =
+        session.phase == SessionPhase.ready ||
+        session.phase == SessionPhase.rest;
+
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text(l10n.activeWorkoutTitle),
+        actions: [
+          TextButton(onPressed: _confirmStop, child: Text(l10n.workoutStop)),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(AppTheme.pagePadding),
+                  child: Column(
+                    children: [
+                      Text(
+                        formatDuration(session.elapsed),
+                        textDirection: TextDirection.ltr,
+                        semanticsLabel:
+                            '${l10n.summaryDuration} '
+                            '${formatDuration(session.elapsed)}',
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontSize: 44,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.exerciseText(exercise.nameKey),
+                        style: theme.textTheme.titleLarge,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        [
+                          if (session.exercises.length > 1)
+                            l10n.workoutExerciseOf(
+                              session.exerciseIndex + 1,
+                              session.exercises.length,
+                            ),
+                          l10n.workoutSetOf(
+                            session.currentSet,
+                            exercise.defaultSets,
+                          ),
+                        ].join(' · '),
+                        style: muted,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 28),
+                      _PhaseRing(session: session),
+                      const SizedBox(height: 28),
+                      _SetsBar(progress: session.progress),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.workoutSetsDone(
+                          session.completedSets,
+                          session.totalSets,
+                        ),
+                        style: muted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(AppTheme.pagePadding),
+              child: Column(
+                children: [
+                  PrimaryButton(
+                    label: resting ? l10n.workoutSkipRest : l10n.workoutSetDone,
+                    icon: resting
+                        ? Icons.skip_next_rounded
+                        : Icons.check_rounded,
+                    onPressed: session.isPaused ? null : session.next,
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SecondaryButton(
+                          label: session.isPaused
+                              ? l10n.workoutResume
+                              : l10n.workoutPause,
+                          icon: session.isPaused
+                              ? Icons.play_arrow_rounded
+                              : Icons.pause_rounded,
+                          onPressed: session.togglePause,
+                        ),
+                      ),
+                      if (session.exerciseIndex <
+                          session.exercises.length - 1) ...[
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: SecondaryButton(
+                            label: l10n.workoutSkipExercise,
+                            onPressed: session.skipExercise,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Répétitions à faire, ou compte à rebours (posture, repos, préparation).
+class _PhaseRing extends StatelessWidget {
+  const _PhaseRing({required this.session});
+
+  final WorkoutSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final remaining = session.remaining;
+    final duration = session.phaseDuration;
+    final working = session.phase == SessionPhase.work;
+    final (big, small) = switch (session.phase) {
+      _ when session.isPaused => ('', l10n.workoutPaused),
+      SessionPhase.ready => (
+        '${secondsLeft(remaining!)}',
+        l10n.workoutGetReady,
+      ),
+      SessionPhase.rest => ('${secondsLeft(remaining!)}', l10n.workoutRest),
+      _ when remaining != null => (
+        '${secondsLeft(remaining)}',
+        l10n.workoutHold,
+      ),
+      _ => ('${session.exercise.defaultReps}', l10n.workoutReps),
+    };
+    return SizedBox.square(
+      dimension: 220,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CircularProgressIndicator(
+            value: remaining == null || duration == null
+                ? 1
+                : remaining.inMilliseconds / duration.inMilliseconds,
+            strokeWidth: 14,
+            strokeCap: StrokeCap.round,
+            color: working
+                ? theme.colorScheme.primary
+                : theme.colorScheme.tertiary,
+            backgroundColor: theme.colorScheme.surfaceContainerHigh,
+          ),
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (session.isPaused)
+                  Icon(
+                    Icons.pause_rounded,
+                    size: 64,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  )
+                else
+                  Text(
+                    big,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontSize: 56,
+                    ),
+                  ),
+                Text(small, style: theme.textTheme.titleMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SetsBar extends StatelessWidget {
+  const _SetsBar({required this.progress});
+
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return LayoutBuilder(
+      builder: (context, constraints) => Container(
+        height: 10,
+        width: constraints.maxWidth,
+        alignment: AlignmentDirectional.centerStart,
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(5),
+        ),
+        child: AnimatedContainer(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 350),
+          curve: Curves.easeOut,
+          width: constraints.maxWidth * progress,
+          decoration: BoxDecoration(
+            color: scheme.primary,
+            borderRadius: BorderRadius.circular(5),
+          ),
+        ),
+      ),
+    );
+  }
 }
