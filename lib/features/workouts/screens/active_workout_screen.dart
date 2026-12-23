@@ -7,6 +7,7 @@ import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/duration_format.dart';
 import '../../../core/widgets/buttons.dart';
+import '../../../core/widgets/messages.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
 import '../../profile/providers/profile_provider.dart';
@@ -14,6 +15,8 @@ import '../demo/demo_figure.dart';
 import '../demo/exercise_demos.dart';
 import '../providers/workout_provider.dart';
 import '../providers/workout_session.dart';
+import '../voice/voice_provider.dart';
+import '../voice/workout_coach.dart';
 import '../widgets/exercises_builder.dart';
 
 class ActiveWorkoutScreen extends StatelessWidget {
@@ -53,17 +56,58 @@ class _SessionViewState extends State<_SessionView> {
     ..addListener(_onChange);
   late (SessionPhase, int, int) _step = _currentStep;
   bool _left = false;
+  late final _coach = WorkoutCoach(_session);
+  late final _voice = context.read<VoiceProvider>();
+  String? _language;
+  bool _wasPaused = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = Localizations.localeOf(context).languageCode;
+    if (language == _language) return;
+    _language = language;
+    _voice.prepare(language).then((_) {
+      if (mounted) _talk();
+    });
+  }
+
+  void _talk() {
+    // La voix se prépare : la première consigne attend.
+    if (!_voice.isSpeaking) return;
+    final text = _coach.next(context.l10n);
+    if (text != null) _voice.speak(text);
+  }
+
+  Future<void> _toggleVoice() async {
+    final l10n = context.l10n;
+    if (_voice.isSpeaking) return _voice.setEnabled(false);
+    await _voice.setEnabled(true);
+    // La langue a pu être installée entre-temps.
+    final found = await _voice.prepare(_language!);
+    if (!mounted) return;
+    if (!found) return showMessage(context, l10n.voiceUnavailable);
+    _coach.repeat();
+    _talk();
+  }
 
   (SessionPhase, int, int) get _currentStep =>
       (_session.phase, _session.exerciseIndex, _session.completedSets);
 
   @override
   void dispose() {
+    // En fin de séance, la dernière phrase se termine sur le résumé.
+    if (_session.phase != SessionPhase.finished) _voice.stop();
     _session.dispose();
     super.dispose();
   }
 
   void _onChange() {
+    if (_session.isPaused != _wasPaused) {
+      _wasPaused = _session.isPaused;
+      if (_wasPaused) _voice.stop();
+    }
+    _talk();
     if (_step == _currentStep) return;
     _step = _currentStep;
     HapticFeedback.mediumImpact();
@@ -150,6 +194,8 @@ class _SessionViewState extends State<_SessionView> {
     final muted = theme.textTheme.bodyLarge?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    final voice = context.watch<VoiceProvider>();
+    final speaks = voice.isSpeaking;
     final resting =
         session.phase == SessionPhase.ready ||
         session.phase == SessionPhase.rest;
@@ -159,6 +205,14 @@ class _SessionViewState extends State<_SessionView> {
         automaticallyImplyLeading: false,
         title: Text(l10n.activeWorkoutTitle),
         actions: [
+          if (voice.isSupported)
+            IconButton(
+              tooltip: speaks ? l10n.voiceTurnOff : l10n.voiceTurnOn,
+              icon: Icon(
+                speaks ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+              ),
+              onPressed: _toggleVoice,
+            ),
           TextButton(onPressed: _confirmStop, child: Text(l10n.workoutStop)),
           const SizedBox(width: 8),
         ],

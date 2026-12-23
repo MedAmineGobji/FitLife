@@ -195,6 +195,10 @@
   "notificationChannel": "Séances et objectifs",
   "errorLoadNotifications": "Impossible de charger les notifications.",
   "adLabel": "Publicité",
+  "voiceTurnOn": "Activer le guide vocal",
+  "voiceTurnOff": "Couper le guide vocal",
+  "voiceUnavailable": "Ce téléphone n'a pas de voix dans cette langue. Vous pouvez l'ajouter dans ses réglages.",
+  "voiceFinished": "Séance terminée. Bravo !",
   "actionChoose": "Choisir",
   "foodSearchTitle": "Rechercher un aliment",
   "foodSearchHint": "Yaourt, riz, pomme…",
@@ -540,6 +544,38 @@
       "calories": {
         "type": "int",
         "format": "decimalPattern"
+      }
+    }
+  },
+  "voiceRest": "{count, plural, one{Repos, {count} seconde.} other{Repos, {count} secondes.}}",
+  "@voiceRest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceNext": "Prochain exercice : {name}.",
+  "@voiceNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHold": "{count, plural, one{Tenez {count} seconde.} other{Tenez {count} secondes.}}",
+  "@voiceHold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceReps": "{count, plural, one{C'est parti : {count} répétition.} other{C'est parti : {count} répétitions.}}",
+  "@voiceReps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

@@ -6,6 +6,7 @@ import 'app.dart';
 import 'data/data_source.dart';
 import 'data/services/admob_service.dart';
 import 'data/services/push_service.dart';
+import 'data/services/voice_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +23,7 @@ Future<void> main() async {
       data: data,
       push: DevicePushService(hasFirebase: data.isFirebaseReady),
       ads: AdMobService(),
+      voice: DeviceVoiceService(),
     ),
   );
 }
