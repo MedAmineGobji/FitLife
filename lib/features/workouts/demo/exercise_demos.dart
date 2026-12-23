@@ -48,11 +48,7 @@ final exerciseDemos = <String, ExerciseDemo>{
     mistake: _repeat(_pushUpWrong, _pushDownWrong, down: 1.4, hold: 0.5, up: 1),
   ),
   'plank': ExerciseDemo(
-    holding: const DemoMotion([
-      DemoFrame(_plank, step: 2),
-      DemoFrame(_plankBreath, step: 2, move: 1.6),
-      DemoFrame(_plank, step: 2, move: 1.6),
-    ]),
+    holding: _breathe(_plank, _plankBreath),
     top: 66,
     correct: const DemoMotion([
       DemoFrame(_plankStart, step: 0, hold: 1.2),
@@ -127,60 +123,56 @@ final exerciseDemos = <String, ExerciseDemo>{
       DemoFrame(_stand, step: 2, move: 0.9),
     ]),
   ),
-  'childs_pose': const ExerciseDemo(
-    holding: DemoMotion([
-      DemoFrame(_child, step: 2),
-      DemoFrame(_childBreath, step: 2, move: 2),
-      DemoFrame(_child, step: 2, move: 2),
-    ]),
+  'childs_pose': ExerciseDemo(
+    holding: _breathe(_child, _childBreath),
     top: 66,
-    correct: DemoMotion([
+    correct: const DemoMotion([
       DemoFrame(_kneel, step: 0, hold: 1.2),
       DemoFrame(_child, step: 1, move: 2, hold: 0.8),
       DemoFrame(_childBreath, step: 2, move: 1.6),
       DemoFrame(_child, step: 2, move: 1.6),
       DemoFrame(_kneel, step: 2, move: 1.8),
     ]),
-    mistake: DemoMotion([
+    mistake: const DemoMotion([
       DemoFrame(_kneel, step: 0, hold: 0.8),
       DemoFrame(_childWrong, step: 1, move: 2, hold: 2),
       DemoFrame(_kneel, step: 2, move: 1.8),
     ]),
   ),
-  'downward_dog': const ExerciseDemo(
-    holding: DemoMotion([DemoFrame(_dogHeels, step: 2, hold: 1)]),
+  'downward_dog': ExerciseDemo(
+    holding: _breathe(_dogHeels, _dogBreath),
     poster: 2,
     top: 66,
-    correct: DemoMotion([
+    correct: const DemoMotion([
       DemoFrame(_allFours, step: 0, hold: 1.2),
       DemoFrame(_dog, step: 1, move: 1.6, hold: 1),
       DemoFrame(_dogHeels, step: 2, move: 1.2, hold: 1.2),
       DemoFrame(_allFours, step: 2, move: 1.6),
     ]),
-    mistake: DemoMotion([
+    mistake: const DemoMotion([
       DemoFrame(_allFours, step: 0, hold: 0.8),
       DemoFrame(_dogWrong, step: 1, move: 1.6, hold: 2),
       DemoFrame(_allFours, step: 2, move: 1.6),
     ]),
   ),
-  'hamstring_stretch': const ExerciseDemo(
-    holding: DemoMotion([DemoFrame(_reach, step: 2, hold: 1)]),
+  'hamstring_stretch': ExerciseDemo(
+    holding: _breathe(_reach, _reachBreath),
     farLeg: 25,
     top: 66,
-    correct: DemoMotion([
+    correct: const DemoMotion([
       DemoFrame(_seated, step: 0, hold: 1.2),
       DemoFrame(_reach, step: 1, move: 1.8, hold: 0.4),
       DemoFrame(_reach, step: 2, hold: 2.2),
       DemoFrame(_seated, step: 2, move: 1.6),
     ]),
-    mistake: DemoMotion([
+    mistake: const DemoMotion([
       DemoFrame(_seated, step: 0, hold: 0.8),
       DemoFrame(_reachWrong, step: 1, move: 1.4, hold: 2),
       DemoFrame(_seated, step: 2, move: 1.4),
     ]),
   ),
   'shoulder_stretch': ExerciseDemo(
-    holding: const DemoMotion([DemoFrame(_armHeld, step: 1, hold: 1)]),
+    holding: _breathe(_armHeld, _armBreath),
     poster: 2,
     isFront: true,
     correct: DemoMotion([
@@ -198,6 +190,13 @@ final exerciseDemos = <String, ExerciseDemo>{
     ], swing: true),
   ),
 };
+
+/// Respiration lente dans une posture tenue : les appuis ne bougent pas.
+DemoMotion _breathe(Pose out, Pose inhale) => DemoMotion([
+  DemoFrame(out, step: 2, hold: 0.2),
+  DemoFrame(inhale, step: 2, move: 1.7, hold: 0.2),
+  DemoFrame(out, step: 2, move: 1.9),
+]);
 
 /// Départ (consigne 1), descente (consigne 2), retour (consigne 3).
 DemoMotion _repeat(
@@ -288,9 +287,9 @@ const _plank = Pose(
   toe: 60,
 );
 const _plankBreath = Pose(
-  hip: Offset(111, 152),
-  chest: Offset(159, 145),
-  head: Offset(178, 139),
+  hip: Offset(111, 148),
+  chest: Offset(159, 142),
+  head: Offset(178, 135),
   hand: Offset(181, 173),
   foot: Offset(34, 167),
   toe: 60,
@@ -405,12 +404,12 @@ const _child = Pose(
 );
 const _childBreath = Pose(
   hip: Offset(86, 156),
-  chest: Offset(133, 152),
-  head: Offset(152, 163),
+  chest: Offset(132, 150),
+  head: Offset(151, 161),
   hand: Offset(177, 173),
   foot: Offset(82, 172),
   toe: 180,
-  curve: 12,
+  curve: 13,
 );
 const _childWrong = Pose(
   hip: Offset(106, 124),
@@ -444,6 +443,14 @@ const _dogHeels = Pose(
   hand: Offset(164, 173),
   foot: Offset(70, 172),
 );
+const _dogBreath = Pose(
+  hip: Offset(107, 95),
+  chest: Offset(130, 137),
+  head: Offset(139, 156),
+  hand: Offset(164, 173),
+  foot: Offset(70, 168),
+  toe: 45,
+);
 const _dogWrong = Pose(
   hip: Offset(100, 114),
   chest: Offset(140, 132),
@@ -469,6 +476,16 @@ const _reach = Pose(
   chest: Offset(119, 130),
   head: Offset(134, 116),
   hand: Offset(158, 151),
+  foot: Offset(163, 171),
+  toe: -80,
+  farFoot: Offset(126, 173),
+  farToe: 0,
+);
+const _reachBreath = Pose(
+  hip: Offset(84, 166),
+  chest: Offset(111, 123),
+  head: Offset(125, 107),
+  hand: Offset(149, 146),
   foot: Offset(163, 171),
   toe: -80,
   farFoot: Offset(126, 173),
@@ -512,6 +529,15 @@ const _armHeld = Pose(
   head: Offset(120, 24),
   hand: Offset(149, 55),
   farHand: Offset(124, 51),
+  foot: Offset(110, 172),
+  farFoot: Offset(130, 172),
+);
+const _armBreath = Pose(
+  hip: Offset(120, 94),
+  chest: Offset(120, 44),
+  head: Offset(120, 20),
+  hand: Offset(149, 51),
+  farHand: Offset(124, 47),
   foot: Offset(110, 172),
   farFoot: Offset(130, 172),
 );

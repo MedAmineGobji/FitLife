@@ -213,6 +213,22 @@ void main() {
       for (final MapEntry(:key, :value) in exerciseDemos.entries)
         if (value.holding != null) key,
     };
+    for (final demo in exerciseDemos.values) {
+      final motion = demo.holding;
+      if (motion == null) continue;
+      // Le mouvement se voit, mais les pieds restent en place.
+      final heads = [
+        for (var time = 0.0; time < motion.seconds; time += 0.1)
+          motion.at(time).pose.head,
+      ];
+      final travel = heads.map((head) => (head - heads.first).distance);
+      expect(travel.reduce((a, b) => a > b ? a : b), inInclusiveRange(2, 14));
+      expect(motion.frames.last.pose.head, motion.frames.first.pose.head);
+      for (final frame in motion.frames) {
+        final moved = frame.pose.foot - motion.frames.first.pose.foot;
+        expect(moved.distance, lessThan(5));
+      }
+    }
     expect(held, {
       'plank',
       'childs_pose',

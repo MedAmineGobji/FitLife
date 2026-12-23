@@ -107,7 +107,7 @@ La fiche de chaque exercice montre un personnage animé : bon geste ou erreur co
 | `exercise_guides.dart` | Les conseils traduits |
 | `exercise_demo_view.dart` | L'affichage et les boutons |
 
-Pendant la séance, le personnage accompagne chaque série : il répète le geste, ou tient la posture pour un exercice chronométré. Il attend au repos et en pause.
+Pendant la séance, le personnage accompagne chaque série : il répète le geste, ou respire doucement dans la posture pour un exercice chronométré. Il attend au repos et en pause.
 
 Tout est dessiné par l'application : ni vidéo, ni connexion, ni droit d'auteur. La démonstration s'arrête après cinq répétitions, et ne démarre pas seule si le téléphone réduit les animations.
 
