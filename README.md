@@ -72,6 +72,7 @@ test/               tests unitaires et de navigation
 | `firebase_messaging` | Réception des notifications push |
 | `flutter_local_notifications` | Notifications créées par l'application, et push reçus au premier plan |
 | `google_mobile_ads` | Publicités de test |
+| `flutter_tts` | Guide vocal, avec la voix du téléphone |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
 | `clock`, `fake_async` (tests) | Heure remplaçable, pour tester le chronomètre |
 | `cupertino_icons` | Icônes iOS |
@@ -92,6 +93,33 @@ Trois champs complètent le schéma : `goals.startValue` (nécessaire pour calcu
 5 secondes de préparation, puis pour chaque série : répétitions validées à la main ou posture chronométrée, et 30 secondes de repos. Ces durées sont dans `workout_session.dart`.
 
 Les calories sont une estimation : MET × 3,5 × poids ÷ 200 par minute, avec un MET moyen par catégorie (`calorie_estimate.dart`) et 70 kg si le poids n'est pas renseigné.
+
+### Démonstrations animées
+
+La fiche de chaque exercice montre un personnage animé : bon geste ou erreur courante, étapes qui s'éclairent au bon moment, respiration, version plus facile et plus difficile.
+
+| Fichier (`lib/features/workouts/demo/`) | Rôle |
+|---|---|
+| `pose.dart` | Une pose, le calcul des coudes et genoux, le passage d'une pose à l'autre |
+| `exercise_demos.dart` | Les poses des 11 exercices, bon geste et erreur |
+| `figure_painter.dart` | Le dessin (`CustomPainter`) |
+| `demo_figure.dart` | Le personnage pendant la séance, et la vignette des listes |
+| `exercise_guides.dart` | Les conseils traduits |
+| `exercise_demo_view.dart` | L'affichage et les boutons |
+
+Pendant la séance, le personnage accompagne chaque série : il répète le geste, ou respire doucement dans la posture pour un exercice chronométré. Il attend au repos et en pause.
+
+Tout est dessiné par l'application : ni vidéo, ni connexion, ni droit d'auteur. La démonstration s'arrête après cinq répétitions, et ne démarre pas seule si le téléphone réduit les animations.
+
+**Ajouter un exercice** : ses données dans `assets/seed/exercises.json`, ses poses dans `exercise_demos.dart`, ses textes dans les trois fichiers ARB et une ligne dans `exercise_guides.dart`. Un test signale ce qui manque.
+
+### Guide vocal
+
+Pendant une séance, le téléphone annonce l'exercice, lit les étapes à la première série, compte « 3, 2, 1 » et annonce le repos. Le bouton haut-parleur le coupe, et ce choix est conservé.
+
+- `voice/workout_coach.dart` choisit la phrase, `data/services/voice_service.dart` la fait lire.
+- La voix est celle du téléphone, dans la langue de l'application. Si elle manque, la séance continue sans voix et un message l'explique.
+- La compilation Android affiche un avertissement sur `flutter_tts` (Kotlin) : il est sans effet avec les réglages actuels de `gradle.properties`.
 
 ### Objectifs et nutrition
 
@@ -166,7 +194,7 @@ Toutes les annonces utilisent les [identifiants de test de Google](https://devel
 
 ### Icône et images
 
-L'icône et le logo (une haltère) ont été dessinés pour ce projet : aucun droit à demander. Les exercices sont illustrés par des icônes Material. Pour ajouter des photos, choisir des images libres de droits et noter leur source ici.
+L'icône et le logo (une haltère) ont été dessinés pour ce projet : aucun droit à demander. Les démonstrations des exercices sont aussi dessinées par l'application (voir ci-dessous). Les autres illustrations sont des icônes Material.
 
 ## Relier Firebase
 

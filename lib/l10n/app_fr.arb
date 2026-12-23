@@ -72,6 +72,16 @@
   "exercisesEmptyHint": "Essayez un autre mot ou une autre catégorie.",
   "exercisesClear": "Effacer les filtres",
   "detailsMuscles": "Muscles sollicités",
+  "demoCorrect": "Bon geste",
+  "demoMistake": "Erreur",
+  "demoPlay": "Lancer la démonstration",
+  "demoPause": "Mettre en pause",
+  "demoLabel": "Démonstration animée de l'exercice",
+  "guideMistake": "À éviter",
+  "guideBreath": "Respiration",
+  "guideAdapt": "À votre niveau",
+  "guideEasier": "Plus facile",
+  "guideHarder": "Plus difficile",
   "detailsHowTo": "Consignes",
   "detailsVolume": "Volume",
   "detailsDuration": "Durée",
@@ -185,6 +195,10 @@
   "notificationChannel": "Séances et objectifs",
   "errorLoadNotifications": "Impossible de charger les notifications.",
   "adLabel": "Publicité",
+  "voiceTurnOn": "Activer le guide vocal",
+  "voiceTurnOff": "Couper le guide vocal",
+  "voiceUnavailable": "Guide vocal indisponible. Installez la voix dans les réglages du téléphone, rubrique Synthèse vocale.",
+  "voiceFinished": "Séance terminée. Bravo !",
   "actionChoose": "Choisir",
   "foodSearchTitle": "Rechercher un aliment",
   "foodSearchHint": "Yaourt, riz, pomme…",
@@ -270,6 +284,61 @@
   "exerciseHamstringStretchDesc": "Assis, une jambe tendue, penchez-vous vers l'avant sans arrondir le dos. Maintenez sans à-coups, puis changez de jambe.",
   "exerciseShoulderStretch": "Étirement des épaules",
   "exerciseShoulderStretchDesc": "Passez un bras devant la poitrine et maintenez-le avec l'autre. Gardez l'épaule basse, puis changez de côté.",
+  "guidePushUpsSteps": "Mains un peu plus larges que les épaules, corps bien aligné.\nDescendez en pliant les coudes, la poitrine près du sol.\nPoussez dans les mains jusqu'à tendre les bras.",
+  "guidePushUpsMistake": "Laisser le bassin tomber et creuser le bas du dos.",
+  "guidePushUpsEasier": "Posez les genoux au sol, ou poussez contre un mur.",
+  "guidePushUpsHarder": "Descendez en trois secondes, ou surélevez les pieds.",
+  "guidePushUpsBreath": "Inspirez en descendant, soufflez en poussant.",
+  "guideSquatsSteps": "Debout, pieds à largeur d'épaules, dos droit.\nPoussez les hanches en arrière et pliez les genoux.\nRemontez en appuyant sur les talons.",
+  "guideSquatsMistake": "Décoller les talons et arrondir le dos.",
+  "guideSquatsEasier": "Asseyez-vous sur une chaise, puis relevez-vous.",
+  "guideSquatsHarder": "Restez deux secondes en bas avant de remonter.",
+  "guideSquatsBreath": "Inspirez en descendant, soufflez en remontant.",
+  "guidePlankSteps": "Avant-bras au sol, coudes sous les épaules.\nDécollez les genoux et alignez tout le corps.\nSerrez le ventre et tenez la position.",
+  "guidePlankMistake": "Monter les fesses trop haut, ou les laisser tomber.",
+  "guidePlankEasier": "Gardez les genoux au sol.",
+  "guidePlankHarder": "Levez un pied de quelques centimètres, puis l'autre.",
+  "guidePlankBreath": "Respirez lentement, sans bloquer l'air.",
+  "guideLungesSteps": "Debout, buste droit, regard devant vous.\nFaites un grand pas en avant et pliez les deux genoux.\nPoussez sur le pied avant pour revenir, puis changez de jambe.",
+  "guideLungesMistake": "Pencher le buste et décoller le talon avant.",
+  "guideLungesEasier": "Tenez un mur et descendez moins bas.",
+  "guideLungesHarder": "Enchaînez en marchant, sans revenir en arrière.",
+  "guideLungesBreath": "Inspirez en descendant, soufflez en revenant.",
+  "guideJumpingJacksSteps": "Debout, pieds joints, bras le long du corps.\nSautez : écartez les pieds et montez les bras.\nSautez encore pour revenir au départ.",
+  "guideJumpingJacksMistake": "Ne monter les bras qu'à moitié et retomber lourdement.",
+  "guideJumpingJacksEasier": "Écartez un pied après l'autre, sans sauter.",
+  "guideJumpingJacksHarder": "Accélérez, ou pliez davantage les genoux.",
+  "guideJumpingJacksBreath": "Respirez régulièrement, au rythme des sauts.",
+  "guideHighKneesSteps": "Debout, buste droit, ventre serré.\nMontez un genou à hauteur de hanche.\nChangez de jambe en rythme, avec les bras.",
+  "guideHighKneesMistake": "Se pencher en arrière et lever à peine les genoux.",
+  "guideHighKneesEasier": "Marchez sur place en montant les genoux.",
+  "guideHighKneesHarder": "Accélérez pendant dix secondes, puis ralentissez.",
+  "guideHighKneesBreath": "Soufflez souvent et court, sans bloquer l'air.",
+  "guideBurpeesSteps": "Accroupissez-vous et posez les mains au sol.\nLancez les pieds en arrière, puis ramenez-les.\nRelevez-vous et sautez, bras vers le haut.",
+  "guideBurpeesMistake": "Laisser le bassin tomber quand les pieds partent en arrière.",
+  "guideBurpeesEasier": "Reculez un pied après l'autre et ne sautez pas.",
+  "guideBurpeesHarder": "Ajoutez une pompe avant de ramener les pieds.",
+  "guideBurpeesBreath": "Inspirez en descendant, soufflez en sautant.",
+  "guideChildsPoseSteps": "À genoux, assis sur les talons.\nPenchez-vous et allongez les bras devant vous.\nPosez le front et relâchez le dos.",
+  "guideChildsPoseMistake": "Décoller les fesses des talons et crisper les épaules.",
+  "guideChildsPoseEasier": "Glissez un coussin sous les fesses ou le front.",
+  "guideChildsPoseHarder": "Déplacez les mains d'un côté, puis de l'autre.",
+  "guideChildsPoseBreath": "Respirez lentement et profondément.",
+  "guideDownwardDogSteps": "À quatre pattes, mains devant les épaules.\nLevez les hanches et allongez le dos.\nApprochez les talons du sol, sans forcer.",
+  "guideDownwardDogMistake": "Arrondir le dos et regarder devant soi.",
+  "guideDownwardDogEasier": "Gardez les genoux pliés et les talons levés.",
+  "guideDownwardDogHarder": "Levez une jambe tendue, puis l'autre.",
+  "guideDownwardDogBreath": "Respirez lentement par le nez.",
+  "guideHamstringStretchSteps": "Assis, une jambe tendue, l'autre pliée.\nPenchez le buste vers l'avant, dos long.\nTenez sans à-coups, puis changez de jambe.",
+  "guideHamstringStretchMistake": "Arrondir le dos pour toucher ses pieds.",
+  "guideHamstringStretchEasier": "Pliez un peu le genou, ou passez une serviette sous le pied.",
+  "guideHamstringStretchHarder": "Penchez-vous un peu plus à chaque expiration.",
+  "guideHamstringStretchBreath": "Soufflez doucement en vous penchant.",
+  "guideShoulderStretchSteps": "Debout, passez un bras devant la poitrine.\nRapprochez-le avec l'autre bras et tenez.\nRelâchez, puis changez de côté.",
+  "guideShoulderStretchMistake": "Monter les épaules vers les oreilles.",
+  "guideShoulderStretchEasier": "Tirez moins fort, ou gardez le coude plié.",
+  "guideShoulderStretchHarder": "Tenez quinze secondes de plus de chaque côté.",
+  "guideShoulderStretchBreath": "Respirez calmement et relâchez les épaules.",
   "unitCm": "{value} cm",
   "@unitCm": {
     "placeholders": {
@@ -475,6 +544,38 @@
       "calories": {
         "type": "int",
         "format": "decimalPattern"
+      }
+    }
+  },
+  "voiceRest": "{count, plural, one{Repos, {count} seconde.} other{Repos, {count} secondes.}}",
+  "@voiceRest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceNext": "Prochain exercice : {name}.",
+  "@voiceNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voiceHold": "{count, plural, one{Tenez {count} seconde.} other{Tenez {count} secondes.}}",
+  "@voiceHold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceReps": "{count, plural, one{C'est parti : {count} répétition.} other{C'est parti : {count} répétitions.}}",
+  "@voiceReps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

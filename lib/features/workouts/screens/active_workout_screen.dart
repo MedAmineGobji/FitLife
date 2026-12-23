@@ -10,8 +10,12 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
 import '../../profile/providers/profile_provider.dart';
+import '../demo/demo_figure.dart';
+import '../demo/exercise_demos.dart';
 import '../providers/workout_provider.dart';
 import '../providers/workout_session.dart';
+import '../voice/voice_provider.dart';
+import '../voice/workout_coach.dart';
 import '../widgets/exercises_builder.dart';
 
 class ActiveWorkoutScreen extends StatelessWidget {
@@ -51,17 +55,78 @@ class _SessionViewState extends State<_SessionView> {
     ..addListener(_onChange);
   late (SessionPhase, int, int) _step = _currentStep;
   bool _left = false;
+  late final _coach = WorkoutCoach(_session);
+  late final _voice = context.read<VoiceProvider>();
+  String? _language;
+  bool _wasPaused = false;
+
+  /// Message affiché en haut : une SnackBar cacherait les boutons.
+  bool _voiceProblem = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice.addListener(_onVoice);
+  }
+
+  void _onVoice() {
+    if (mounted && _voice.takeFailure()) {
+      setState(() => _voiceProblem = true);
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = Localizations.localeOf(context).languageCode;
+    if (language == _language) return;
+    _language = language;
+    _voice.prepare(language).then((found) {
+      if (!mounted) return;
+      if (found) return _talk();
+      if (_voice.isSupported && _voice.isEnabled) {
+        setState(() => _voiceProblem = true);
+      }
+    });
+  }
+
+  void _talk() {
+    // La voix se prépare : la première consigne attend.
+    if (!_voice.isSpeaking) return;
+    final text = _coach.next(context.l10n);
+    if (text != null) _voice.speak(text);
+  }
+
+  Future<void> _toggleVoice() async {
+    if (_voice.isSpeaking) return _voice.setEnabled(false);
+    await _voice.setEnabled(true);
+    // La langue a pu être installée entre-temps.
+    final found = await _voice.prepare(_language!);
+    if (!mounted) return;
+    setState(() => _voiceProblem = !found);
+    if (!found) return;
+    _coach.repeat();
+    _talk();
+  }
 
   (SessionPhase, int, int) get _currentStep =>
       (_session.phase, _session.exerciseIndex, _session.completedSets);
 
   @override
   void dispose() {
+    _voice.removeListener(_onVoice);
+    // En fin de séance, la dernière phrase se termine sur le résumé.
+    if (_session.phase != SessionPhase.finished) _voice.stop();
     _session.dispose();
     super.dispose();
   }
 
   void _onChange() {
+    if (_session.isPaused != _wasPaused) {
+      _wasPaused = _session.isPaused;
+      if (_wasPaused) _voice.stop();
+    }
+    _talk();
     if (_step == _currentStep) return;
     _step = _currentStep;
     HapticFeedback.mediumImpact();
@@ -148,6 +213,8 @@ class _SessionViewState extends State<_SessionView> {
     final muted = theme.textTheme.bodyLarge?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
+    final voice = context.watch<VoiceProvider>();
+    final speaks = voice.isSpeaking;
     final resting =
         session.phase == SessionPhase.ready ||
         session.phase == SessionPhase.rest;
@@ -157,6 +224,14 @@ class _SessionViewState extends State<_SessionView> {
         automaticallyImplyLeading: false,
         title: Text(l10n.activeWorkoutTitle),
         actions: [
+          if (voice.isSupported)
+            IconButton(
+              tooltip: speaks ? l10n.voiceTurnOff : l10n.voiceTurnOn,
+              icon: Icon(
+                speaks ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+              ),
+              onPressed: _toggleVoice,
+            ),
           TextButton(onPressed: _confirmStop, child: Text(l10n.workoutStop)),
           const SizedBox(width: 8),
         ],
@@ -164,6 +239,22 @@ class _SessionViewState extends State<_SessionView> {
       body: SafeArea(
         child: Column(
           children: [
+            if (_voiceProblem)
+              ListTile(
+                leading: Icon(
+                  Icons.volume_off_rounded,
+                  color: theme.colorScheme.tertiary,
+                ),
+                title: Text(
+                  l10n.voiceUnavailable,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                trailing: IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => setState(() => _voiceProblem = false),
+                ),
+              ),
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
@@ -203,9 +294,9 @@ class _SessionViewState extends State<_SessionView> {
                         style: muted,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 20),
                       _PhaseRing(session: session),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 16),
                       _SetsBar(progress: session.progress),
                       const SizedBox(height: 8),
                       Text(
@@ -293,8 +384,23 @@ class _PhaseRing extends StatelessWidget {
       ),
       _ => ('${session.exercise.defaultReps}', l10n.workoutReps),
     };
-    return SizedBox.square(
-      dimension: 220,
+    final demo = exerciseDemos[session.exercise.id];
+    final number = session.isPaused
+        ? Icon(
+            Icons.pause_rounded,
+            size: 56,
+            color: theme.colorScheme.onSurfaceVariant,
+          )
+        : Text(
+            big,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontSize: demo == null ? 56 : 48,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          );
+    final label = Text(small, style: theme.textTheme.titleMedium);
+    final ring = SizedBox.square(
+      dimension: demo == null ? 220 : 240,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -309,29 +415,48 @@ class _PhaseRing extends StatelessWidget {
                 : theme.colorScheme.tertiary,
             backgroundColor: theme.colorScheme.surfaceContainerHigh,
           ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (session.isPaused)
-                  Icon(
-                    Icons.pause_rounded,
-                    size: 64,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  )
-                else
-                  Text(
-                    big,
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontSize: 56,
-                    ),
-                  ),
-                Text(small, style: theme.textTheme.titleMedium),
-              ],
+          if (demo == null)
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [number, label],
+              ),
+            )
+          else
+            Container(
+              margin: const EdgeInsets.all(12),
+              // Le dessin tient dans le cercle, sans toucher les bords.
+              padding: const EdgeInsets.all(22),
+              clipBehavior: Clip.antiAlias,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: demoBackground,
+              ),
+              child: ExcludeSemantics(
+                child: DemoCompanion(
+                  demo: demo,
+                  // Au repos, il attend. Avant de commencer, il montre.
+                  isMoving:
+                      !session.isPaused && session.phase != SessionPhase.rest,
+                  isHolding: working && remaining != null,
+                ),
+              ),
             ),
-          ),
         ],
       ),
+    );
+    if (demo == null) return ring;
+    return Column(
+      children: [
+        ring,
+        const SizedBox(height: 12),
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          children: [number, label],
+        ),
+      ],
     );
   }
 }

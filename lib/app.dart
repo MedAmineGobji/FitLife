@@ -9,6 +9,7 @@ import 'data/data_source.dart';
 import 'data/repositories/food_repository.dart';
 import 'data/services/ad_service.dart';
 import 'data/services/push_service.dart';
+import 'data/services/voice_service.dart';
 import 'features/ads/workout_ads.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
@@ -21,6 +22,7 @@ import 'features/settings/providers/locale_provider.dart';
 import 'features/settings/providers/theme_provider.dart';
 import 'features/workouts/providers/exercise_provider.dart';
 import 'features/workouts/providers/workout_provider.dart';
+import 'features/workouts/voice/voice_provider.dart';
 import 'l10n/app_localizations.dart';
 
 class FitLifeApp extends StatefulWidget {
@@ -31,6 +33,7 @@ class FitLifeApp extends StatefulWidget {
     this.foods,
     this.push,
     this.ads,
+    this.voice,
     this.initialRoute = AppRoutes.splash,
   });
 
@@ -43,6 +46,9 @@ class FitLifeApp extends StatefulWidget {
 
   /// `null` : aucune publicité.
   final AdService? ads;
+
+  /// `null` : pas de guide vocal.
+  final VoiceService? voice;
   final String initialRoute;
 
   @override
@@ -59,6 +65,9 @@ class _FitLifeAppState extends State<FitLifeApp> {
       Provider(create: (_) => widget.foods ?? FoodRepository()),
       Provider<AdService?>.value(value: widget.ads),
       Provider(create: (_) => WorkoutAds(widget.preferences, widget.ads)),
+      ChangeNotifierProvider(
+        create: (_) => VoiceProvider(widget.preferences, widget.voice),
+      ),
       ChangeNotifierProvider(create: (_) => ThemeProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => LocaleProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => AuthProvider(widget.data)),

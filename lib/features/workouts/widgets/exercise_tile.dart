@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../data/models/exercise.dart';
+import '../demo/demo_figure.dart';
+import '../demo/exercise_demos.dart';
 import 'exercise_artwork.dart';
 
 class ExerciseTile extends StatelessWidget {
@@ -14,6 +16,7 @@ class ExerciseTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final demo = exerciseDemos[exercise.id];
     return Card(
       child: InkWell(
         onTap: () => Navigator.of(context).pushNamed(
@@ -30,7 +33,9 @@ class ExerciseTile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   child: SizedBox.square(
                     dimension: 64,
-                    child: ExerciseArtwork(category: exercise.category),
+                    child: demo == null
+                        ? ExerciseArtwork(category: exercise.category)
+                        : DemoThumbnail(demo: demo),
                   ),
                 ),
               ),
