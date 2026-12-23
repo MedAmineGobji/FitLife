@@ -38,7 +38,8 @@ flutter test
 10. Nutrition > Ajouter un aliment > Rechercher un aliment : chercher « yaourt », choisir un produit, les calories se remplissent. Recommencer en mode avion avec « riz ».
 11. Finir une séance : le téléphone demande l'autorisation, affiche « Séance enregistrée », et toucher la notification ouvre le résumé.
 12. Envoyer un push depuis la console (voir « Notifications ») : application ouverte, en arrière-plan, puis fermée.
-13. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
+13. Entraînements : une bannière « Test Ad » s'affiche en bas de la page. Finir trois séances : une annonce de test plein écran s'ouvre en quittant le troisième résumé.
+14. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
 
 ## Organisation
 
@@ -70,6 +71,7 @@ test/               tests unitaires et de navigation
 | `dio` | Requêtes vers l'API Open Food Facts |
 | `firebase_messaging` | Réception des notifications push |
 | `flutter_local_notifications` | Notifications créées par l'application, et push reçus au premier plan |
+| `google_mobile_ads` | Publicités de test |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
 | `clock`, `fake_async` (tests) | Heure remplaçable, pour tester le chronomètre |
 | `cupertino_icons` | Icônes iOS |
@@ -141,6 +143,30 @@ L'écran « Rechercher un aliment » interroge [Open Food Facts](https://openfoo
 4. Pour choisir l'écran ouvert, ajouter une donnée personnalisée : clé `targetRoute`, valeur `/goals`, `/progress`, `/nutrition`, `/workouts` ou `/home`. Pour une séance : `targetRoute` = `/workout-summary` et `workoutId` = son identifiant. Toute autre valeur ouvre l'écran Notifications.
 
 Sur iOS, les push demandent un compte Apple Developer, une clé APNs dans la console Firebase et la capacité « Push Notifications » dans Xcode.
+
+### Publicités
+
+Toutes les annonces utilisent les [identifiants de test de Google](https://developers.google.com/admob/flutter/test-ads). Un test échoue si un autre identifiant est ajouté.
+
+| Format | Où et quand |
+|---|---|
+| Bannière | Bas de la page Entraînements, avec la mention « Publicité » |
+| Interstitielle | En quittant le résumé d'une séance, au plus une fois toutes les trois séances |
+
+| Fichier | Rôle |
+|---|---|
+| `lib/core/config/ad_config.dart` | Identifiants de test et fréquence |
+| `lib/data/services/admob_service.dart` | Chargement et affichage |
+| `lib/features/ads/` | Bannière, et règle d'affichage après une séance |
+
+- **Sans annonce** (hors ligne, échec) : la bannière n'occupe aucune place et l'interstitielle est reportée. L'application n'attend jamais une publicité.
+- **Vie privée** : les annonces demandées sont non personnalisées, et aucune donnée de sport ou de santé n'est transmise.
+- **Version release** : `android/app/proguard-rules.pro` garde deux classes dont les publicités ont besoin. Sans ce fichier, l'application se ferme dès l'ouverture.
+- **Avant une vraie publication** : il faudrait un compte AdMob, de vrais identifiants et un message de consentement (UMP) pour les pays qui l'exigent.
+
+### Icône et images
+
+L'icône et le logo (une haltère) ont été dessinés pour ce projet : aucun droit à demander. Les exercices sont illustrés par des icônes Material. Pour ajouter des photos, choisir des images libres de droits et noter leur source ici.
 
 ## Relier Firebase
 

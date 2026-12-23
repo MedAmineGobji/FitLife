@@ -184,6 +184,7 @@
   "notificationGoalTitle": "Objectif atteint !",
   "notificationChannel": "Séances et objectifs",
   "errorLoadNotifications": "Impossible de charger les notifications.",
+  "adLabel": "Publicité",
   "actionChoose": "Choisir",
   "foodSearchTitle": "Rechercher un aliment",
   "foodSearchHint": "Yaourt, riz, pomme…",

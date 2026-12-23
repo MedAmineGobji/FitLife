@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +13,7 @@ import '../../../core/widgets/stat_card.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/workout.dart';
 import '../../../data/repositories/data_exception.dart';
+import '../../ads/workout_ads.dart';
 import '../providers/exercise_provider.dart';
 import '../providers/workout_provider.dart';
 import '../workout_title.dart';
@@ -32,6 +35,12 @@ class WorkoutSummaryScreen extends StatefulWidget {
 
 class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
   late Future<Workout?> _workout = _load();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.justFinished) context.read<WorkoutAds>().workoutFinished();
+  }
 
   Future<Workout?> _load() =>
       context.read<WorkoutProvider>().find(widget.workoutId);
@@ -82,8 +91,12 @@ class _Summary extends StatelessWidget {
     final done = results
         .where((result) => result.completedSets >= result.targetSets)
         .length;
-    void open(String route) =>
-        Navigator.of(context).pushNamedAndRemoveUntil(route, (_) => false);
+    void open(String route) {
+      final ads = context.read<WorkoutAds>();
+      Navigator.of(context).pushNamedAndRemoveUntil(route, (_) => false);
+      // Par-dessus l'écran suivant : l'annonce ne peut pas bloquer la sortie.
+      unawaited(ads.summaryClosed());
+    }
 
     String nameOf(String id) {
       for (final exercise in catalog) {

@@ -184,6 +184,7 @@
   "notificationGoalTitle": "Goal reached!",
   "notificationChannel": "Workouts and goals",
   "errorLoadNotifications": "Couldn't load your notifications.",
+  "adLabel": "Advertisement",
   "actionChoose": "Choose",
   "foodSearchTitle": "Search for a food",
   "foodSearchHint": "Yogurt, rice, apple…",

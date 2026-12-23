@@ -7,7 +7,9 @@ import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
 import 'data/repositories/food_repository.dart';
+import 'data/services/ad_service.dart';
 import 'data/services/push_service.dart';
+import 'features/ads/workout_ads.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
 import 'features/goals/providers/goals_provider.dart';
@@ -28,6 +30,7 @@ class FitLifeApp extends StatefulWidget {
     required this.data,
     this.foods,
     this.push,
+    this.ads,
     this.initialRoute = AppRoutes.splash,
   });
 
@@ -37,6 +40,9 @@ class FitLifeApp extends StatefulWidget {
 
   /// `null` : pas de notifications sur l'appareil, la liste reste disponible.
   final PushService? push;
+
+  /// `null` : aucune publicité.
+  final AdService? ads;
   final String initialRoute;
 
   @override
@@ -51,6 +57,8 @@ class _FitLifeAppState extends State<FitLifeApp> {
     providers: [
       Provider.value(value: widget.data),
       Provider(create: (_) => widget.foods ?? FoodRepository()),
+      Provider<AdService?>.value(value: widget.ads),
+      Provider(create: (_) => WorkoutAds(widget.preferences, widget.ads)),
       ChangeNotifierProvider(create: (_) => ThemeProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => LocaleProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => AuthProvider(widget.data)),
@@ -103,7 +111,13 @@ class _FitLifeAppState extends State<FitLifeApp> {
         locale: locale.locale,
         localeListResolutionCallback: LocaleProvider.resolve,
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        // Pas `AppLocalizations.localizationsDelegates` : selon la version de
+        // Flutter, cette liste vise l'ancien Material et plante en français
+        // et en arabe.
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         initialRoute: widget.initialRoute,
         // Une seule route au démarrage, sans empiler « / » dessous.
         onGenerateInitialRoutes: (name) => [

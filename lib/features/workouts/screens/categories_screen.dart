@@ -5,6 +5,7 @@ import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../data/models/exercise.dart';
+import '../../ads/ad_banner.dart';
 import '../../shell/widgets/menu_button.dart';
 import '../widgets/exercise_artwork.dart';
 import '../widgets/exercise_tile.dart';
@@ -67,6 +68,7 @@ class CategoriesScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: ExerciseTile(exercise: exercise),
               ),
+            const AdBanner(),
           ],
         ),
       ),
