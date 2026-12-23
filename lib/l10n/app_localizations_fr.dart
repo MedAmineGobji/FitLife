@@ -152,10 +152,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les mots de passe ne correspondent pas.';
 
   @override
-  String get demoNotice =>
-      'La connexion sera activée à l\'étape 5. Utilisez le mode démo.';
-
-  @override
   String get demoEnter => 'Explorer en mode démo';
 
   @override
@@ -315,6 +311,90 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsFirebaseMissing => 'Firebase non configuré';
 
   @override
+  String get settingsDataCloud => 'Synchronisées avec votre compte';
+
+  @override
+  String get settingsSignOut => 'Se déconnecter';
+
+  @override
+  String get actionSave => 'Enregistrer';
+
+  @override
+  String get errorOffline =>
+      'Pas de connexion. Vérifiez votre réseau et réessayez.';
+
+  @override
+  String get errorPermission =>
+      'Accès refusé. Déconnectez-vous, puis reconnectez-vous.';
+
+  @override
+  String get errorUnknown => 'Une erreur est survenue. Réessayez.';
+
+  @override
+  String get errorLoadProfile =>
+      'Impossible de charger votre profil. Réessayez.';
+
+  @override
+  String get savedOffline =>
+      'Enregistré sur l\'appareil. L\'envoi se fera au retour du réseau.';
+
+  @override
+  String get authInvalidCredentials => 'Email ou mot de passe incorrect.';
+
+  @override
+  String get authEmailInUse => 'Un compte existe déjà avec cet email.';
+
+  @override
+  String get authAccountDisabled => 'Ce compte est désactivé.';
+
+  @override
+  String get authOtherMethod =>
+      'Cet email utilise une autre méthode de connexion.';
+
+  @override
+  String get authTooManyRequests =>
+      'Trop de tentatives. Patientez quelques minutes.';
+
+  @override
+  String get authGoogleNotConfigured =>
+      'La connexion Google n\'est pas encore configurée.';
+
+  @override
+  String get authNotConfigured =>
+      'La connexion n\'est pas configurée. Utilisez le mode démo.';
+
+  @override
+  String get forgotSent =>
+      'Si un compte existe pour cet email, vous allez recevoir un lien.';
+
+  @override
+  String get validationNameTooLong => '40 caractères maximum.';
+
+  @override
+  String get validationHeight => 'Entre 50 et 260 cm.';
+
+  @override
+  String get validationWeight => 'Entre 20 et 400 kg.';
+
+  @override
+  String get fieldHeight => 'Taille (cm)';
+
+  @override
+  String get fieldWeight => 'Poids (kg)';
+
+  @override
+  String get profileHeight => 'Taille';
+
+  @override
+  String get profileWeight => 'Poids';
+
+  @override
+  String get profileEdit => 'Modifier le profil';
+
+  @override
+  String get profileSaved => 'Profil enregistré.';
+
+  @override
   String get settingsSaveError => 'Le réglage n\'a pas pu être enregistré.';
 
   @override
@@ -423,6 +503,29 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get exerciseShoulderStretchDesc =>
       'Passez un bras devant la poitrine et maintenez-le avec l\'autre. Gardez l\'épaule basse, puis changez de côté.';
+
+  @override
+  String unitCm(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString cm';
+  }
+
+  @override
+  String unitKg(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString kg';
+  }
+
+  @override
+  String homeGreetingName(String name) {
+    return 'Bonjour $name';
+  }
 
   @override
   String homeWeekProgress(int done, int goal) {

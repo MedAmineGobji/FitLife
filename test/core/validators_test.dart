@@ -12,6 +12,16 @@ void main() {
     expect(validators.name('Amine'), isNull);
   });
 
+  test('taille et poids, facultatifs', () {
+    for (final ok in ['', '168', '168.5', '168,5', '١٦٨']) {
+      expect(validators.height(ok), isNull, reason: ok);
+    }
+    for (final bad in ['12', '300', 'abc', '-170', '1e2']) {
+      expect(validators.height(bad), l10n.validationHeight, reason: bad);
+    }
+    expect(validators.weight('19'), l10n.validationWeight);
+  });
+
   test('email', () {
     expect(validators.email(null), l10n.validationEmailRequired);
     for (final bad in ['amine', 'a@b', 'a b@c.fr', '@c.fr', 'a@c..fr']) {

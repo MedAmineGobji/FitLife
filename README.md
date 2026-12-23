@@ -13,7 +13,9 @@ flutter pub get
 flutter run
 ```
 
-À l'écran de connexion, touchez **Explorer en mode démo** : les comptes seront activés avec Firebase.
+Créez un compte, ou touchez **Explorer en mode démo** pour essayer sans compte. En mode démo, les données restent sur l'appareil.
+
+Pour la connexion Google, chaque développeur lance une fois `activer_connexion_google.cmd` sur son PC, après un premier `flutter run` et un `firebase login`.
 
 ## Vérifier
 
@@ -28,6 +30,9 @@ flutter test
 2. Passer en arabe : menu, flèches et textes s'inversent.
 3. Ouvrir Entraînements > Cardio, aller sur Accueil, revenir : l'onglet a gardé sa place.
 4. Bouton retour Android : écran précédent, puis Accueil, puis fermeture.
+5. Créer un compte, fermer l'application, la rouvrir : la session est conservée.
+6. Profil > Modifier le profil : la taille et le poids apparaissent dans Firestore, collection `users`.
+7. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
 
 ## Organisation
 
@@ -55,6 +60,7 @@ test/               tests unitaires et de navigation
 | `shared_preferences` | Conservation du thème et de la langue |
 | `flutter_localizations`, `intl` | Traductions, sens de lecture, formats de nombres |
 | `firebase_core`, `cloud_firestore` | Connexion à Firebase et base de données |
+| `firebase_auth`, `google_sign_in` | Comptes par email et connexion Google |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
 | `cupertino_icons` | Icônes iOS |
 
@@ -63,7 +69,7 @@ test/               tests unitaires et de navigation
 Les écrans passent par des repositories, qui existent en deux versions interchangeables :
 
 - **locale** (`SharedPreferences`), pour le mode démo ;
-- **Firestore**, pour les utilisateurs connectés, à partir de l'étape 5.
+- **Firestore**, pour les utilisateurs connectés.
 
 Paramètres > Données indique si Firebase est configuré. Sans configuration, l'application reste en local et fonctionne normalement.
 
@@ -118,7 +124,12 @@ npm install
 npm test
 ```
 
+### Connexion Google
+
+Les méthodes « Email/mot de passe » et « Google » sont activées dans la console. Google n'accepte que les PC dont l'empreinte SHA-1 est enregistrée : c'est le rôle de `activer_connexion_google.cmd`. Sur un PC non enregistré, la fenêtre Google se ferme souvent sans message.
+
+Sur iOS, il faudra ajouter l'identifiant client et le schéma d'URL Google dans `ios/Runner/Info.plist`, depuis un Mac.
+
 ### Pour les étapes suivantes
 
-- Étape 5 : activer Authentication (email/mot de passe et Google). Pour Google sur Android, ajouter l'empreinte SHA-1 de chaque membre (`cd android`, puis `gradlew signingReport`, après un premier `flutter run`).
 - Étape 10 : le déploiement d'une Cloud Function demande l'offre Firebase Blaze.

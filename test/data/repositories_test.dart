@@ -92,10 +92,7 @@ void main() {
         expect(await source.users.watch('alice').first, isNull);
         await source.users.createIfMissing(_profile('Alice'));
         await source.users.createIfMissing(_profile('Autre'));
-        expect(
-          (await source.users.watch('alice').first)!.displayName,
-          'Alice',
-        );
+        expect((await source.users.watch('alice').first)!.displayName, 'Alice');
         await source.users.update(_profile('Alice B.'));
         final updated = (await source.users.watch('alice').first)!;
         expect(updated.displayName, 'Alice B.');
@@ -135,7 +132,9 @@ void main() {
 
   test('sans configuration Firebase, l’application reste en local', () async {
     SharedPreferences.setMockInitialValues({});
-    final data = await AppData.initialize(await SharedPreferences.getInstance());
+    final data = await AppData.initialize(
+      await SharedPreferences.getInstance(),
+    );
     expect(data.isFirebaseReady, isFalse);
   });
 

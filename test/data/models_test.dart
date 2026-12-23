@@ -84,9 +84,9 @@ final samples = <String, Map<String, dynamic>>{
   ).toMap(),
 };
 
-String _encode(Object? value) => const JsonEncoder.withIndent(
-  '  ',
-).convert(jsonDecode(jsonEncode(value, toEncodable: _dates)));
+String _encode(Object? value) =>
+    const JsonEncoder.withIndent('  ')
+        .convert(jsonDecode(jsonEncode(value, toEncodable: _dates)));
 
 Object? _dates(Object? value) => (value! as DateTime).toIso8601String();
 
@@ -102,14 +102,16 @@ void main() {
   });
 
   test('chaque modèle se relit à l’identique, depuis dates et JSON', () {
-    final readers = <String, Map<String, dynamic> Function(Map<String, dynamic>)>{
-      'users': (map) => UserProfile.fromMap('alice', map).toMap(),
-      'workouts': (map) => Workout.fromMap('one', map).toMap(),
-      'goals': (map) => Goal.fromMap('one', map).toMap(),
-      'nutrition_entries': (map) => NutritionEntry.fromMap('one', map).toMap(),
-      'notifications': (map) => AppNotification.fromMap('one', map).toMap(),
-      'device_tokens': (map) => DeviceToken.fromMap('one', map).toMap(),
-    };
+    final readers =
+        <String, Map<String, dynamic> Function(Map<String, dynamic>)>{
+          'users': (map) => UserProfile.fromMap('alice', map).toMap(),
+          'workouts': (map) => Workout.fromMap('one', map).toMap(),
+          'goals': (map) => Goal.fromMap('one', map).toMap(),
+          'nutrition_entries': (map) =>
+              NutritionEntry.fromMap('one', map).toMap(),
+          'notifications': (map) => AppNotification.fromMap('one', map).toMap(),
+          'device_tokens': (map) => DeviceToken.fromMap('one', map).toMap(),
+        };
     expect(readers.keys.toSet(), samples.keys.toSet());
     for (final MapEntry(key: name, value: read) in readers.entries) {
       final sample = samples[name]!;

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/routing/app_routes.dart';
@@ -6,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/progress_ring.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/stat_card.dart';
+import '../../profile/providers/profile_provider.dart';
 import '../../shell/screens/main_shell.dart';
 import '../../shell/widgets/menu_button.dart';
 import '../../workouts/widgets/exercises_builder.dart';
@@ -25,6 +27,7 @@ class HomeScreen extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final shell = ShellScope.of(context);
+    final name = context.watch<ProfileProvider>().profile?.displayName;
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -52,7 +55,12 @@ class HomeScreen extends StatelessWidget {
           24,
         ),
         children: [
-          Text(l10n.homeGreeting, style: theme.textTheme.headlineMedium),
+          Text(
+            name == null
+                ? l10n.homeGreeting
+                : l10n.homeGreetingName(name.split(' ').first),
+            style: theme.textTheme.headlineMedium,
+          ),
           const SizedBox(height: 4),
           Text(l10n.homeSubtitle, style: muted),
           const SizedBox(height: 20),

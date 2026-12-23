@@ -1,10 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/exercise.dart';
+import '../../data/repositories/data_exception.dart';
 import '../../l10n/app_localizations.dart';
 
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
+}
+
+extension DataFailureL10n on AppLocalizations {
+  String dataFailure(DataFailure failure) => switch (failure) {
+    DataFailure.offline => errorOffline,
+    DataFailure.permissionDenied => errorPermission,
+    DataFailure.unknown => errorUnknown,
+  };
 }
 
 /// Traduit les clés et énumérations des données en textes affichables.

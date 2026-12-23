@@ -6,12 +6,15 @@ import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
+import 'features/auth/providers/auth_provider.dart';
+import 'features/auth/widgets/session_navigator.dart';
+import 'features/profile/providers/profile_provider.dart';
 import 'features/settings/providers/locale_provider.dart';
 import 'features/settings/providers/theme_provider.dart';
 import 'features/workouts/providers/exercise_provider.dart';
 import 'l10n/app_localizations.dart';
 
-class FitLifeApp extends StatelessWidget {
+class FitLifeApp extends StatefulWidget {
   const FitLifeApp({
     super.key,
     required this.preferences,
@@ -24,18 +27,34 @@ class FitLifeApp extends StatelessWidget {
   final String initialRoute;
 
   @override
+  State<FitLifeApp> createState() => _FitLifeAppState();
+}
+
+class _FitLifeAppState extends State<FitLifeApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+
+  @override
   Widget build(BuildContext context) => MultiProvider(
     providers: [
-      Provider.value(value: data),
-      ChangeNotifierProvider(create: (_) => ThemeProvider(preferences)),
-      ChangeNotifierProvider(create: (_) => LocaleProvider(preferences)),
-      ChangeNotifierProvider(
-        create: (_) => ExerciseProvider(data.local.exercises)..load(),
+      Provider.value(value: widget.data),
+      ChangeNotifierProvider(create: (_) => ThemeProvider(widget.preferences)),
+      ChangeNotifierProvider(create: (_) => LocaleProvider(widget.preferences)),
+      ChangeNotifierProvider(create: (_) => AuthProvider(widget.data)),
+      ChangeNotifierProxyProvider<AuthProvider, ExerciseProvider>(
+        create: (_) => ExerciseProvider(widget.data.local.exercises)..load(),
+        update: (_, auth, exercises) => exercises!..follow(auth.data.exercises),
+      ),
+      ChangeNotifierProxyProvider<AuthProvider, ProfileProvider>(
+        create: (_) => ProfileProvider(),
+        update: (_, auth, profile) => profile!..follow(auth),
       ),
     ],
     child: Consumer2<ThemeProvider, LocaleProvider>(
       builder: (context, theme, locale, _) => MaterialApp(
         title: 'FitLife',
+        navigatorKey: _navigatorKey,
+        builder: (_, child) =>
+            SessionNavigator(navigatorKey: _navigatorKey, child: child!),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
@@ -44,7 +63,7 @@ class FitLifeApp extends StatelessWidget {
         localeListResolutionCallback: LocaleProvider.resolve,
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
-        initialRoute: initialRoute,
+        initialRoute: widget.initialRoute,
         // Une seule route au démarrage, sans empiler « / » dessous.
         onGenerateInitialRoutes: (name) => [
           AppRouter.root(RouteSettings(name: name)),

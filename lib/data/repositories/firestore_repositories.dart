@@ -21,8 +21,7 @@ Object? _plain(Object? value) => switch (value) {
 };
 
 Map<String, dynamic> _data(DocumentSnapshot<Map<String, dynamic>> document) =>
-    _plain(document.data())!
-        as Map<String, dynamic>;
+    _plain(document.data())! as Map<String, dynamic>;
 
 Stream<R> _guardStream<R>(Stream<R> stream) =>
     stream.handleError((Object error) => throw DataException.from(error));

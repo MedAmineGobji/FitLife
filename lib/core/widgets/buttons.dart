@@ -21,10 +21,7 @@ class PrimaryButton extends StatelessWidget {
     child: FilledButton(
       onPressed: isLoading ? null : onPressed,
       child: isLoading
-          ? const SizedBox.square(
-              dimension: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.5),
-            )
+          ? const _ButtonSpinner()
           : _ButtonContent(label: label, icon: icon),
     ),
   );
@@ -36,19 +33,33 @@ class SecondaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.isLoading = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: OutlinedButton(
-      onPressed: onPressed,
-      child: _ButtonContent(label: label, icon: icon),
+      onPressed: isLoading ? null : onPressed,
+      child: isLoading
+          ? const _ButtonSpinner()
+          : _ButtonContent(label: label, icon: icon),
     ),
+  );
+}
+
+class _ButtonSpinner extends StatelessWidget {
+  const _ButtonSpinner();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.square(
+    dimension: 22,
+    child: CircularProgressIndicator(strokeWidth: 2.5),
   );
 }
 

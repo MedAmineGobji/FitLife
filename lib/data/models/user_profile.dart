@@ -40,6 +40,24 @@ class UserProfile {
   final DateTime createdAt;
   final DateTime? updatedAt;
 
+  /// Une taille ou un poids nul efface la valeur enregistrée.
+  UserProfile withDetails({
+    required String displayName,
+    required double? heightCm,
+    required double? weightKg,
+  }) => UserProfile(
+    id: id,
+    displayName: displayName,
+    email: email,
+    photoUrl: photoUrl,
+    heightCm: heightCm,
+    weightKg: weightKg,
+    preferredLanguage: preferredLanguage,
+    themeMode: themeMode,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+  );
+
   Map<String, dynamic> toMap() => {
     'displayName': displayName,
     'email': email,

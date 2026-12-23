@@ -149,10 +149,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validationPasswordMismatch => 'كلمتا المرور غير متطابقتين.';
 
   @override
-  String get demoNotice =>
-      'سيتم تفعيل تسجيل الدخول في الخطوة 5. استخدم الوضع التجريبي.';
-
-  @override
   String get demoEnter => 'استكشاف الوضع التجريبي';
 
   @override
@@ -309,6 +305,86 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsFirebaseMissing => 'لم يتم إعداد Firebase';
 
   @override
+  String get settingsDataCloud => 'متزامنة مع حسابك';
+
+  @override
+  String get settingsSignOut => 'تسجيل الخروج';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get errorOffline => 'لا يوجد اتصال. تحقّق من الشبكة وحاول مرة أخرى.';
+
+  @override
+  String get errorPermission =>
+      'تم رفض الوصول. سجّل الخروج ثم سجّل الدخول من جديد.';
+
+  @override
+  String get errorUnknown => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get errorLoadProfile => 'تعذّر تحميل ملفك الشخصي. حاول مرة أخرى.';
+
+  @override
+  String get savedOffline =>
+      'تم الحفظ على الجهاز. ستتم المزامنة عند عودة الاتصال.';
+
+  @override
+  String get authInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authEmailInUse => 'يوجد حساب بهذا البريد الإلكتروني بالفعل.';
+
+  @override
+  String get authAccountDisabled => 'هذا الحساب معطّل.';
+
+  @override
+  String get authOtherMethod => 'يستخدم هذا البريد طريقة أخرى لتسجيل الدخول.';
+
+  @override
+  String get authTooManyRequests => 'محاولات كثيرة. انتظر بضع دقائق.';
+
+  @override
+  String get authGoogleNotConfigured =>
+      'لم يتم إعداد تسجيل الدخول عبر Google بعد.';
+
+  @override
+  String get authNotConfigured =>
+      'لم يتم إعداد تسجيل الدخول. استخدم الوضع التجريبي.';
+
+  @override
+  String get forgotSent => 'إذا كان هناك حساب بهذا البريد، فستتلقّى رابطًا.';
+
+  @override
+  String get validationNameTooLong => '40 حرفًا كحدّ أقصى.';
+
+  @override
+  String get validationHeight => 'بين 50 و260 سم.';
+
+  @override
+  String get validationWeight => 'بين 20 و400 كغ.';
+
+  @override
+  String get fieldHeight => 'الطول (سم)';
+
+  @override
+  String get fieldWeight => 'الوزن (كغ)';
+
+  @override
+  String get profileHeight => 'الطول';
+
+  @override
+  String get profileWeight => 'الوزن';
+
+  @override
+  String get profileEdit => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileSaved => 'تم حفظ الملف الشخصي.';
+
+  @override
   String get settingsSaveError => 'تعذّر حفظ الإعداد.';
 
   @override
@@ -417,6 +493,29 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get exerciseShoulderStretchDesc =>
       'مرّر ذراعك أمام صدرك وثبّتها بالأخرى. أبقِ كتفك منخفضًا ثم بدّل الجانب.';
+
+  @override
+  String unitCm(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString سم';
+  }
+
+  @override
+  String unitKg(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString كغ';
+  }
+
+  @override
+  String homeGreetingName(String name) {
+    return 'مرحبًا $name';
+  }
 
   @override
   String homeWeekProgress(int done, int goal) {
