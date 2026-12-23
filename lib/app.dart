@@ -6,6 +6,7 @@ import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
+import 'data/repositories/food_repository.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
 import 'features/goals/providers/goals_provider.dart';
@@ -22,11 +23,13 @@ class FitLifeApp extends StatefulWidget {
     super.key,
     required this.preferences,
     required this.data,
+    this.foods,
     this.initialRoute = AppRoutes.splash,
   });
 
   final SharedPreferences preferences;
   final AppData data;
+  final FoodRepository? foods;
   final String initialRoute;
 
   @override
@@ -40,6 +43,7 @@ class _FitLifeAppState extends State<FitLifeApp> {
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       Provider.value(value: widget.data),
+      Provider(create: (_) => widget.foods ?? FoodRepository()),
       ChangeNotifierProvider(create: (_) => ThemeProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => LocaleProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => AuthProvider(widget.data)),

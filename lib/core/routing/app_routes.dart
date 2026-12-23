@@ -16,6 +16,7 @@ abstract final class AppRoutes {
   static const goalForm = '/goal-form';
   static const nutrition = '/nutrition';
   static const nutritionForm = '/nutrition-form';
+  static const foodSearch = '/food-search';
   static const profile = '/profile';
   static const editProfile = '/edit-profile';
   static const settings = '/settings';

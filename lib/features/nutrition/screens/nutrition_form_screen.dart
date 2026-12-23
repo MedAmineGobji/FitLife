@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/number_input.dart';
 import '../../../core/utils/save_feedback.dart';
@@ -12,6 +13,7 @@ import '../../../core/widgets/state_views.dart';
 import '../../../data/models/nutrition_entry.dart';
 import '../meal_icon.dart';
 import '../providers/nutrition_provider.dart';
+import 'food_search_screen.dart';
 
 /// Ajout d'un aliment, ou modification si [entryId] est fourni.
 class NutritionFormScreen extends StatefulWidget {
@@ -61,6 +63,20 @@ class _NutritionFormScreenState extends State<NutritionFormScreen> {
     _calories.dispose();
     _quantity.dispose();
     super.dispose();
+  }
+
+  Future<void> _searchFood() async {
+    final selection = await Navigator.of(context)
+        .pushNamed<FoodSelection>(AppRoutes.foodSearch);
+    if (selection == null || !mounted) return;
+    final weight = context.l10n.unitGrams(selection.grams);
+    // Limite du champ : le nom est raccourci, jamais la quantité.
+    final name = String.fromCharCodes(selection.food.name.runes.take(60));
+    setState(() {
+      _food.text = '$name ($weight)';
+      _calories.text = '${selection.food.caloriesFor(selection.grams)}';
+      _quantity.text = '1';
+    });
   }
 
   Future<void> _save() async {
@@ -117,6 +133,12 @@ class _NutritionFormScreenState extends State<NutritionFormScreen> {
                   DropdownMenuItem(value: meal, child: Text(l10n.meal(meal))),
               ],
               onChanged: (meal) => setState(() => _meal = meal!),
+            ),
+            const SizedBox(height: 14),
+            SecondaryButton(
+              label: l10n.foodSearchTitle,
+              icon: Icons.search_rounded,
+              onPressed: _searchFood,
             ),
             const SizedBox(height: 14),
             AppTextField(

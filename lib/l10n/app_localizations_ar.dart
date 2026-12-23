@@ -530,6 +530,52 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lessThanOneMinute => 'أقل من دقيقة';
 
   @override
+  String get actionChoose => 'اختيار';
+
+  @override
+  String get foodSearchTitle => 'البحث عن طعام';
+
+  @override
+  String get foodSearchHint => 'زبادي، أرز، تفاح…';
+
+  @override
+  String get foodSearchTooShort => 'أدخل حرفين على الأقل.';
+
+  @override
+  String get foodSearchEmpty => 'لم يتم العثور على طعام';
+
+  @override
+  String get foodSearchEmptyHint => 'جرّب كلمة أبسط، أو أدخل الطعام يدويًا.';
+
+  @override
+  String get foodSource =>
+      'البيانات: Open Food Facts، رخصة ODbL. القيم من مساهمات المستخدمين.';
+
+  @override
+  String get foodCommon => 'أطعمة شائعة، قيم متوسطة';
+
+  @override
+  String get foodOfflineResults => 'إليك الأطعمة الشائعة لدينا.';
+
+  @override
+  String get foodErrorOffline => 'لا يوجد اتصال بالإنترنت.';
+
+  @override
+  String get foodErrorTimeout => 'الخدمة بطيئة في الاستجابة.';
+
+  @override
+  String get foodErrorBusy => 'عمليات بحث كثيرة. انتظر دقيقة.';
+
+  @override
+  String get foodErrorUnavailable => 'الخدمة غير متاحة حاليًا.';
+
+  @override
+  String get fieldGrams => 'الكمية (غ أو مل)';
+
+  @override
+  String get validationGrams => 'بين 1 و5000.';
+
+  @override
   String get activeWorkoutTitle => 'الحصة الجارية';
 
   @override
@@ -949,6 +995,24 @@ class AppLocalizationsAr extends AppLocalizations {
     final String countString = countNumberFormat.format(count);
 
     return 'الكمية: $countString';
+  }
+
+  @override
+  String unitGrams(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString غ';
+  }
+
+  @override
+  String foodPer100g(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString سعرة لكل 100 غ';
   }
 
   @override

@@ -4,6 +4,7 @@ import '../../data/models/exercise.dart';
 import '../../data/models/goal.dart';
 import '../../data/models/nutrition_entry.dart';
 import '../../data/repositories/data_exception.dart';
+import '../../data/services/food_api.dart';
 import '../../l10n/app_localizations.dart';
 
 extension L10nContext on BuildContext {
@@ -15,6 +16,15 @@ extension DataFailureL10n on AppLocalizations {
     DataFailure.offline => errorOffline,
     DataFailure.permissionDenied => errorPermission,
     DataFailure.unknown => errorUnknown,
+  };
+}
+
+extension FoodL10n on AppLocalizations {
+  String foodFailure(FoodFailure failure) => switch (failure) {
+    FoodFailure.offline => foodErrorOffline,
+    FoodFailure.timeout => foodErrorTimeout,
+    FoodFailure.busy => foodErrorBusy,
+    FoodFailure.unavailable => foodErrorUnavailable,
   };
 }
 

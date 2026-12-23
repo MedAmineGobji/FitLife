@@ -35,16 +35,17 @@ flutter test
 7. Faire une séance : elle apparaît dans Progression et sur l'accueil, et dans la collection `workouts` si vous avez un compte.
 8. Créer un objectif de séances, puis faire une séance : l'avancement change tout seul.
 9. Ajouter un aliment dans Nutrition, changer de jour, revenir.
-10. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
+10. Nutrition > Ajouter un aliment > Rechercher un aliment : chercher « yaourt », choisir un produit, les calories se remplissent. Recommencer en mode avion avec « riz ».
+11. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
 
 ## Organisation
 
 ```text
-assets/seed/        exercices de démonstration (JSON)
+assets/seed/        exercices et aliments courants (JSON)
 firebase/           tests des règles et envoi des exercices (Node)
 firestore.rules     règles de sécurité
 lib/core/           thème, routes, traductions, validateurs, widgets communs
-lib/data/           modèles et repositories
+lib/data/           modèles, repositories et services (API, stockage)
 lib/features/       un dossier par fonctionnalité (screens, providers, widgets)
 lib/l10n/           fichiers ARB fr, en, ar et code généré
 test/               tests unitaires et de navigation
@@ -64,6 +65,7 @@ test/               tests unitaires et de navigation
 | `flutter_localizations`, `intl` | Traductions, sens de lecture, formats de nombres |
 | `firebase_core`, `cloud_firestore` | Connexion à Firebase et base de données |
 | `firebase_auth`, `google_sign_in` | Comptes par email et connexion Google |
+| `dio` | Requêtes vers l'API Open Food Facts |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
 | `clock`, `fake_async` (tests) | Heure remplaçable, pour tester le chronomètre |
 | `cupertino_icons` | Icônes iOS |
@@ -90,6 +92,22 @@ Les calories sont une estimation : MET × 3,5 × poids ÷ 200 par minute, avec u
 - Les objectifs de séances et de minutes se calculent depuis les séances faites après leur création. Le poids se met à jour à la main.
 - Si la taille est renseignée dans le profil, un objectif de perte de poids sous un IMC de 18,5 est refusé.
 - Le repère de 2 000 kcal de l'écran Nutrition est une moyenne indicative, pas un objectif personnel.
+
+### Recherche d'aliments (API REST)
+
+L'écran « Rechercher un aliment » interroge [Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-server/api/), une base collaborative, gratuite et sans clé.
+
+| Fichier | Rôle |
+|---|---|
+| `lib/data/services/food_api.dart` | Requête Dio, délais (8 s puis 12 s), erreurs HTTP |
+| `lib/data/models/food.dart` | Lecture du JSON, produits sans calories écartés |
+| `lib/data/repositories/food_repository.dart` | Mémoire des recherches, repli sur `assets/seed/foods.json` |
+| `lib/features/nutrition/screens/food_search_screen.dart` | `FutureBuilder` et `ListView.builder` |
+
+- **Limite** : 10 recherches par minute. La recherche part donc à la validation, pas à chaque lettre.
+- **Licence** : ODbL, la source est citée sous le champ de recherche.
+- **Contact** : le service demande une adresse email dans l'en-tête `User-Agent`. Ajoutez la vôtre dans `food_api.dart`.
+- **Panne ou hors ligne** : l'application propose 23 aliments courants, aux valeurs moyennes indicatives.
 
 ## Relier Firebase
 

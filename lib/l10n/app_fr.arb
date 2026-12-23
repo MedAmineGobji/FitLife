@@ -172,6 +172,21 @@
   "progressCalories": "Calories (est.)",
   "progressHistory": "Historique",
   "lessThanOneMinute": "Moins d'une minute",
+  "actionChoose": "Choisir",
+  "foodSearchTitle": "Rechercher un aliment",
+  "foodSearchHint": "Yaourt, riz, pomme…",
+  "foodSearchTooShort": "Saisissez au moins 2 lettres.",
+  "foodSearchEmpty": "Aucun aliment trouvé",
+  "foodSearchEmptyHint": "Essayez un mot plus simple, ou saisissez l'aliment à la main.",
+  "foodSource": "Données : Open Food Facts, licence ODbL. Valeurs saisies par ses contributeurs.",
+  "foodCommon": "Aliments courants, valeurs moyennes",
+  "foodOfflineResults": "Voici nos aliments courants.",
+  "foodErrorOffline": "Pas de connexion à Internet.",
+  "foodErrorTimeout": "Le service met trop de temps à répondre.",
+  "foodErrorBusy": "Trop de recherches. Patientez une minute.",
+  "foodErrorUnavailable": "Le service est indisponible pour le moment.",
+  "fieldGrams": "Quantité (g ou ml)",
+  "validationGrams": "Entre 1 et 5 000.",
   "activeWorkoutTitle": "Séance en cours",
   "summaryTitle": "Résumé de la séance",
   "upcomingTitle": "En cours de construction",
@@ -431,6 +446,24 @@
     "placeholders": {
       "count": {
         "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "unitGrams": "{value} g",
+  "@unitGrams": {
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "foodPer100g": "{count} kcal pour 100 g",
+  "@foodPer100g": {
+    "placeholders": {
+      "count": {
+        "type": "int",
         "format": "decimalPattern"
       }
     }

@@ -48,6 +48,9 @@ class Validators {
   String? quantity(String? value) =>
       _requiredNumber(value, 0.01, 1000, _l10n.validationQuantity);
 
+  String? grams(String? value) =>
+      _requiredNumber(value, 1, 5000, _l10n.validationGrams);
+
   String? _requiredNumber(String? value, num min, num max, String message) =>
       (value ?? '').trim().isEmpty
       ? message

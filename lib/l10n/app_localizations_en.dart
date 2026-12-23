@@ -536,6 +536,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessThanOneMinute => 'Less than a minute';
 
   @override
+  String get actionChoose => 'Choose';
+
+  @override
+  String get foodSearchTitle => 'Search for a food';
+
+  @override
+  String get foodSearchHint => 'Yogurt, rice, apple…';
+
+  @override
+  String get foodSearchTooShort => 'Enter at least 2 letters.';
+
+  @override
+  String get foodSearchEmpty => 'No food found';
+
+  @override
+  String get foodSearchEmptyHint =>
+      'Try a simpler word, or enter the food yourself.';
+
+  @override
+  String get foodSource =>
+      'Data: Open Food Facts, ODbL licence. Values entered by its contributors.';
+
+  @override
+  String get foodCommon => 'Common foods, average values';
+
+  @override
+  String get foodOfflineResults => 'Here are our common foods.';
+
+  @override
+  String get foodErrorOffline => 'No internet connection.';
+
+  @override
+  String get foodErrorTimeout => 'The service is taking too long to respond.';
+
+  @override
+  String get foodErrorBusy => 'Too many searches. Wait a minute.';
+
+  @override
+  String get foodErrorUnavailable => 'The service is unavailable right now.';
+
+  @override
+  String get fieldGrams => 'Amount (g or ml)';
+
+  @override
+  String get validationGrams => 'Between 1 and 5,000.';
+
+  @override
   String get activeWorkoutTitle => 'Active workout';
 
   @override
@@ -947,6 +994,24 @@ class AppLocalizationsEn extends AppLocalizations {
     final String countString = countNumberFormat.format(count);
 
     return 'Amount: $countString';
+  }
+
+  @override
+  String unitGrams(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString g';
+  }
+
+  @override
+  String foodPer100g(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString kcal per 100 g';
   }
 
   @override

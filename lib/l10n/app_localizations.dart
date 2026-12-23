@@ -1129,6 +1129,96 @@ abstract class AppLocalizations {
   /// **'Moins d\'une minute'**
   String get lessThanOneMinute;
 
+  /// No description provided for @actionChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir'**
+  String get actionChoose;
+
+  /// No description provided for @foodSearchTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un aliment'**
+  String get foodSearchTitle;
+
+  /// No description provided for @foodSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yaourt, riz, pomme…'**
+  String get foodSearchHint;
+
+  /// No description provided for @foodSearchTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez au moins 2 lettres.'**
+  String get foodSearchTooShort;
+
+  /// No description provided for @foodSearchEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun aliment trouvé'**
+  String get foodSearchEmpty;
+
+  /// No description provided for @foodSearchEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un mot plus simple, ou saisissez l\'aliment à la main.'**
+  String get foodSearchEmptyHint;
+
+  /// No description provided for @foodSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données : Open Food Facts, licence ODbL. Valeurs saisies par ses contributeurs.'**
+  String get foodSource;
+
+  /// No description provided for @foodCommon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aliments courants, valeurs moyennes'**
+  String get foodCommon;
+
+  /// No description provided for @foodOfflineResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voici nos aliments courants.'**
+  String get foodOfflineResults;
+
+  /// No description provided for @foodErrorOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion à Internet.'**
+  String get foodErrorOffline;
+
+  /// No description provided for @foodErrorTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le service met trop de temps à répondre.'**
+  String get foodErrorTimeout;
+
+  /// No description provided for @foodErrorBusy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de recherches. Patientez une minute.'**
+  String get foodErrorBusy;
+
+  /// No description provided for @foodErrorUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le service est indisponible pour le moment.'**
+  String get foodErrorUnavailable;
+
+  /// No description provided for @fieldGrams.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité (g ou ml)'**
+  String get fieldGrams;
+
+  /// No description provided for @validationGrams.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 1 et 5 000.'**
+  String get validationGrams;
+
   /// No description provided for @activeWorkoutTitle.
   ///
   /// In fr, this message translates to:
@@ -1662,6 +1752,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Quantité : {count}'**
   String portions(double count);
+
+  /// No description provided for @unitGrams.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} g'**
+  String unitGrams(double value);
+
+  /// No description provided for @foodPer100g.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} kcal pour 100 g'**
+  String foodPer100g(int count);
 
   /// No description provided for @unitMinutes.
   ///

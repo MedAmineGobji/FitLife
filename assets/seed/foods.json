@@ -1,0 +1,163 @@
+[
+  {
+    "id": "apple",
+    "fr": "Pomme",
+    "en": "Apple",
+    "ar": "تفاح",
+    "kcalPer100g": 52
+  },
+  {
+    "id": "banana",
+    "fr": "Banane",
+    "en": "Banana",
+    "ar": "موز",
+    "kcalPer100g": 89
+  },
+  {
+    "id": "orange",
+    "fr": "Orange",
+    "en": "Orange",
+    "ar": "برتقال",
+    "kcalPer100g": 47
+  },
+  {
+    "id": "dates",
+    "fr": "Dattes",
+    "en": "Dates",
+    "ar": "تمر",
+    "kcalPer100g": 282
+  },
+  {
+    "id": "tomato",
+    "fr": "Tomate",
+    "en": "Tomato",
+    "ar": "طماطم",
+    "kcalPer100g": 18
+  },
+  {
+    "id": "cucumber",
+    "fr": "Concombre",
+    "en": "Cucumber",
+    "ar": "خيار",
+    "kcalPer100g": 15
+  },
+  {
+    "id": "carrot",
+    "fr": "Carotte",
+    "en": "Carrot",
+    "ar": "جزر",
+    "kcalPer100g": 41
+  },
+  {
+    "id": "potato",
+    "fr": "Pomme de terre cuite",
+    "en": "Boiled potato",
+    "ar": "بطاطا مسلوقة",
+    "kcalPer100g": 87
+  },
+  {
+    "id": "rice",
+    "fr": "Riz blanc cuit",
+    "en": "Cooked white rice",
+    "ar": "أرز أبيض مطبوخ",
+    "kcalPer100g": 130
+  },
+  {
+    "id": "pasta",
+    "fr": "Pâtes cuites",
+    "en": "Cooked pasta",
+    "ar": "معكرونة مطبوخة",
+    "kcalPer100g": 158
+  },
+  {
+    "id": "couscous",
+    "fr": "Couscous cuit",
+    "en": "Cooked couscous",
+    "ar": "كسكسي مطبوخ",
+    "kcalPer100g": 112
+  },
+  {
+    "id": "whole_bread",
+    "fr": "Pain complet",
+    "en": "Whole wheat bread",
+    "ar": "خبز القمح الكامل",
+    "kcalPer100g": 247
+  },
+  {
+    "id": "chickpeas",
+    "fr": "Pois chiches cuits",
+    "en": "Cooked chickpeas",
+    "ar": "حمص مطبوخ",
+    "kcalPer100g": 164
+  },
+  {
+    "id": "lentils",
+    "fr": "Lentilles cuites",
+    "en": "Cooked lentils",
+    "ar": "عدس مطبوخ",
+    "kcalPer100g": 116
+  },
+  {
+    "id": "egg",
+    "fr": "Œuf dur",
+    "en": "Hard-boiled egg",
+    "ar": "بيض مسلوق",
+    "kcalPer100g": 155
+  },
+  {
+    "id": "chicken",
+    "fr": "Blanc de poulet grillé",
+    "en": "Grilled chicken breast",
+    "ar": "صدر دجاج مشوي",
+    "kcalPer100g": 165
+  },
+  {
+    "id": "tuna",
+    "fr": "Thon au naturel",
+    "en": "Canned tuna in water",
+    "ar": "تونة بالماء",
+    "kcalPer100g": 116
+  },
+  {
+    "id": "sardines",
+    "fr": "Sardines à l'huile",
+    "en": "Sardines in oil",
+    "ar": "سردين بالزيت",
+    "kcalPer100g": 208
+  },
+  {
+    "id": "milk",
+    "fr": "Lait demi-écrémé",
+    "en": "Semi-skimmed milk",
+    "ar": "حليب نصف دسم",
+    "kcalPer100g": 50
+  },
+  {
+    "id": "yogurt",
+    "fr": "Yaourt nature",
+    "en": "Plain yogurt",
+    "ar": "زبادي طبيعي",
+    "kcalPer100g": 61
+  },
+  {
+    "id": "olive_oil",
+    "fr": "Huile d'olive",
+    "en": "Olive oil",
+    "ar": "زيت الزيتون",
+    "kcalPer100g": 884
+  },
+  {
+    "id": "almonds",
+    "fr": "Amandes",
+    "en": "Almonds",
+    "ar": "لوز",
+    "kcalPer100g": 579
+  },
+  {
+    "id": "honey",
+    "fr": "Miel",
+    "en": "Honey",
+    "ar": "عسل",
+    "kcalPer100g": 304
+  }
+]
