@@ -93,6 +93,22 @@ Trois champs complètent le schéma : `goals.startValue` (nécessaire pour calcu
 
 Les calories sont une estimation : MET × 3,5 × poids ÷ 200 par minute, avec un MET moyen par catégorie (`calorie_estimate.dart`) et 70 kg si le poids n'est pas renseigné.
 
+### Démonstrations animées
+
+La fiche de chaque exercice montre un personnage animé : bon geste ou erreur courante, étapes qui s'éclairent au bon moment, respiration, version plus facile et plus difficile.
+
+| Fichier (`lib/features/workouts/demo/`) | Rôle |
+|---|---|
+| `pose.dart` | Une pose, le calcul des coudes et genoux, le passage d'une pose à l'autre |
+| `exercise_demos.dart` | Les poses des 11 exercices, bon geste et erreur |
+| `figure_painter.dart` | Le dessin (`CustomPainter`) |
+| `exercise_guides.dart` | Les conseils traduits |
+| `exercise_demo_view.dart` | L'affichage et les boutons |
+
+Tout est dessiné par l'application : ni vidéo, ni connexion, ni droit d'auteur. La démonstration s'arrête après cinq répétitions, et ne démarre pas seule si le téléphone réduit les animations.
+
+**Ajouter un exercice** : ses données dans `assets/seed/exercises.json`, ses poses dans `exercise_demos.dart`, ses textes dans les trois fichiers ARB et une ligne dans `exercise_guides.dart`. Un test signale ce qui manque.
+
 ### Objectifs et nutrition
 
 - Les objectifs de séances et de minutes se calculent depuis les séances faites après leur création. Le poids se met à jour à la main.
@@ -166,7 +182,7 @@ Toutes les annonces utilisent les [identifiants de test de Google](https://devel
 
 ### Icône et images
 
-L'icône et le logo (une haltère) ont été dessinés pour ce projet : aucun droit à demander. Les exercices sont illustrés par des icônes Material. Pour ajouter des photos, choisir des images libres de droits et noter leur source ici.
+L'icône et le logo (une haltère) ont été dessinés pour ce projet : aucun droit à demander. Les démonstrations des exercices sont aussi dessinées par l'application (voir ci-dessous). Les autres illustrations sont des icônes Material.
 
 ## Relier Firebase
 

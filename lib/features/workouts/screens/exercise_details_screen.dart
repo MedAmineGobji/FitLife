@@ -8,6 +8,9 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/stat_card.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
+import '../demo/exercise_demo_view.dart';
+import '../demo/exercise_demos.dart';
+import '../demo/exercise_guides.dart';
 import '../widgets/exercise_artwork.dart';
 import '../widgets/exercises_builder.dart';
 
@@ -39,6 +42,8 @@ class _Details extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final demo = exerciseDemos[exercise.id];
+    final guide = l10n.exerciseGuide(exercise.id);
     return Column(
       children: [
         Expanded(
@@ -47,20 +52,6 @@ class _Details extends StatelessWidget {
               horizontal: AppTheme.pagePadding,
             ),
             children: [
-              Hero(
-                tag: 'exercise-${exercise.id}',
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-                  child: SizedBox(
-                    height: 200,
-                    child: ExerciseArtwork(
-                      category: exercise.category,
-                      iconSize: 96,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
               Text(
                 l10n.exerciseText(exercise.nameKey),
                 style: theme.textTheme.headlineMedium,
@@ -74,6 +65,33 @@ class _Details extends StatelessWidget {
                   _Tag(l10n.difficulty(exercise.difficulty)),
                 ],
               ),
+              const SizedBox(height: 20),
+              if (demo != null && guide != null)
+                ExerciseDemoView(
+                  demo: demo,
+                  guide: guide,
+                  heroTag: 'exercise-${exercise.id}',
+                )
+              else ...[
+                Hero(
+                  tag: 'exercise-${exercise.id}',
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+                    child: SizedBox(
+                      height: 200,
+                      child: ExerciseArtwork(
+                        category: exercise.category,
+                        iconSize: 96,
+                      ),
+                    ),
+                  ),
+                ),
+                SectionHeader(title: l10n.detailsHowTo),
+                Text(
+                  l10n.exerciseText(exercise.descriptionKey),
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ],
               const SizedBox(height: 20),
               IntrinsicHeight(
                 child: Row(
@@ -96,11 +114,6 @@ class _Details extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-              SectionHeader(title: l10n.detailsHowTo),
-              Text(
-                l10n.exerciseText(exercise.descriptionKey),
-                style: theme.textTheme.bodyLarge,
               ),
               SectionHeader(title: l10n.detailsMuscles),
               Wrap(
