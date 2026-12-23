@@ -8,6 +8,8 @@ import '../../../core/widgets/section_header.dart';
 import '../../../data/data_source.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/widgets/auth_feedback.dart';
+import '../../notifications/notification_switch.dart';
+import '../../notifications/providers/notification_provider.dart';
 import '../providers/locale_provider.dart';
 import '../providers/theme_provider.dart';
 
@@ -27,6 +29,7 @@ class SettingsScreen extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final theme = context.watch<ThemeProvider>();
     final auth = context.watch<AuthProvider>();
+    final notifications = context.watch<NotificationProvider>();
     final signedIn = auth.user != null;
     final currentLanguage = Localizations.localeOf(context).languageCode;
 
@@ -104,9 +107,15 @@ class SettingsScreen extends StatelessWidget {
           Card(
             child: SwitchListTile(
               title: Text(l10n.navNotifications),
-              subtitle: Text(l10n.settingsNotificationsHint),
-              value: false,
-              onChanged: null,
+              subtitle: Text(
+                notifications.isSupported
+                    ? l10n.settingsNotificationsHint
+                    : l10n.settingsNotificationsUnavailable,
+              ),
+              value: notifications.isEnabled,
+              onChanged: notifications.isSupported && !notifications.isChanging
+                  ? (enabled) => changeNotifications(context, enabled)
+                  : null,
             ),
           ),
           SectionHeader(title: l10n.settingsData),

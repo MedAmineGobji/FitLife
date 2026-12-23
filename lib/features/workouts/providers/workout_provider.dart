@@ -43,6 +43,11 @@ class WorkoutProvider extends ChangeNotifier {
   Workout? _last;
   WorkoutSaveStatus? _saveStatus;
 
+  final _completed = StreamController<Workout>.broadcast();
+
+  /// Séances terminées puis enregistrées, une seule fois chacune.
+  Stream<Workout> get completed => _completed.stream;
+
   ViewState<List<Workout>> get state => _state;
 
   List<Workout> get workouts => switch (_state) {
@@ -131,6 +136,7 @@ class WorkoutProvider extends ChangeNotifier {
     if (_last != workout) return;
     _saveStatus = status;
     notifyListeners();
+    if (status != WorkoutSaveStatus.failed) _completed.add(workout);
   }
 
   Future<void> retrySave() async {
@@ -152,6 +158,7 @@ class WorkoutProvider extends ChangeNotifier {
   @override
   void dispose() {
     _subscription?.cancel();
+    _completed.close();
     super.dispose();
   }
 }

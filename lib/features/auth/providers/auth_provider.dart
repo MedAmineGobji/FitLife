@@ -59,6 +59,9 @@ class AuthProvider extends ChangeNotifier {
   Session _session = const SessionUnknown();
   AuthAction? _running;
 
+  /// À exécuter tant que le compte a encore accès à ses données.
+  Future<void> Function()? beforeSignOut;
+
   Session get session => _session;
 
   /// Action en cours, pour afficher son indicateur et bloquer les autres.
@@ -111,7 +114,10 @@ class AuthProvider extends ChangeNotifier {
       notifyListeners();
       return null;
     }
-    return _run(AuthAction.signOut, (auth) => auth.signOut());
+    return _run(AuthAction.signOut, (auth) async {
+      await beforeSignOut?.call();
+      await auth.signOut();
+    });
   }
 
   Future<AuthFailure?> _run(

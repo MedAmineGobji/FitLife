@@ -530,6 +530,44 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lessThanOneMinute => 'أقل من دقيقة';
 
   @override
+  String get actionEnable => 'تفعيل';
+
+  @override
+  String get notificationsReadAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notificationsEmpty => 'لا توجد إشعارات';
+
+  @override
+  String get notificationsEmptyHint =>
+      'أكمل حصة أو حقق هدفًا وسيظهر الإشعار هنا.';
+
+  @override
+  String get notificationsOffHint => 'الإشعارات متوقفة على هذا الهاتف.';
+
+  @override
+  String get notificationsDenied =>
+      'الهاتف يمنع الإشعارات. اسمح لتطبيق FitLife من إعداداته.';
+
+  @override
+  String get notificationDeleted => 'تم حذف الإشعار.';
+
+  @override
+  String get notificationDuringWorkout => 'أكمل حصتك أولًا.';
+
+  @override
+  String get notificationWorkoutTitle => 'تم حفظ الحصة';
+
+  @override
+  String get notificationGoalTitle => 'تم تحقيق الهدف!';
+
+  @override
+  String get notificationChannel => 'الحصص والأهداف';
+
+  @override
+  String get errorLoadNotifications => 'تعذّر تحميل الإشعارات.';
+
+  @override
   String get actionChoose => 'اختيار';
 
   @override
@@ -582,9 +620,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get summaryTitle => 'ملخّص الحصة';
 
   @override
-  String get upcomingTitle => 'قيد الإنشاء';
-
-  @override
   String get settingsLanguage => 'اللغة';
 
   @override
@@ -597,7 +632,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsThemeDark => 'داكن';
 
   @override
-  String get settingsNotificationsHint => 'متاح في الخطوة 10';
+  String get settingsNotificationsHint => 'الحصص المحفوظة والأهداف المحققة';
+
+  @override
+  String get settingsNotificationsUnavailable => 'غير متاحة على هذا الجهاز';
 
   @override
   String get settingsData => 'البيانات';
@@ -998,6 +1036,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String notificationWorkoutBody(String title, String duration, int calories) {
+    final intl.NumberFormat caloriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String caloriesString = caloriesNumberFormat.format(calories);
+
+    return '$title · $duration · $caloriesString سعرة';
+  }
+
+  @override
   String unitGrams(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -1058,16 +1105,6 @@ class AppLocalizationsAr extends AppLocalizations {
     final String valueString = valueNumberFormat.format(value);
 
     return '$valueString';
-  }
-
-  @override
-  String upcomingMessage(int step) {
-    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String stepString = stepNumberFormat.format(step);
-
-    return 'سيتم تطوير هذه الشاشة في الخطوة $stepString من الخطة.';
   }
 
   @override

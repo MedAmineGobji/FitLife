@@ -1,8 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/routing/app_router.dart';
+import '../../../core/routing/app_routes.dart';
+import '../../../core/widgets/messages.dart';
+import '../../notifications/notification_target.dart';
+import '../../notifications/providers/notification_provider.dart';
 import '../widgets/app_drawer.dart';
 
 enum ShellTab { home, workouts, progress, profile }
@@ -42,8 +47,58 @@ class MainShellState extends State<MainShell> {
   };
   late ShellTab _current = widget.initialTab;
 
+  late final _notifications = context.read<NotificationProvider>();
+
+  @override
+  void initState() {
+    super.initState();
+    _notifications.addListener(_openPending);
+    // Une notification a pu lancer l'application avant cet écran.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openPending());
+  }
+
+  void _openPending() {
+    if (!mounted) return;
+    final target = _notifications.takePending();
+    if (target != null) _openTarget(target);
+  }
+
+  void _openTarget(NotificationTarget target) {
+    final navigator = Navigator.of(context);
+    RouteSettings? top;
+    navigator.popUntil((route) {
+      if (route is PopupRoute) return false;
+      top = route.settings;
+      return true;
+    });
+    if (top?.name == AppRoutes.activeWorkout) {
+      showMessage(context, context.l10n.notificationDuringWorkout);
+      return;
+    }
+    final tab = switch (target.route) {
+      AppRoutes.home => ShellTab.home,
+      AppRoutes.workouts => ShellTab.workouts,
+      AppRoutes.progress => ShellTab.progress,
+      _ => null,
+    };
+    if (tab != null) {
+      navigator.popUntil((route) => route.isFirst);
+      open(tab);
+      return;
+    }
+    // Déjà à l'écran, ex. la séance que l'on vient de terminer.
+    final arguments = top?.arguments;
+    final isShown =
+        top?.name == target.route &&
+        (arguments is! WorkoutSummaryArgs || arguments.workoutId == target.id);
+    if (!isShown) {
+      navigator.pushNamed(target.route, arguments: target.arguments);
+    }
+  }
+
   @override
   void dispose() {
+    _notifications.removeListener(_openPending);
     for (final controller in _heroControllers.values) {
       controller.dispose();
     }

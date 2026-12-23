@@ -10,6 +10,7 @@ import '../../../core/widgets/stat_card.dart';
 import '../../profile/providers/profile_provider.dart';
 import '../../shell/screens/main_shell.dart';
 import '../../shell/widgets/menu_button.dart';
+import '../../notifications/providers/notification_provider.dart';
 import '../../workouts/providers/workout_provider.dart';
 import '../../workouts/widgets/exercises_builder.dart';
 import '../../workouts/widgets/workout_card.dart';
@@ -25,6 +26,7 @@ class HomeScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final shell = ShellScope.of(context);
     final week = context.watch<WorkoutProvider>().thisWeek;
+    final unread = context.watch<NotificationProvider>().unreadCount;
     final name = context.watch<ProfileProvider>().profile?.displayName;
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
@@ -36,7 +38,11 @@ class HomeScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: l10n.navNotifications,
-            icon: const Icon(Icons.notifications_outlined),
+            icon: Badge.count(
+              count: unread,
+              isLabelVisible: unread > 0,
+              child: const Icon(Icons.notifications_outlined),
+            ),
             onPressed: () => Navigator.of(
               context,
               rootNavigator: true,

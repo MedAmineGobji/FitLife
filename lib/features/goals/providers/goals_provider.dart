@@ -21,6 +21,11 @@ class GoalsProvider extends ChangeNotifier {
   List<Workout>? _workouts;
   final _syncing = <String>{};
 
+  final _achieved = StreamController<Goal>.broadcast();
+
+  /// Objectifs qui viennent d'être atteints.
+  Stream<Goal> get achieved => _achieved.stream;
+
   ViewState<List<Goal>> get state => _state;
 
   List<Goal> get _goals => switch (_state) {
@@ -97,7 +102,7 @@ class GoalsProvider extends ChangeNotifier {
       final value = goalCurrentValue(goal, workouts);
       if (value == goal.currentValue || !_syncing.add(goal.id)) continue;
       try {
-        await _repository!.save(withCurrentValue(goal, value));
+        await updateValue(goal, value);
       } catch (error) {
         debugPrint('Objectif ${goal.id} non synchronisé : $error');
       } finally {
@@ -109,8 +114,19 @@ class GoalsProvider extends ChangeNotifier {
   /// Les écritures échouent avec une `DataException`.
   Future<SaveResult> save(Goal goal) => _repository!.save(goal);
 
-  Future<SaveResult> updateValue(Goal goal, double value) =>
-      save(withCurrentValue(goal, value));
+  Future<SaveResult> updateValue(Goal goal, double value) async {
+    final userId = _userId;
+    final updated = withCurrentValue(goal, value);
+    final result = await save(updated);
+    if (goal.status == GoalStatus.active &&
+        updated.status == GoalStatus.completed &&
+        // La session a pu changer pendant l'enregistrement.
+        userId == _userId &&
+        !_achieved.isClosed) {
+      _achieved.add(updated);
+    }
+    return result;
+  }
 
   Future<SaveResult> delete(Goal goal) => _repository!.delete(goal.id);
 
@@ -120,6 +136,7 @@ class GoalsProvider extends ChangeNotifier {
   @override
   void dispose() {
     _subscription?.cancel();
+    _achieved.close();
     super.dispose();
   }
 }

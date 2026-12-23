@@ -1,8 +1,10 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'data/data_source.dart';
+import 'data/services/push_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,5 +12,14 @@ Future<void> main() async {
   // apparaissent dès l'ouverture, sans clignotement.
   final preferences = await SharedPreferences.getInstance();
   final data = await AppData.initialize(preferences);
-  runApp(FitLifeApp(preferences: preferences, data: data));
+  if (data.isFirebaseReady) {
+    FirebaseMessaging.onBackgroundMessage(onBackgroundPush);
+  }
+  runApp(
+    FitLifeApp(
+      preferences: preferences,
+      data: data,
+      push: DevicePushService(hasFirebase: data.isFirebaseReady),
+    ),
+  );
 }

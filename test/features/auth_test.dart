@@ -90,7 +90,7 @@ void main() {
     await tester.tap(find.text('Paramètres').last);
     await _settle(tester);
     expect(find.text('Synchronisées avec votre compte'), findsOneWidget);
-    await tester.ensureVisible(find.text('Se déconnecter'));
+    await tester.scrollUntilVisible(find.text('Se déconnecter'), 200);
     await _settle(tester);
     await tester.tap(find.text('Se déconnecter'));
     await _settle(tester);
