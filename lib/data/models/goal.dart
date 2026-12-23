@@ -61,6 +61,23 @@ class Goal implements UserRecord {
     return ((currentValue - startValue) / distance).clamp(0, 1).toDouble();
   }
 
+  Goal copyWith({
+    double? targetValue,
+    double? currentValue,
+    DateTime? deadline,
+    GoalStatus? status,
+  }) => Goal(
+    id: id,
+    userId: userId,
+    type: type,
+    startValue: startValue,
+    targetValue: targetValue ?? this.targetValue,
+    currentValue: currentValue ?? this.currentValue,
+    deadline: deadline ?? this.deadline,
+    status: status ?? this.status,
+    createdAt: createdAt,
+  );
+
   @override
   Map<String, dynamic> toMap() => {
     'userId': userId,

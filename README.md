@@ -33,7 +33,9 @@ flutter test
 5. Créer un compte, fermer l'application, la rouvrir : la session est conservée.
 6. Profil > Modifier le profil : la taille et le poids apparaissent dans Firestore, collection `users`.
 7. Faire une séance : elle apparaît dans Progression et sur l'accueil, et dans la collection `workouts` si vous avez un compte.
-8. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
+8. Créer un objectif de séances, puis faire une séance : l'avancement change tout seul.
+9. Ajouter un aliment dans Nutrition, changer de jour, revenir.
+10. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
 
 ## Organisation
 
@@ -82,6 +84,12 @@ Trois champs complètent le schéma : `goals.startValue` (nécessaire pour calcu
 5 secondes de préparation, puis pour chaque série : répétitions validées à la main ou posture chronométrée, et 30 secondes de repos. Ces durées sont dans `workout_session.dart`.
 
 Les calories sont une estimation : MET × 3,5 × poids ÷ 200 par minute, avec un MET moyen par catégorie (`calorie_estimate.dart`) et 70 kg si le poids n'est pas renseigné.
+
+### Objectifs et nutrition
+
+- Les objectifs de séances et de minutes se calculent depuis les séances faites après leur création. Le poids se met à jour à la main.
+- Si la taille est renseignée dans le profil, un objectif de perte de poids sous un IMC de 18,5 est refusé.
+- Le repère de 2 000 kcal de l'écran Nutrition est une moyenne indicative, pas un objectif personnel.
 
 ## Relier Firebase
 

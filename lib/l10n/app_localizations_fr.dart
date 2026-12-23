@@ -355,6 +355,192 @@ class AppLocalizationsFr extends AppLocalizations {
       'Calories estimées selon la durée, le type d\'exercice et votre poids (70 kg par défaut).';
 
   @override
+  String get actionCancel => 'Annuler';
+
+  @override
+  String get actionDelete => 'Supprimer';
+
+  @override
+  String get actionEdit => 'Modifier';
+
+  @override
+  String get actionMore => 'Plus d\'options';
+
+  @override
+  String get goalsAdd => 'Nouvel objectif';
+
+  @override
+  String get goalsEmpty => 'Aucun objectif';
+
+  @override
+  String get goalsEmptyHint => 'Fixez-vous un cap et suivez votre avancement.';
+
+  @override
+  String get goalsCompleted => 'Atteints';
+
+  @override
+  String get goalEdit => 'Modifier l\'objectif';
+
+  @override
+  String get goalSaved => 'Objectif enregistré.';
+
+  @override
+  String get goalDeleted => 'Objectif supprimé.';
+
+  @override
+  String get goalDeleteTitle => 'Supprimer cet objectif ?';
+
+  @override
+  String get goalDone => 'Objectif atteint';
+
+  @override
+  String get goalUpdateWeight => 'Mettre à jour mon poids';
+
+  @override
+  String get goalAutomaticHint =>
+      'L\'avancement se calcule tout seul à partir des séances faites après la création de l\'objectif.';
+
+  @override
+  String get goalTypeWeight => 'Poids';
+
+  @override
+  String get goalTypeWorkouts => 'Nombre de séances';
+
+  @override
+  String get goalTypeMinutes => 'Minutes d\'activité';
+
+  @override
+  String get fieldGoalType => 'Type d\'objectif';
+
+  @override
+  String get fieldCurrentWeight => 'Poids actuel (kg)';
+
+  @override
+  String get fieldTargetWeight => 'Poids visé (kg)';
+
+  @override
+  String get fieldTargetWorkouts => 'Séances à faire';
+
+  @override
+  String get fieldTargetMinutes => 'Minutes à atteindre';
+
+  @override
+  String get fieldDeadline => 'Date limite';
+
+  @override
+  String get validationPositiveInteger => 'Saisissez un nombre entier positif.';
+
+  @override
+  String get validationGoalSame => 'Le poids visé doit être différent.';
+
+  @override
+  String get validationGoalTooLow =>
+      'Ce poids est trop bas pour votre taille. Parlez-en à un professionnel de santé.';
+
+  @override
+  String get validationDeadline => 'Choisissez une date à venir.';
+
+  @override
+  String get errorLoadGoals =>
+      'Impossible de charger vos objectifs. Réessayez.';
+
+  @override
+  String get errorGoalNotFound => 'Cet objectif est introuvable.';
+
+  @override
+  String get mealBreakfast => 'Petit-déjeuner';
+
+  @override
+  String get mealLunch => 'Déjeuner';
+
+  @override
+  String get mealDinner => 'Dîner';
+
+  @override
+  String get mealSnack => 'Collation';
+
+  @override
+  String get nutritionToday => 'Aujourd\'hui';
+
+  @override
+  String get nutritionPreviousDay => 'Jour précédent';
+
+  @override
+  String get nutritionNextDay => 'Jour suivant';
+
+  @override
+  String get nutritionAdd => 'Ajouter un aliment';
+
+  @override
+  String get nutritionEdit => 'Modifier l\'aliment';
+
+  @override
+  String get nutritionEmpty => 'Aucun repas ce jour-là';
+
+  @override
+  String get nutritionEmptyHint =>
+      'Ajoutez ce que vous avez mangé pour suivre vos calories.';
+
+  @override
+  String get nutritionTotal => 'Total du jour';
+
+  @override
+  String get nutritionSaved => 'Aliment enregistré.';
+
+  @override
+  String get nutritionDeleted => 'Aliment supprimé.';
+
+  @override
+  String get nutritionDeleteTitle => 'Supprimer cet aliment ?';
+
+  @override
+  String get nutritionCaloriesHint =>
+      'Indiquez les calories pour toute la quantité mangée.';
+
+  @override
+  String get fieldMeal => 'Repas';
+
+  @override
+  String get fieldFood => 'Aliment';
+
+  @override
+  String get fieldCalories => 'Calories (kcal)';
+
+  @override
+  String get fieldQuantity => 'Portions';
+
+  @override
+  String get validationFoodRequired => 'L\'aliment est requis.';
+
+  @override
+  String get validationFoodTooLong => '80 caractères maximum.';
+
+  @override
+  String get validationCalories => 'Entre 1 et 10 000 kcal.';
+
+  @override
+  String get validationQuantity => 'Saisissez une quantité positive.';
+
+  @override
+  String get errorLoadNutrition =>
+      'Impossible de charger vos repas. Réessayez.';
+
+  @override
+  String get errorEntryNotFound => 'Cet aliment est introuvable.';
+
+  @override
+  String get progressMinutes => 'Minutes';
+
+  @override
+  String get progressCalories => 'Calories (est.)';
+
+  @override
+  String get progressHistory => 'Historique';
+
+  @override
+  String get lessThanOneMinute => 'Moins d\'une minute';
+
+  @override
   String get activeWorkoutTitle => 'Séance en cours';
 
   @override
@@ -689,6 +875,89 @@ class AppLocalizationsFr extends AppLocalizations {
       one: 'Démarrer la séance',
     );
     return '$_temp0';
+  }
+
+  @override
+  String goalUntil(String date) {
+    return 'Jusqu\'au $date';
+  }
+
+  @override
+  String goalLate(String date) {
+    return 'En retard : $date';
+  }
+
+  @override
+  String goalReachWeight(double weight) {
+    final intl.NumberFormat weightNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String weightString = weightNumberFormat.format(weight);
+
+    return 'Atteindre $weightString kg';
+  }
+
+  @override
+  String goalWeightStatus(double current, double start) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat startNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String startString = startNumberFormat.format(start);
+
+    return '$currentString kg · départ $startString kg';
+  }
+
+  @override
+  String goalDoWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faire $count séances',
+      one: 'Faire 1 séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalDoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bouger $count minutes',
+      one: 'Bouger 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalCountStatus(int current, int target) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString / $targetString';
+  }
+
+  @override
+  String nutritionReference(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Repère moyen indicatif : $countString kcal';
+  }
+
+  @override
+  String portions(double count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Quantité : $countString';
   }
 
   @override

@@ -23,7 +23,10 @@ class StatCard extends StatelessWidget {
           children: [
             Icon(icon, color: theme.colorScheme.primary),
             const SizedBox(height: 12),
-            Text(value, style: theme.textTheme.headlineSmall),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(value, style: theme.textTheme.headlineSmall),
+            ),
             Text(
               label,
               style: theme.textTheme.bodySmall?.copyWith(

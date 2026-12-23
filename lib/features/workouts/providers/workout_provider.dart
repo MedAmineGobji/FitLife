@@ -13,15 +13,22 @@ enum WorkoutSaveStatus { saving, saved, queued, failed }
 
 /// Bilan d'une période.
 class WorkoutStats {
-  const WorkoutStats(this.sessions, this.calories);
+  const WorkoutStats(this.sessions, this.calories, this.duration);
 
   factory WorkoutStats.of(Iterable<Workout> workouts) => WorkoutStats(
     workouts.length,
     workouts.fold(0, (sum, workout) => sum + workout.estimatedCalories),
+    Duration(
+      seconds: workouts.fold(
+        0,
+        (sum, workout) => sum + workout.durationSeconds,
+      ),
+    ),
   );
 
   final int sessions;
   final int calories;
+  final Duration duration;
 }
 
 /// Séances de la session en cours (compte ou mode démo), sur un an.

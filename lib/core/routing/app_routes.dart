@@ -13,7 +13,9 @@ abstract final class AppRoutes {
   static const workoutSummary = '/workout-summary';
   static const progress = '/progress';
   static const goals = '/goals';
+  static const goalForm = '/goal-form';
   static const nutrition = '/nutrition';
+  static const nutritionForm = '/nutrition-form';
   static const profile = '/profile';
   static const editProfile = '/edit-profile';
   static const settings = '/settings';
@@ -44,4 +46,14 @@ class WorkoutSummaryArgs {
   });
   final String workoutId;
   final bool justFinished;
+}
+
+class GoalFormArgs {
+  const GoalFormArgs({required this.goalId});
+  final String goalId;
+}
+
+class NutritionFormArgs {
+  const NutritionFormArgs({required this.entryId});
+  final String entryId;
 }

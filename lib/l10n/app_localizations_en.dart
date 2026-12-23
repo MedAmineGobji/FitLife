@@ -352,6 +352,190 @@ class AppLocalizationsEn extends AppLocalizations {
       'Calories are estimated from the duration, exercise type and your weight (70 kg by default).';
 
   @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionMore => 'More options';
+
+  @override
+  String get goalsAdd => 'New goal';
+
+  @override
+  String get goalsEmpty => 'No goals yet';
+
+  @override
+  String get goalsEmptyHint => 'Set a target and track your progress.';
+
+  @override
+  String get goalsCompleted => 'Achieved';
+
+  @override
+  String get goalEdit => 'Edit goal';
+
+  @override
+  String get goalSaved => 'Goal saved.';
+
+  @override
+  String get goalDeleted => 'Goal deleted.';
+
+  @override
+  String get goalDeleteTitle => 'Delete this goal?';
+
+  @override
+  String get goalDone => 'Goal achieved';
+
+  @override
+  String get goalUpdateWeight => 'Update my weight';
+
+  @override
+  String get goalAutomaticHint =>
+      'Progress is calculated automatically from workouts done after you create the goal.';
+
+  @override
+  String get goalTypeWeight => 'Weight';
+
+  @override
+  String get goalTypeWorkouts => 'Number of workouts';
+
+  @override
+  String get goalTypeMinutes => 'Active minutes';
+
+  @override
+  String get fieldGoalType => 'Goal type';
+
+  @override
+  String get fieldCurrentWeight => 'Current weight (kg)';
+
+  @override
+  String get fieldTargetWeight => 'Target weight (kg)';
+
+  @override
+  String get fieldTargetWorkouts => 'Workouts to do';
+
+  @override
+  String get fieldTargetMinutes => 'Minutes to reach';
+
+  @override
+  String get fieldDeadline => 'Deadline';
+
+  @override
+  String get validationPositiveInteger => 'Enter a positive whole number.';
+
+  @override
+  String get validationGoalSame => 'The target weight must be different.';
+
+  @override
+  String get validationGoalTooLow =>
+      'This weight is too low for your height. Talk to a health professional.';
+
+  @override
+  String get validationDeadline => 'Choose an upcoming date.';
+
+  @override
+  String get errorLoadGoals => 'Couldn\'t load your goals. Please try again.';
+
+  @override
+  String get errorGoalNotFound => 'This goal can\'t be found.';
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get mealSnack => 'Snack';
+
+  @override
+  String get nutritionToday => 'Today';
+
+  @override
+  String get nutritionPreviousDay => 'Previous day';
+
+  @override
+  String get nutritionNextDay => 'Next day';
+
+  @override
+  String get nutritionAdd => 'Add food';
+
+  @override
+  String get nutritionEdit => 'Edit food';
+
+  @override
+  String get nutritionEmpty => 'No meals on this day';
+
+  @override
+  String get nutritionEmptyHint => 'Add what you ate to track your calories.';
+
+  @override
+  String get nutritionTotal => 'Daily total';
+
+  @override
+  String get nutritionSaved => 'Food saved.';
+
+  @override
+  String get nutritionDeleted => 'Food deleted.';
+
+  @override
+  String get nutritionDeleteTitle => 'Delete this food?';
+
+  @override
+  String get nutritionCaloriesHint =>
+      'Enter the calories for the whole amount you ate.';
+
+  @override
+  String get fieldMeal => 'Meal';
+
+  @override
+  String get fieldFood => 'Food';
+
+  @override
+  String get fieldCalories => 'Calories (kcal)';
+
+  @override
+  String get fieldQuantity => 'Servings';
+
+  @override
+  String get validationFoodRequired => 'Food is required.';
+
+  @override
+  String get validationFoodTooLong => '80 characters maximum.';
+
+  @override
+  String get validationCalories => 'Between 1 and 10,000 kcal.';
+
+  @override
+  String get validationQuantity => 'Enter a positive amount.';
+
+  @override
+  String get errorLoadNutrition =>
+      'Couldn\'t load your meals. Please try again.';
+
+  @override
+  String get errorEntryNotFound => 'This food can\'t be found.';
+
+  @override
+  String get progressMinutes => 'Minutes';
+
+  @override
+  String get progressCalories => 'Calories (est.)';
+
+  @override
+  String get progressHistory => 'History';
+
+  @override
+  String get lessThanOneMinute => 'Less than a minute';
+
+  @override
   String get activeWorkoutTitle => 'Active workout';
 
   @override
@@ -680,6 +864,89 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'Start workout',
     );
     return '$_temp0';
+  }
+
+  @override
+  String goalUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String goalLate(String date) {
+    return 'Overdue: $date';
+  }
+
+  @override
+  String goalReachWeight(double weight) {
+    final intl.NumberFormat weightNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String weightString = weightNumberFormat.format(weight);
+
+    return 'Reach $weightString kg';
+  }
+
+  @override
+  String goalWeightStatus(double current, double start) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat startNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String startString = startNumberFormat.format(start);
+
+    return '$currentString kg · started at $startString kg';
+  }
+
+  @override
+  String goalDoWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Do $count workouts',
+      one: 'Do 1 workout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalDoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Be active for $count minutes',
+      one: 'Be active for 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalCountStatus(int current, int target) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString / $targetString';
+  }
+
+  @override
+  String nutritionReference(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Indicative average: $countString kcal';
+  }
+
+  @override
+  String portions(double count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Amount: $countString';
   }
 
   @override

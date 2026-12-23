@@ -8,6 +8,8 @@ import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
+import 'features/goals/providers/goals_provider.dart';
+import 'features/nutrition/providers/nutrition_provider.dart';
 import 'features/profile/providers/profile_provider.dart';
 import 'features/settings/providers/locale_provider.dart';
 import 'features/settings/providers/theme_provider.dart';
@@ -48,6 +50,21 @@ class _FitLifeAppState extends State<FitLifeApp> {
       ChangeNotifierProxyProvider<AuthProvider, WorkoutProvider>(
         create: (_) => WorkoutProvider(),
         update: (_, auth, workouts) => workouts!..follow(auth),
+      ),
+      ChangeNotifierProxyProvider2<
+        AuthProvider,
+        WorkoutProvider,
+        GoalsProvider
+      >(
+        // Actif dès le lancement : une séance fait avancer les objectifs
+        // même si leur écran n'est pas ouvert.
+        lazy: false,
+        create: (_) => GoalsProvider(),
+        update: (_, auth, workouts, goals) => goals!..follow(auth, workouts),
+      ),
+      ChangeNotifierProxyProvider<AuthProvider, NutritionProvider>(
+        create: (_) => NutritionProvider(),
+        update: (_, auth, nutrition) => nutrition!..follow(auth),
       ),
       ChangeNotifierProxyProvider<AuthProvider, ProfileProvider>(
         create: (_) => ProfileProvider(),

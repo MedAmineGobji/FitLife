@@ -112,6 +112,66 @@
   "summarySaveFailed": "L'enregistrement a échoué.",
   "summaryViewProgress": "Voir la progression",
   "summaryCaloriesHint": "Calories estimées selon la durée, le type d'exercice et votre poids (70 kg par défaut).",
+  "actionCancel": "Annuler",
+  "actionDelete": "Supprimer",
+  "actionEdit": "Modifier",
+  "actionMore": "Plus d'options",
+  "goalsAdd": "Nouvel objectif",
+  "goalsEmpty": "Aucun objectif",
+  "goalsEmptyHint": "Fixez-vous un cap et suivez votre avancement.",
+  "goalsCompleted": "Atteints",
+  "goalEdit": "Modifier l'objectif",
+  "goalSaved": "Objectif enregistré.",
+  "goalDeleted": "Objectif supprimé.",
+  "goalDeleteTitle": "Supprimer cet objectif ?",
+  "goalDone": "Objectif atteint",
+  "goalUpdateWeight": "Mettre à jour mon poids",
+  "goalAutomaticHint": "L'avancement se calcule tout seul à partir des séances faites après la création de l'objectif.",
+  "goalTypeWeight": "Poids",
+  "goalTypeWorkouts": "Nombre de séances",
+  "goalTypeMinutes": "Minutes d'activité",
+  "fieldGoalType": "Type d'objectif",
+  "fieldCurrentWeight": "Poids actuel (kg)",
+  "fieldTargetWeight": "Poids visé (kg)",
+  "fieldTargetWorkouts": "Séances à faire",
+  "fieldTargetMinutes": "Minutes à atteindre",
+  "fieldDeadline": "Date limite",
+  "validationPositiveInteger": "Saisissez un nombre entier positif.",
+  "validationGoalSame": "Le poids visé doit être différent.",
+  "validationGoalTooLow": "Ce poids est trop bas pour votre taille. Parlez-en à un professionnel de santé.",
+  "validationDeadline": "Choisissez une date à venir.",
+  "errorLoadGoals": "Impossible de charger vos objectifs. Réessayez.",
+  "errorGoalNotFound": "Cet objectif est introuvable.",
+  "mealBreakfast": "Petit-déjeuner",
+  "mealLunch": "Déjeuner",
+  "mealDinner": "Dîner",
+  "mealSnack": "Collation",
+  "nutritionToday": "Aujourd'hui",
+  "nutritionPreviousDay": "Jour précédent",
+  "nutritionNextDay": "Jour suivant",
+  "nutritionAdd": "Ajouter un aliment",
+  "nutritionEdit": "Modifier l'aliment",
+  "nutritionEmpty": "Aucun repas ce jour-là",
+  "nutritionEmptyHint": "Ajoutez ce que vous avez mangé pour suivre vos calories.",
+  "nutritionTotal": "Total du jour",
+  "nutritionSaved": "Aliment enregistré.",
+  "nutritionDeleted": "Aliment supprimé.",
+  "nutritionDeleteTitle": "Supprimer cet aliment ?",
+  "nutritionCaloriesHint": "Indiquez les calories pour toute la quantité mangée.",
+  "fieldMeal": "Repas",
+  "fieldFood": "Aliment",
+  "fieldCalories": "Calories (kcal)",
+  "fieldQuantity": "Portions",
+  "validationFoodRequired": "L'aliment est requis.",
+  "validationFoodTooLong": "80 caractères maximum.",
+  "validationCalories": "Entre 1 et 10 000 kcal.",
+  "validationQuantity": "Saisissez une quantité positive.",
+  "errorLoadNutrition": "Impossible de charger vos repas. Réessayez.",
+  "errorEntryNotFound": "Cet aliment est introuvable.",
+  "progressMinutes": "Minutes",
+  "progressCalories": "Calories (est.)",
+  "progressHistory": "Historique",
+  "lessThanOneMinute": "Moins d'une minute",
   "activeWorkoutTitle": "Séance en cours",
   "summaryTitle": "Résumé de la séance",
   "upcomingTitle": "En cours de construction",
@@ -287,6 +347,91 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "goalUntil": "Jusqu'au {date}",
+  "@goalUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalLate": "En retard : {date}",
+  "@goalLate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachWeight": "Atteindre {weight} kg",
+  "@goalReachWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "goalWeightStatus": "{current} kg · départ {start} kg",
+  "@goalWeightStatus": {
+    "placeholders": {
+      "current": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "start": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "goalDoWorkouts": "{count, plural, one{Faire 1 séance} other{Faire {count} séances}}",
+  "@goalDoWorkouts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalDoMinutes": "{count, plural, one{Bouger 1 minute} other{Bouger {count} minutes}}",
+  "@goalDoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "goalCountStatus": "{current} / {target}",
+  "@goalCountStatus": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "target": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "nutritionReference": "Repère moyen indicatif : {count} kcal",
+  "@nutritionReference": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "portions": "Quantité : {count}",
+  "@portions": {
+    "placeholders": {
+      "count": {
+        "type": "double",
+        "format": "decimalPattern"
       }
     }
   },

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/exercise.dart';
+import '../../data/models/goal.dart';
+import '../../data/models/nutrition_entry.dart';
 import '../../data/repositories/data_exception.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -13,6 +15,35 @@ extension DataFailureL10n on AppLocalizations {
     DataFailure.offline => errorOffline,
     DataFailure.permissionDenied => errorPermission,
     DataFailure.unknown => errorUnknown,
+  };
+}
+
+extension GoalL10n on AppLocalizations {
+  String goalType(GoalType type) => switch (type) {
+    GoalType.weight => goalTypeWeight,
+    GoalType.workouts => goalTypeWorkouts,
+    GoalType.activeMinutes => goalTypeMinutes,
+  };
+
+  /// Ce qu'il faut accomplir, ex. « Atteindre 70 kg ».
+  String goalTitle(Goal goal) => switch (goal.type) {
+    GoalType.weight => goalReachWeight(goal.targetValue),
+    GoalType.workouts => goalDoWorkouts(goal.targetValue.round()),
+    GoalType.activeMinutes => goalDoMinutes(goal.targetValue.round()),
+  };
+
+  /// Où l'on en est, ex. « 72 kg · départ 75 kg » ou « 4 / 12 ».
+  String goalStatus(Goal goal) => goal.type == GoalType.weight
+      ? goalWeightStatus(goal.currentValue, goal.startValue)
+      : goalCountStatus(goal.currentValue.round(), goal.targetValue.round());
+}
+
+extension MealL10n on AppLocalizations {
+  String meal(MealType value) => switch (value) {
+    MealType.breakfast => mealBreakfast,
+    MealType.lunch => mealLunch,
+    MealType.dinner => mealDinner,
+    MealType.snack => mealSnack,
   };
 }
 
