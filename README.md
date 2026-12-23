@@ -73,6 +73,7 @@ test/               tests unitaires et de navigation
 | `flutter_local_notifications` | Notifications créées par l'application, et push reçus au premier plan |
 | `google_mobile_ads` | Publicités de test |
 | `flutter_tts` | Guide vocal, avec la voix du téléphone |
+| `firebase_ai`, `firebase_app_check` | Coach IA (Gemini) et protection de ses appels |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
 | `clock`, `fake_async` (tests) | Heure remplaçable, pour tester le chronomètre |
 | `cupertino_icons` | Icônes iOS |
@@ -120,6 +121,31 @@ Pendant une séance, le téléphone annonce l'exercice, lit les étapes à la pr
 - `voice/workout_coach.dart` choisit la phrase, `data/services/voice_service.dart` la fait lire.
 - La voix est celle du téléphone, dans la langue de l'application. Si elle manque, la séance continue sans voix et un message l'explique.
 - La compilation Android affiche un avertissement sur `flutter_tts` (Kotlin) : il est sans effet avec les réglages actuels de `gradle.properties`.
+
+### Coach IA
+
+L'utilisateur pose une question en français, anglais ou arabe. Le coach répond et peut proposer des exercices de FitLife, à lancer directement en séance.
+
+| Fichier | Rôle |
+|---|---|
+| `lib/core/config/ai_config.dart` | Modèle Gemini, délai, protection |
+| `lib/data/services/gemini_coach_service.dart` | Appel à Gemini par Firebase AI Logic, contrôle de la réponse |
+| `lib/features/coach/coach_prompt.dart` | Consignes : style, limites de sécurité, exercices permis |
+| `lib/features/coach/` | Conversation et écrans |
+
+- **Clé Gemini** : gardée par Firebase, absente de l'application et du dépôt.
+- **Données envoyées à Google** : les messages, les séances des 14 derniers jours et l'avancement des objectifs en pourcentage. FitLife n'ajoute ni nom, ni email, ni taille, ni poids. L'utilisateur accepte avant le premier message.
+- **Réponse contrôlée** : le modèle répond en JSON ; un exercice hors du catalogue est ignoré.
+- **Conversation** : gardée en mémoire seulement, effacée au changement de compte.
+
+#### Activer le coach
+
+1. Console Firebase > AI Services > AI Logic > Commencer, puis choisir **Gemini Developer API**.
+2. Sur chaque PC, lancer `activer_coach_ia.cmd` : il crée `app_check.json`, un jeton de développement qui ne doit pas être partagé, et le copie.
+3. Console > Security > App Check > Apps > FitLife Android > menu > **Manage debug tokens** : coller ce jeton.
+4. Lancer `flutter run --release --dart-define-from-file=app_check.json`.
+
+Une version publiée sur le Play Store se construit sans ce fichier et utilise Play Integrity.
 
 ### Objectifs et nutrition
 

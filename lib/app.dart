@@ -8,11 +8,13 @@ import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
 import 'data/repositories/food_repository.dart';
 import 'data/services/ad_service.dart';
+import 'data/services/coach_service.dart';
 import 'data/services/push_service.dart';
 import 'data/services/voice_service.dart';
 import 'features/ads/workout_ads.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
+import 'features/coach/providers/coach_provider.dart';
 import 'features/goals/providers/goals_provider.dart';
 import 'features/notifications/providers/notification_provider.dart';
 import 'features/notifications/widgets/notification_events.dart';
@@ -34,6 +36,7 @@ class FitLifeApp extends StatefulWidget {
     this.push,
     this.ads,
     this.voice,
+    this.coach,
     this.initialRoute = AppRoutes.splash,
   });
 
@@ -49,6 +52,9 @@ class FitLifeApp extends StatefulWidget {
 
   /// `null` : pas de guide vocal.
   final VoiceService? voice;
+
+  /// `null` : pas de coach IA, ses entrées sont masquées.
+  final CoachService? coach;
   final String initialRoute;
 
   @override
@@ -99,6 +105,10 @@ class _FitLifeAppState extends State<FitLifeApp> {
         lazy: false,
         create: (_) => NotificationProvider(widget.preferences, widget.push),
         update: (_, auth, notifications) => notifications!..follow(auth),
+      ),
+      ChangeNotifierProxyProvider<AuthProvider, CoachProvider>(
+        create: (_) => CoachProvider(widget.preferences, widget.coach),
+        update: (_, auth, coach) => coach!..follow(auth),
       ),
       ChangeNotifierProxyProvider<AuthProvider, ProfileProvider>(
         create: (_) => ProfileProvider(),

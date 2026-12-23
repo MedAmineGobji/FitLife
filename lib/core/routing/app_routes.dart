@@ -21,6 +21,7 @@ abstract final class AppRoutes {
   static const editProfile = '/edit-profile';
   static const settings = '/settings';
   static const notifications = '/notifications';
+  static const coach = '/coach';
 }
 
 // Arguments typés : des identifiants stables, jamais d'objets Firestore.
