@@ -108,6 +108,14 @@ void main() {
     await _settle(tester);
     expect(find.text('Email ou mot de passe incorrect.'), findsOneWidget);
     expect(find.text('alice@example.com'), findsOneWidget);
+
+    await tester.tap(find.text('Se connecter'));
+    await _settle(tester);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    await _settle(
+      tester,
+    ); // Fin de l'animation de fermeture (< 4 s d'affichage).
+    expect(find.text('Email ou mot de passe incorrect.'), findsNothing);
   });
 
   testWidgets('pendant l’envoi, les boutons sont bloqués', (tester) async {

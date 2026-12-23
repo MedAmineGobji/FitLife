@@ -35,6 +35,9 @@ class _SessionNavigatorState extends State<SessionNavigator> {
     final isOpen = session is! SessionSignedOut;
     if (wasOpen == isOpen) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // Un ancien message d'erreur n'a plus de sens dans la nouvelle session.
+      ScaffoldMessenger.of(context).clearSnackBars();
       widget.navigatorKey.currentState?.pushNamedAndRemoveUntil(
         isOpen ? AppRoutes.home : AppRoutes.login,
         (_) => false,

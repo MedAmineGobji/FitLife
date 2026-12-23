@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/search_text.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
 import '../widgets/exercise_tile.dart';
@@ -27,12 +28,12 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> {
   }
 
   List<Exercise> _filter(List<Exercise> exercises) {
-    final query = _search.text.trim().toLowerCase();
+    final query = searchKey(_search.text);
     final l10n = context.l10n;
     return [
       for (final exercise in exercises)
         if ((_category == null || exercise.category == _category) &&
-            l10n.exerciseText(exercise.nameKey).toLowerCase().contains(query))
+            searchKey(l10n.exerciseText(exercise.nameKey)).contains(query))
           exercise,
     ];
   }

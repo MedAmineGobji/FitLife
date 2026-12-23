@@ -53,10 +53,14 @@ class WorkoutCard extends StatelessWidget {
                   style: text.bodyMedium?.copyWith(color: AppColors.mutedDark),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  l10n.exerciseText(exercise.nameKey),
-                  style: text.headlineSmall?.copyWith(
-                    color: AppColors.textDark,
+                // Laisse la place de l'icône à droite.
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 100),
+                  child: Text(
+                    l10n.exerciseText(exercise.nameKey),
+                    style: text.headlineSmall?.copyWith(
+                      color: AppColors.textDark,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 4),
