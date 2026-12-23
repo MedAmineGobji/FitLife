@@ -536,6 +536,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessThanOneMinute => 'Less than a minute';
 
   @override
+  String get actionEnable => 'Turn on';
+
+  @override
+  String get notificationsReadAll => 'Mark all as read';
+
+  @override
+  String get notificationsEmpty => 'No notifications';
+
+  @override
+  String get notificationsEmptyHint =>
+      'Finish a workout or reach a goal and it will show up here.';
+
+  @override
+  String get notificationsOffHint => 'Notifications are off on this phone.';
+
+  @override
+  String get notificationsDenied =>
+      'Your phone is blocking notifications. Allow FitLife in its settings.';
+
+  @override
+  String get notificationDeleted => 'Notification deleted.';
+
+  @override
+  String get notificationDuringWorkout => 'Finish your workout first.';
+
+  @override
+  String get notificationWorkoutTitle => 'Workout saved';
+
+  @override
+  String get notificationGoalTitle => 'Goal reached!';
+
+  @override
+  String get notificationChannel => 'Workouts and goals';
+
+  @override
+  String get errorLoadNotifications => 'Couldn\'t load your notifications.';
+
+  @override
   String get actionChoose => 'Choose';
 
   @override
@@ -589,9 +627,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryTitle => 'Workout summary';
 
   @override
-  String get upcomingTitle => 'Under construction';
-
-  @override
   String get settingsLanguage => 'Language';
 
   @override
@@ -604,7 +639,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsThemeDark => 'Dark';
 
   @override
-  String get settingsNotificationsHint => 'Available in step 10';
+  String get settingsNotificationsHint => 'Saved workouts and goals reached';
+
+  @override
+  String get settingsNotificationsUnavailable => 'Not available on this device';
 
   @override
   String get settingsData => 'Data';
@@ -997,6 +1035,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String notificationWorkoutBody(String title, String duration, int calories) {
+    final intl.NumberFormat caloriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String caloriesString = caloriesNumberFormat.format(calories);
+
+    return '$title · $duration · $caloriesString kcal';
+  }
+
+  @override
   String unitGrams(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -1057,16 +1104,6 @@ class AppLocalizationsEn extends AppLocalizations {
     final String valueString = valueNumberFormat.format(value);
 
     return '$valueString';
-  }
-
-  @override
-  String upcomingMessage(int step) {
-    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String stepString = stepNumberFormat.format(step);
-
-    return 'This screen will be built in step $stepString of the plan.';
   }
 
   @override

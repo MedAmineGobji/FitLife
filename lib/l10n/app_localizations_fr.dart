@@ -541,6 +541,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lessThanOneMinute => 'Moins d\'une minute';
 
   @override
+  String get actionEnable => 'Activer';
+
+  @override
+  String get notificationsReadAll => 'Tout marquer comme lu';
+
+  @override
+  String get notificationsEmpty => 'Aucune notification';
+
+  @override
+  String get notificationsEmptyHint =>
+      'Terminez une séance ou atteignez un objectif : vous serez prévenu ici.';
+
+  @override
+  String get notificationsOffHint =>
+      'Les notifications sont coupées sur ce téléphone.';
+
+  @override
+  String get notificationsDenied =>
+      'Le téléphone bloque les notifications. Autorisez FitLife dans ses réglages.';
+
+  @override
+  String get notificationDeleted => 'Notification supprimée.';
+
+  @override
+  String get notificationDuringWorkout => 'Terminez d\'abord votre séance.';
+
+  @override
+  String get notificationWorkoutTitle => 'Séance enregistrée';
+
+  @override
+  String get notificationGoalTitle => 'Objectif atteint !';
+
+  @override
+  String get notificationChannel => 'Séances et objectifs';
+
+  @override
+  String get errorLoadNotifications =>
+      'Impossible de charger les notifications.';
+
+  @override
   String get actionChoose => 'Choisir';
 
   @override
@@ -595,9 +635,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get summaryTitle => 'Résumé de la séance';
 
   @override
-  String get upcomingTitle => 'En cours de construction';
-
-  @override
   String get settingsLanguage => 'Langue';
 
   @override
@@ -610,7 +647,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsThemeDark => 'Sombre';
 
   @override
-  String get settingsNotificationsHint => 'Disponible à l\'étape 10';
+  String get settingsNotificationsHint =>
+      'Séances enregistrées et objectifs atteints';
+
+  @override
+  String get settingsNotificationsUnavailable =>
+      'Indisponibles sur cet appareil';
 
   @override
   String get settingsData => 'Données';
@@ -1009,6 +1051,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String notificationWorkoutBody(String title, String duration, int calories) {
+    final intl.NumberFormat caloriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String caloriesString = caloriesNumberFormat.format(calories);
+
+    return '$title · $duration · $caloriesString kcal';
+  }
+
+  @override
   String unitGrams(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -1069,16 +1120,6 @@ class AppLocalizationsFr extends AppLocalizations {
     final String valueString = valueNumberFormat.format(value);
 
     return '$valueString';
-  }
-
-  @override
-  String upcomingMessage(int step) {
-    final intl.NumberFormat stepNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String stepString = stepNumberFormat.format(step);
-
-    return 'Cet écran sera développé à l\'étape $stepString du plan.';
   }
 
   @override

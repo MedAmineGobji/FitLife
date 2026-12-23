@@ -1129,6 +1129,78 @@ abstract class AppLocalizations {
   /// **'Moins d\'une minute'**
   String get lessThanOneMinute;
 
+  /// No description provided for @actionEnable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer'**
+  String get actionEnable;
+
+  /// No description provided for @notificationsReadAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout marquer comme lu'**
+  String get notificationsReadAll;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminez une séance ou atteignez un objectif : vous serez prévenu ici.'**
+  String get notificationsEmptyHint;
+
+  /// No description provided for @notificationsOffHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les notifications sont coupées sur ce téléphone.'**
+  String get notificationsOffHint;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le téléphone bloque les notifications. Autorisez FitLife dans ses réglages.'**
+  String get notificationsDenied;
+
+  /// No description provided for @notificationDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification supprimée.'**
+  String get notificationDeleted;
+
+  /// No description provided for @notificationDuringWorkout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminez d\'abord votre séance.'**
+  String get notificationDuringWorkout;
+
+  /// No description provided for @notificationWorkoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance enregistrée'**
+  String get notificationWorkoutTitle;
+
+  /// No description provided for @notificationGoalTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint !'**
+  String get notificationGoalTitle;
+
+  /// No description provided for @notificationChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séances et objectifs'**
+  String get notificationChannel;
+
+  /// No description provided for @errorLoadNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les notifications.'**
+  String get errorLoadNotifications;
+
   /// No description provided for @actionChoose.
   ///
   /// In fr, this message translates to:
@@ -1231,12 +1303,6 @@ abstract class AppLocalizations {
   /// **'Résumé de la séance'**
   String get summaryTitle;
 
-  /// No description provided for @upcomingTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'En cours de construction'**
-  String get upcomingTitle;
-
   /// No description provided for @settingsLanguage.
   ///
   /// In fr, this message translates to:
@@ -1264,8 +1330,14 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotificationsHint.
   ///
   /// In fr, this message translates to:
-  /// **'Disponible à l\'étape 10'**
+  /// **'Séances enregistrées et objectifs atteints'**
   String get settingsNotificationsHint;
+
+  /// No description provided for @settingsNotificationsUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indisponibles sur cet appareil'**
+  String get settingsNotificationsUnavailable;
 
   /// No description provided for @settingsData.
   ///
@@ -1753,6 +1825,12 @@ abstract class AppLocalizations {
   /// **'Quantité : {count}'**
   String portions(double count);
 
+  /// No description provided for @notificationWorkoutBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{title} · {duration} · {calories} kcal'**
+  String notificationWorkoutBody(String title, String duration, int calories);
+
   /// No description provided for @unitGrams.
   ///
   /// In fr, this message translates to:
@@ -1788,12 +1866,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{value}'**
   String percentValue(double value);
-
-  /// No description provided for @upcomingMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cet écran sera développé à l\'étape {step} du plan.'**
-  String upcomingMessage(int step);
 
   /// No description provided for @exercisesCount.
   ///

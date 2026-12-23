@@ -36,7 +36,9 @@ flutter test
 8. Créer un objectif de séances, puis faire une séance : l'avancement change tout seul.
 9. Ajouter un aliment dans Nutrition, changer de jour, revenir.
 10. Nutrition > Ajouter un aliment > Rechercher un aliment : chercher « yaourt », choisir un produit, les calories se remplissent. Recommencer en mode avion avec « riz ».
-11. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
+11. Finir une séance : le téléphone demande l'autorisation, affiche « Séance enregistrée », et toucher la notification ouvre le résumé.
+12. Envoyer un push depuis la console (voir « Notifications ») : application ouverte, en arrière-plan, puis fermée.
+13. Se tromper de mot de passe, puis couper le réseau : un message clair s'affiche.
 
 ## Organisation
 
@@ -66,6 +68,8 @@ test/               tests unitaires et de navigation
 | `firebase_core`, `cloud_firestore` | Connexion à Firebase et base de données |
 | `firebase_auth`, `google_sign_in` | Comptes par email et connexion Google |
 | `dio` | Requêtes vers l'API Open Food Facts |
+| `firebase_messaging` | Réception des notifications push |
+| `flutter_local_notifications` | Notifications créées par l'application, et push reçus au premier plan |
 | `fake_cloud_firestore` (tests) | Firestore simulé pour tester les repositories |
 | `clock`, `fake_async` (tests) | Heure remplaçable, pour tester le chronomètre |
 | `cupertino_icons` | Icônes iOS |
@@ -108,6 +112,35 @@ L'écran « Rechercher un aliment » interroge [Open Food Facts](https://openfoo
 - **Licence** : ODbL, la source est citée sous le champ de recherche.
 - **Contact** : le service demande une adresse email dans l'en-tête `User-Agent`. Ajoutez la vôtre dans `food_api.dart`.
 - **Panne ou hors ligne** : l'application propose 23 aliments courants, aux valeurs moyennes indicatives.
+
+### Notifications
+
+| Événement | Ce qui se passe | Écran ouvert |
+|---|---|---|
+| Séance enregistrée | Ajout dans `notifications` et notification du téléphone | Résumé de la séance |
+| Objectif atteint | Pareil | Objectifs |
+| Push envoyé par Firebase | Notification du téléphone | Selon `targetRoute` |
+
+| Fichier | Rôle |
+|---|---|
+| `lib/data/services/push_service.dart` | Firebase Messaging, notifications locales, messages reçus en arrière-plan |
+| `lib/features/notifications/providers/notification_provider.dart` | Liste, autorisation, identifiant de l'appareil |
+| `lib/features/notifications/widgets/notification_events.dart` | Transforme une séance ou un objectif en notification |
+| `lib/features/notifications/notification_target.dart` | Vérifie les données d'un push avant d'ouvrir un écran |
+
+- **Autorisation** : demandée après la première séance enregistrée, ou dans Paramètres.
+- **Identifiant de l'appareil** : Firebase a remplacé les anciens « tokens FCM » par un identifiant d'installation (FID). Il est enregistré dans `device_tokens`, champ `token`, puis supprimé à la déconnexion.
+- **Limite** : la confirmation de séance est une notification locale, créée par l'application. Un vrai push automatique demande un serveur, par exemple une Cloud Function, donc l'offre Firebase Blaze. Aucune clé serveur ne doit aller dans l'application.
+- **Push et liste** : un push envoyé depuis la console s'affiche sur le téléphone, mais n'est pas ajouté à l'écran Notifications.
+
+#### Envoyer un push de test
+
+1. Se connecter avec un compte dans l'application, puis activer Paramètres > Notifications.
+2. Console Firebase > Firestore > `device_tokens` : copier la valeur du champ `token`.
+3. Console > Messaging > nouvelle campagne > notification. Saisir un titre et un texte, puis « Envoyer un message de test » et coller l'identifiant.
+4. Pour choisir l'écran ouvert, ajouter une donnée personnalisée : clé `targetRoute`, valeur `/goals`, `/progress`, `/nutrition`, `/workouts` ou `/home`. Pour une séance : `targetRoute` = `/workout-summary` et `workoutId` = son identifiant. Toute autre valeur ouvre l'écran Notifications.
+
+Sur iOS, les push demandent un compte Apple Developer, une clé APNs dans la console Firebase et la capacité « Push Notifications » dans Xcode.
 
 ## Relier Firebase
 
@@ -163,7 +196,3 @@ npm test
 Les méthodes « Email/mot de passe » et « Google » sont activées dans la console. Google n'accepte que les PC dont l'empreinte SHA-1 est enregistrée : c'est le rôle de `activer_connexion_google.cmd`. Sur un PC non enregistré, la fenêtre Google se ferme souvent sans message.
 
 Sur iOS, il faudra ajouter l'identifiant client et le schéma d'URL Google dans `ios/Runner/Info.plist`, depuis un Mac.
-
-### Pour les étapes suivantes
-
-- Étape 10 : le déploiement d'une Cloud Function demande l'offre Firebase Blaze.

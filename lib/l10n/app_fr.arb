@@ -172,6 +172,18 @@
   "progressCalories": "Calories (est.)",
   "progressHistory": "Historique",
   "lessThanOneMinute": "Moins d'une minute",
+  "actionEnable": "Activer",
+  "notificationsReadAll": "Tout marquer comme lu",
+  "notificationsEmpty": "Aucune notification",
+  "notificationsEmptyHint": "Terminez une séance ou atteignez un objectif : vous serez prévenu ici.",
+  "notificationsOffHint": "Les notifications sont coupées sur ce téléphone.",
+  "notificationsDenied": "Le téléphone bloque les notifications. Autorisez FitLife dans ses réglages.",
+  "notificationDeleted": "Notification supprimée.",
+  "notificationDuringWorkout": "Terminez d'abord votre séance.",
+  "notificationWorkoutTitle": "Séance enregistrée",
+  "notificationGoalTitle": "Objectif atteint !",
+  "notificationChannel": "Séances et objectifs",
+  "errorLoadNotifications": "Impossible de charger les notifications.",
   "actionChoose": "Choisir",
   "foodSearchTitle": "Rechercher un aliment",
   "foodSearchHint": "Yaourt, riz, pomme…",
@@ -189,12 +201,12 @@
   "validationGrams": "Entre 1 et 5 000.",
   "activeWorkoutTitle": "Séance en cours",
   "summaryTitle": "Résumé de la séance",
-  "upcomingTitle": "En cours de construction",
   "settingsLanguage": "Langue",
   "settingsTheme": "Thème",
   "settingsThemeLight": "Clair",
   "settingsThemeDark": "Sombre",
-  "settingsNotificationsHint": "Disponible à l'étape 10",
+  "settingsNotificationsHint": "Séances enregistrées et objectifs atteints",
+  "settingsNotificationsUnavailable": "Indisponibles sur cet appareil",
   "settingsData": "Données",
   "settingsDataLocal": "Enregistrées sur cet appareil",
   "settingsFirebaseReady": "Firebase configuré",
@@ -450,6 +462,21 @@
       }
     }
   },
+  "notificationWorkoutBody": "{title} · {duration} · {calories} kcal",
+  "@notificationWorkoutBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
   "unitGrams": "{value} g",
   "@unitGrams": {
     "placeholders": {
@@ -509,15 +536,6 @@
       "value": {
         "type": "double",
         "format": "percentPattern"
-      }
-    }
-  },
-  "upcomingMessage": "Cet écran sera développé à l'étape {step} du plan.",
-  "@upcomingMessage": {
-    "placeholders": {
-      "step": {
-        "type": "int",
-        "format": "decimalPattern"
       }
     }
   },

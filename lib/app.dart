@@ -7,9 +7,12 @@ import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
 import 'data/repositories/food_repository.dart';
+import 'data/services/push_service.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
 import 'features/goals/providers/goals_provider.dart';
+import 'features/notifications/providers/notification_provider.dart';
+import 'features/notifications/widgets/notification_events.dart';
 import 'features/nutrition/providers/nutrition_provider.dart';
 import 'features/profile/providers/profile_provider.dart';
 import 'features/settings/providers/locale_provider.dart';
@@ -24,12 +27,16 @@ class FitLifeApp extends StatefulWidget {
     required this.preferences,
     required this.data,
     this.foods,
+    this.push,
     this.initialRoute = AppRoutes.splash,
   });
 
   final SharedPreferences preferences;
   final AppData data;
   final FoodRepository? foods;
+
+  /// `null` : pas de notifications sur l'appareil, la liste reste disponible.
+  final PushService? push;
   final String initialRoute;
 
   @override
@@ -70,6 +77,12 @@ class _FitLifeAppState extends State<FitLifeApp> {
         create: (_) => NutritionProvider(),
         update: (_, auth, nutrition) => nutrition!..follow(auth),
       ),
+      ChangeNotifierProxyProvider<AuthProvider, NotificationProvider>(
+        // Actif dès le lancement : une notification a pu ouvrir l'application.
+        lazy: false,
+        create: (_) => NotificationProvider(widget.preferences, widget.push),
+        update: (_, auth, notifications) => notifications!..follow(auth),
+      ),
       ChangeNotifierProxyProvider<AuthProvider, ProfileProvider>(
         create: (_) => ProfileProvider(),
         update: (_, auth, profile) => profile!..follow(auth),
@@ -79,8 +92,10 @@ class _FitLifeAppState extends State<FitLifeApp> {
       builder: (context, theme, locale, _) => MaterialApp(
         title: 'FitLife',
         navigatorKey: _navigatorKey,
-        builder: (_, child) =>
-            SessionNavigator(navigatorKey: _navigatorKey, child: child!),
+        builder: (_, child) => SessionNavigator(
+          navigatorKey: _navigatorKey,
+          child: NotificationEvents(child: child!),
+        ),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
