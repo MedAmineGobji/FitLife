@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/search_text.dart';
+import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
 import '../widgets/exercise_tile.dart';
@@ -97,7 +99,7 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> {
                     onAction: _clear,
                   );
                 }
-                return ListView.builder(
+                final list = ListView.builder(
                   padding: const EdgeInsets.fromLTRB(
                     AppTheme.pagePadding,
                     0,
@@ -109,6 +111,33 @@ class _ExerciseListScreenState extends State<ExerciseListScreen> {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: ExerciseTile(exercise: exercises[index]),
                   ),
+                );
+                final category = _category;
+                if (category == null) return list;
+                // Une catégorie choisie peut se faire en une seule séance.
+                return Column(
+                  children: [
+                    Expanded(child: list),
+                    Padding(
+                      padding: const EdgeInsets.all(AppTheme.pagePadding),
+                      child: PrimaryButton(
+                        label: l10n.workoutStartAll(exercises.length),
+                        icon: Icons.play_arrow_rounded,
+                        onPressed: () =>
+                            Navigator.of(
+                              context,
+                              rootNavigator: true,
+                            ).pushNamed(
+                              AppRoutes.activeWorkout,
+                              arguments: ActiveWorkoutArgs(
+                                exerciseIds: [
+                                  for (final exercise in exercises) exercise.id,
+                                ],
+                              ),
+                            ),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

@@ -268,11 +268,91 @@ class AppLocalizationsFr extends AppLocalizations {
   String get progressEmpty => 'Aucune séance sur cette période';
 
   @override
-  String get progressEmptyHint =>
-      'Vos graphiques apparaîtront après vos premières séances.';
+  String get progressEmptyHint => 'Terminez une séance pour la voir ici.';
 
   @override
   String get progressExplore => 'Explorer les exercices';
+
+  @override
+  String get homeKeepGoing => 'Continuez, vous êtes sur la bonne voie !';
+
+  @override
+  String get homeGoalReached => 'Objectif de la semaine atteint !';
+
+  @override
+  String get workoutGetReady => 'Préparez-vous';
+
+  @override
+  String get workoutRest => 'Repos';
+
+  @override
+  String get workoutHold => 'Tenez !';
+
+  @override
+  String get workoutReps => 'répétitions';
+
+  @override
+  String get workoutPaused => 'En pause';
+
+  @override
+  String get workoutPause => 'Pause';
+
+  @override
+  String get workoutResume => 'Reprendre';
+
+  @override
+  String get workoutSetDone => 'Série terminée';
+
+  @override
+  String get workoutSkipRest => 'Passer';
+
+  @override
+  String get workoutSkipExercise => 'Exercice suivant';
+
+  @override
+  String get workoutStop => 'Terminer';
+
+  @override
+  String get workoutContinue => 'Continuer';
+
+  @override
+  String get workoutStopTitle => 'Terminer la séance ?';
+
+  @override
+  String get workoutStopSaved => 'Les séries déjà faites seront enregistrées.';
+
+  @override
+  String get workoutStopNothing =>
+      'Aucune série n\'est terminée : rien ne sera enregistré.';
+
+  @override
+  String get errorWorkoutNotFound => 'Cette séance est introuvable.';
+
+  @override
+  String get errorLoadWorkouts =>
+      'Impossible de charger vos séances. Réessayez.';
+
+  @override
+  String get summaryCongrats => 'Séance terminée !';
+
+  @override
+  String get summaryDuration => 'Durée';
+
+  @override
+  String get summarySaving => 'Enregistrement…';
+
+  @override
+  String get summarySaved => 'Séance enregistrée';
+
+  @override
+  String get summarySaveFailed => 'L\'enregistrement a échoué.';
+
+  @override
+  String get summaryViewProgress => 'Voir la progression';
+
+  @override
+  String get summaryCaloriesHint =>
+      'Calories estimées selon la durée, le type d\'exercice et votre poids (70 kg par défaut).';
 
   @override
   String get activeWorkoutTitle => 'Séance en cours';
@@ -539,6 +619,76 @@ class AppLocalizationsFr extends AppLocalizations {
     final String goalString = goalNumberFormat.format(goal);
 
     return '$doneString / $goalString séances';
+  }
+
+  @override
+  String unitKcal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString kcal';
+  }
+
+  @override
+  String workoutSetOf(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Série $currentString/$totalString';
+  }
+
+  @override
+  String workoutExerciseOf(int current, int total) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Exercice $currentString/$totalString';
+  }
+
+  @override
+  String workoutSetsDone(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString/$totalString séries terminées';
+  }
+
+  @override
+  String summaryExercises(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Exercices terminés : $doneString/$totalString';
+  }
+
+  @override
+  String workoutStartAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Démarrer la séance ($count exercices)',
+      one: 'Démarrer la séance',
+    );
+    return '$_temp0';
   }
 
   @override

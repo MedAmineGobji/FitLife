@@ -33,6 +33,15 @@ class ExerciseDetailsArgs {
 }
 
 class ActiveWorkoutArgs {
-  const ActiveWorkoutArgs({required this.exerciseId});
-  final String exerciseId;
+  const ActiveWorkoutArgs({required this.exerciseIds});
+  final List<String> exerciseIds;
+}
+
+class WorkoutSummaryArgs {
+  const WorkoutSummaryArgs({
+    required this.workoutId,
+    this.justFinished = false,
+  });
+  final String workoutId;
+  final bool justFinished;
 }

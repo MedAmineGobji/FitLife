@@ -10,16 +10,13 @@ import '../../../core/widgets/stat_card.dart';
 import '../../profile/providers/profile_provider.dart';
 import '../../shell/screens/main_shell.dart';
 import '../../shell/widgets/menu_button.dart';
+import '../../workouts/providers/workout_provider.dart';
 import '../../workouts/widgets/exercises_builder.dart';
 import '../../workouts/widgets/workout_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  // Aucune séance ne peut encore être enregistrée : les compteurs sont donc
-  // réellement à zéro. WorkoutProvider les alimentera à l'étape 7.
-  static const _sessions = 0;
-  static const _calories = 0;
   static const _weeklyGoal = 3;
 
   @override
@@ -27,6 +24,7 @@ class HomeScreen extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final shell = ShellScope.of(context);
+    final week = context.watch<WorkoutProvider>().thisWeek;
     final name = context.watch<ProfileProvider>().profile?.displayName;
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
@@ -76,16 +74,20 @@ class HomeScreen extends StatelessWidget {
                         Text(l10n.homeWeek, style: muted),
                         const SizedBox(height: 4),
                         Text(
-                          l10n.homeWeekProgress(_sessions, _weeklyGoal),
+                          l10n.homeWeekProgress(week.sessions, _weeklyGoal),
                           style: theme.textTheme.titleLarge,
                         ),
                         const SizedBox(height: 4),
-                        Text(l10n.homeNoSessions, style: muted),
+                        Text(switch (week.sessions) {
+                          0 => l10n.homeNoSessions,
+                          >= _weeklyGoal => l10n.homeGoalReached,
+                          _ => l10n.homeKeepGoing,
+                        }, style: muted),
                       ],
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const ProgressRing(value: _sessions / _weeklyGoal),
+                  ProgressRing(value: week.sessions / _weeklyGoal),
                 ],
               ),
             ),
@@ -145,7 +147,7 @@ class HomeScreen extends StatelessWidget {
               Expanded(
                 child: StatCard(
                   icon: Icons.check_circle_outline_rounded,
-                  value: '$_sessions',
+                  value: '${week.sessions}',
                   label: l10n.statWorkouts,
                 ),
               ),
@@ -153,7 +155,7 @@ class HomeScreen extends StatelessWidget {
               Expanded(
                 child: StatCard(
                   icon: Icons.local_fire_department_outlined,
-                  value: '$_calories',
+                  value: '${week.calories}',
                   label: l10n.statCalories,
                 ),
               ),

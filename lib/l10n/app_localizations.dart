@@ -604,7 +604,7 @@ abstract class AppLocalizations {
   /// No description provided for @progressEmptyHint.
   ///
   /// In fr, this message translates to:
-  /// **'Vos graphiques apparaîtront après vos premières séances.'**
+  /// **'Terminez une séance pour la voir ici.'**
   String get progressEmptyHint;
 
   /// No description provided for @progressExplore.
@@ -612,6 +612,162 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Explorer les exercices'**
   String get progressExplore;
+
+  /// No description provided for @homeKeepGoing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuez, vous êtes sur la bonne voie !'**
+  String get homeKeepGoing;
+
+  /// No description provided for @homeGoalReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif de la semaine atteint !'**
+  String get homeGoalReached;
+
+  /// No description provided for @workoutGetReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparez-vous'**
+  String get workoutGetReady;
+
+  /// No description provided for @workoutRest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repos'**
+  String get workoutRest;
+
+  /// No description provided for @workoutHold.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tenez !'**
+  String get workoutHold;
+
+  /// No description provided for @workoutReps.
+  ///
+  /// In fr, this message translates to:
+  /// **'répétitions'**
+  String get workoutReps;
+
+  /// No description provided for @workoutPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'En pause'**
+  String get workoutPaused;
+
+  /// No description provided for @workoutPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get workoutPause;
+
+  /// No description provided for @workoutResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get workoutResume;
+
+  /// No description provided for @workoutSetDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série terminée'**
+  String get workoutSetDone;
+
+  /// No description provided for @workoutSkipRest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get workoutSkipRest;
+
+  /// No description provided for @workoutSkipExercise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exercice suivant'**
+  String get workoutSkipExercise;
+
+  /// No description provided for @workoutStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get workoutStop;
+
+  /// No description provided for @workoutContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get workoutContinue;
+
+  /// No description provided for @workoutStopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer la séance ?'**
+  String get workoutStopTitle;
+
+  /// No description provided for @workoutStopSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les séries déjà faites seront enregistrées.'**
+  String get workoutStopSaved;
+
+  /// No description provided for @workoutStopNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune série n\'est terminée : rien ne sera enregistré.'**
+  String get workoutStopNothing;
+
+  /// No description provided for @errorWorkoutNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette séance est introuvable.'**
+  String get errorWorkoutNotFound;
+
+  /// No description provided for @errorLoadWorkouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger vos séances. Réessayez.'**
+  String get errorLoadWorkouts;
+
+  /// No description provided for @summaryCongrats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance terminée !'**
+  String get summaryCongrats;
+
+  /// No description provided for @summaryDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get summaryDuration;
+
+  /// No description provided for @summarySaving.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrement…'**
+  String get summarySaving;
+
+  /// No description provided for @summarySaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance enregistrée'**
+  String get summarySaved;
+
+  /// No description provided for @summarySaveFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'enregistrement a échoué.'**
+  String get summarySaveFailed;
+
+  /// No description provided for @summaryViewProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la progression'**
+  String get summaryViewProgress;
+
+  /// No description provided for @summaryCaloriesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calories estimées selon la durée, le type d\'exercice et votre poids (70 kg par défaut).'**
+  String get summaryCaloriesHint;
 
   /// No description provided for @activeWorkoutTitle.
   ///
@@ -1056,6 +1212,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{done} / {goal} séances'**
   String homeWeekProgress(int done, int goal);
+
+  /// No description provided for @unitKcal.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} kcal'**
+  String unitKcal(int count);
+
+  /// No description provided for @workoutSetOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Série {current}/{total}'**
+  String workoutSetOf(int current, int total);
+
+  /// No description provided for @workoutExerciseOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exercice {current}/{total}'**
+  String workoutExerciseOf(int current, int total);
+
+  /// No description provided for @workoutSetsDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done}/{total} séries terminées'**
+  String workoutSetsDone(int done, int total);
+
+  /// No description provided for @summaryExercises.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exercices terminés : {done}/{total}'**
+  String summaryExercises(int done, int total);
+
+  /// No description provided for @workoutStartAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Démarrer la séance} other{Démarrer la séance ({count} exercices)}}'**
+  String workoutStartAll(int count);
 
   /// No description provided for @unitMinutes.
   ///

@@ -84,8 +84,34 @@
   "progressMonth": "Mois",
   "progressYear": "Année",
   "progressEmpty": "Aucune séance sur cette période",
-  "progressEmptyHint": "Vos graphiques apparaîtront après vos premières séances.",
+  "progressEmptyHint": "Terminez une séance pour la voir ici.",
   "progressExplore": "Explorer les exercices",
+  "homeKeepGoing": "Continuez, vous êtes sur la bonne voie !",
+  "homeGoalReached": "Objectif de la semaine atteint !",
+  "workoutGetReady": "Préparez-vous",
+  "workoutRest": "Repos",
+  "workoutHold": "Tenez !",
+  "workoutReps": "répétitions",
+  "workoutPaused": "En pause",
+  "workoutPause": "Pause",
+  "workoutResume": "Reprendre",
+  "workoutSetDone": "Série terminée",
+  "workoutSkipRest": "Passer",
+  "workoutSkipExercise": "Exercice suivant",
+  "workoutStop": "Terminer",
+  "workoutContinue": "Continuer",
+  "workoutStopTitle": "Terminer la séance ?",
+  "workoutStopSaved": "Les séries déjà faites seront enregistrées.",
+  "workoutStopNothing": "Aucune série n'est terminée : rien ne sera enregistré.",
+  "errorWorkoutNotFound": "Cette séance est introuvable.",
+  "errorLoadWorkouts": "Impossible de charger vos séances. Réessayez.",
+  "summaryCongrats": "Séance terminée !",
+  "summaryDuration": "Durée",
+  "summarySaving": "Enregistrement…",
+  "summarySaved": "Séance enregistrée",
+  "summarySaveFailed": "L'enregistrement a échoué.",
+  "summaryViewProgress": "Voir la progression",
+  "summaryCaloriesHint": "Calories estimées selon la durée, le type d'exercice et votre poids (70 kg par défaut).",
   "activeWorkoutTitle": "Séance en cours",
   "summaryTitle": "Résumé de la séance",
   "upcomingTitle": "En cours de construction",
@@ -192,6 +218,75 @@
       "goal": {
         "type": "int",
         "format": "decimalPattern"
+      }
+    }
+  },
+  "unitKcal": "{count} kcal",
+  "@unitKcal": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workoutSetOf": "Série {current}/{total}",
+  "@workoutSetOf": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workoutExerciseOf": "Exercice {current}/{total}",
+  "@workoutExerciseOf": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workoutSetsDone": "{done}/{total} séries terminées",
+  "@workoutSetsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "summaryExercises": "Exercices terminés : {done}/{total}",
+  "@summaryExercises": {
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workoutStartAll": "{count, plural, one{Démarrer la séance} other{Démarrer la séance ({count} exercices)}}",
+  "@workoutStartAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
