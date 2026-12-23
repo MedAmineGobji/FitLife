@@ -6,8 +6,11 @@ import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
 import 'core/theme/app_theme.dart';
 import 'data/data_source.dart';
+import 'data/repositories/food_repository.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/auth/widgets/session_navigator.dart';
+import 'features/goals/providers/goals_provider.dart';
+import 'features/nutrition/providers/nutrition_provider.dart';
 import 'features/profile/providers/profile_provider.dart';
 import 'features/settings/providers/locale_provider.dart';
 import 'features/settings/providers/theme_provider.dart';
@@ -20,11 +23,13 @@ class FitLifeApp extends StatefulWidget {
     super.key,
     required this.preferences,
     required this.data,
+    this.foods,
     this.initialRoute = AppRoutes.splash,
   });
 
   final SharedPreferences preferences;
   final AppData data;
+  final FoodRepository? foods;
   final String initialRoute;
 
   @override
@@ -38,6 +43,7 @@ class _FitLifeAppState extends State<FitLifeApp> {
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       Provider.value(value: widget.data),
+      Provider(create: (_) => widget.foods ?? FoodRepository()),
       ChangeNotifierProvider(create: (_) => ThemeProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => LocaleProvider(widget.preferences)),
       ChangeNotifierProvider(create: (_) => AuthProvider(widget.data)),
@@ -48,6 +54,21 @@ class _FitLifeAppState extends State<FitLifeApp> {
       ChangeNotifierProxyProvider<AuthProvider, WorkoutProvider>(
         create: (_) => WorkoutProvider(),
         update: (_, auth, workouts) => workouts!..follow(auth),
+      ),
+      ChangeNotifierProxyProvider2<
+        AuthProvider,
+        WorkoutProvider,
+        GoalsProvider
+      >(
+        // Actif dès le lancement : une séance fait avancer les objectifs
+        // même si leur écran n'est pas ouvert.
+        lazy: false,
+        create: (_) => GoalsProvider(),
+        update: (_, auth, workouts, goals) => goals!..follow(auth, workouts),
+      ),
+      ChangeNotifierProxyProvider<AuthProvider, NutritionProvider>(
+        create: (_) => NutritionProvider(),
+        update: (_, auth, nutrition) => nutrition!..follow(auth),
       ),
       ChangeNotifierProxyProvider<AuthProvider, ProfileProvider>(
         create: (_) => ProfileProvider(),

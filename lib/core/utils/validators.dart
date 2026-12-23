@@ -23,6 +23,39 @@ class Validators {
   String? weight(String? value) =>
       _optionalNumber(value, 20, 400, _l10n.validationWeight);
 
+  String? requiredWeight(String? value) =>
+      (value ?? '').trim().isEmpty ? _l10n.validationWeight : weight(value);
+
+  String? positiveInteger(String? value) {
+    final number = parseDecimal(value ?? '');
+    final valid =
+        number != null &&
+        number == number.roundToDouble() &&
+        number >= 1 &&
+        number <= 100000;
+    return valid ? null : _l10n.validationPositiveInteger;
+  }
+
+  String? food(String? value) {
+    final food = (value ?? '').trim();
+    if (food.isEmpty) return _l10n.validationFoodRequired;
+    return food.length > 80 ? _l10n.validationFoodTooLong : null;
+  }
+
+  String? calories(String? value) =>
+      _requiredNumber(value, 1, 10000, _l10n.validationCalories);
+
+  String? quantity(String? value) =>
+      _requiredNumber(value, 0.01, 1000, _l10n.validationQuantity);
+
+  String? grams(String? value) =>
+      _requiredNumber(value, 1, 5000, _l10n.validationGrams);
+
+  String? _requiredNumber(String? value, num min, num max, String message) =>
+      (value ?? '').trim().isEmpty
+      ? message
+      : _optionalNumber(value, min, max, message);
+
   String? _optionalNumber(String? value, num min, num max, String message) {
     final text = (value ?? '').trim();
     if (text.isEmpty) return null;

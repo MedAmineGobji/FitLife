@@ -348,6 +348,234 @@ class AppLocalizationsAr extends AppLocalizations {
       'السعرات تقديرية حسب المدة ونوع التمرين ووزنك (70 كغ افتراضيًا).';
 
   @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get actionDelete => 'حذف';
+
+  @override
+  String get actionEdit => 'تعديل';
+
+  @override
+  String get actionMore => 'خيارات أخرى';
+
+  @override
+  String get goalsAdd => 'هدف جديد';
+
+  @override
+  String get goalsEmpty => 'لا توجد أهداف';
+
+  @override
+  String get goalsEmptyHint => 'حدّد هدفًا وتابع تقدّمك.';
+
+  @override
+  String get goalsCompleted => 'أهداف محقّقة';
+
+  @override
+  String get goalEdit => 'تعديل الهدف';
+
+  @override
+  String get goalSaved => 'تم حفظ الهدف.';
+
+  @override
+  String get goalDeleted => 'تم حذف الهدف.';
+
+  @override
+  String get goalDeleteTitle => 'حذف هذا الهدف؟';
+
+  @override
+  String get goalDone => 'تم تحقيق الهدف';
+
+  @override
+  String get goalUpdateWeight => 'تحديث وزني';
+
+  @override
+  String get goalAutomaticHint =>
+      'يُحسب التقدّم تلقائيًا من الحصص المنجزة بعد إنشاء الهدف.';
+
+  @override
+  String get goalTypeWeight => 'الوزن';
+
+  @override
+  String get goalTypeWorkouts => 'عدد الحصص';
+
+  @override
+  String get goalTypeMinutes => 'دقائق النشاط';
+
+  @override
+  String get fieldGoalType => 'نوع الهدف';
+
+  @override
+  String get fieldCurrentWeight => 'الوزن الحالي (كغ)';
+
+  @override
+  String get fieldTargetWeight => 'الوزن المستهدف (كغ)';
+
+  @override
+  String get fieldTargetWorkouts => 'الحصص المطلوبة';
+
+  @override
+  String get fieldTargetMinutes => 'الدقائق المطلوبة';
+
+  @override
+  String get fieldDeadline => 'الموعد النهائي';
+
+  @override
+  String get validationPositiveInteger => 'أدخل عددًا صحيحًا موجبًا.';
+
+  @override
+  String get validationGoalSame => 'يجب أن يكون الوزن المستهدف مختلفًا.';
+
+  @override
+  String get validationGoalTooLow =>
+      'هذا الوزن منخفض جدًا بالنسبة لطولك. استشر مختصًا صحيًا.';
+
+  @override
+  String get validationDeadline => 'اختر تاريخًا قادمًا.';
+
+  @override
+  String get errorLoadGoals => 'تعذّر تحميل أهدافك. حاول مرة أخرى.';
+
+  @override
+  String get errorGoalNotFound => 'هذا الهدف غير موجود.';
+
+  @override
+  String get mealBreakfast => 'الفطور';
+
+  @override
+  String get mealLunch => 'الغداء';
+
+  @override
+  String get mealDinner => 'العشاء';
+
+  @override
+  String get mealSnack => 'وجبة خفيفة';
+
+  @override
+  String get nutritionToday => 'اليوم';
+
+  @override
+  String get nutritionPreviousDay => 'اليوم السابق';
+
+  @override
+  String get nutritionNextDay => 'اليوم التالي';
+
+  @override
+  String get nutritionAdd => 'إضافة طعام';
+
+  @override
+  String get nutritionEdit => 'تعديل الطعام';
+
+  @override
+  String get nutritionEmpty => 'لا توجد وجبات في هذا اليوم';
+
+  @override
+  String get nutritionEmptyHint => 'أضف ما أكلته لمتابعة السعرات.';
+
+  @override
+  String get nutritionTotal => 'مجموع اليوم';
+
+  @override
+  String get nutritionSaved => 'تم حفظ الطعام.';
+
+  @override
+  String get nutritionDeleted => 'تم حذف الطعام.';
+
+  @override
+  String get nutritionDeleteTitle => 'حذف هذا الطعام؟';
+
+  @override
+  String get nutritionCaloriesHint => 'أدخل السعرات لكامل الكمية التي أكلتها.';
+
+  @override
+  String get fieldMeal => 'الوجبة';
+
+  @override
+  String get fieldFood => 'الطعام';
+
+  @override
+  String get fieldCalories => 'السعرات (kcal)';
+
+  @override
+  String get fieldQuantity => 'الحصص الغذائية';
+
+  @override
+  String get validationFoodRequired => 'اسم الطعام مطلوب.';
+
+  @override
+  String get validationFoodTooLong => '80 حرفًا كحدّ أقصى.';
+
+  @override
+  String get validationCalories => 'بين 1 و10000 سعرة.';
+
+  @override
+  String get validationQuantity => 'أدخل كمية موجبة.';
+
+  @override
+  String get errorLoadNutrition => 'تعذّر تحميل وجباتك. حاول مرة أخرى.';
+
+  @override
+  String get errorEntryNotFound => 'هذا الطعام غير موجود.';
+
+  @override
+  String get progressMinutes => 'الدقائق';
+
+  @override
+  String get progressCalories => 'السعرات (تقديرية)';
+
+  @override
+  String get progressHistory => 'السجل';
+
+  @override
+  String get lessThanOneMinute => 'أقل من دقيقة';
+
+  @override
+  String get actionChoose => 'اختيار';
+
+  @override
+  String get foodSearchTitle => 'البحث عن طعام';
+
+  @override
+  String get foodSearchHint => 'زبادي، أرز، تفاح…';
+
+  @override
+  String get foodSearchTooShort => 'أدخل حرفين على الأقل.';
+
+  @override
+  String get foodSearchEmpty => 'لم يتم العثور على طعام';
+
+  @override
+  String get foodSearchEmptyHint => 'جرّب كلمة أبسط، أو أدخل الطعام يدويًا.';
+
+  @override
+  String get foodSource =>
+      'البيانات: Open Food Facts، رخصة ODbL. القيم من مساهمات المستخدمين.';
+
+  @override
+  String get foodCommon => 'أطعمة شائعة، قيم متوسطة';
+
+  @override
+  String get foodOfflineResults => 'إليك الأطعمة الشائعة لدينا.';
+
+  @override
+  String get foodErrorOffline => 'لا يوجد اتصال بالإنترنت.';
+
+  @override
+  String get foodErrorTimeout => 'الخدمة بطيئة في الاستجابة.';
+
+  @override
+  String get foodErrorBusy => 'عمليات بحث كثيرة. انتظر دقيقة.';
+
+  @override
+  String get foodErrorUnavailable => 'الخدمة غير متاحة حاليًا.';
+
+  @override
+  String get fieldGrams => 'الكمية (غ أو مل)';
+
+  @override
+  String get validationGrams => 'بين 1 و5000.';
+
+  @override
   String get activeWorkoutTitle => 'الحصة الجارية';
 
   @override
@@ -680,6 +908,111 @@ class AppLocalizationsAr extends AppLocalizations {
       one: 'ابدأ الحصة',
     );
     return '$_temp0';
+  }
+
+  @override
+  String goalUntil(String date) {
+    return 'حتى $date';
+  }
+
+  @override
+  String goalLate(String date) {
+    return 'متأخر: $date';
+  }
+
+  @override
+  String goalReachWeight(double weight) {
+    final intl.NumberFormat weightNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String weightString = weightNumberFormat.format(weight);
+
+    return 'الوصول إلى $weightString كغ';
+  }
+
+  @override
+  String goalWeightStatus(double current, double start) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat startNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String startString = startNumberFormat.format(start);
+
+    return '$currentString كغ · البداية $startString كغ';
+  }
+
+  @override
+  String goalDoWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'إنجاز $count حصة',
+      few: 'إنجاز $count حصص',
+      two: 'إنجاز حصتين',
+      one: 'إنجاز حصة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalDoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة نشاط',
+      few: '$count دقائق نشاط',
+      two: 'دقيقتا نشاط',
+      one: 'دقيقة نشاط واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalCountStatus(int current, int target) {
+    final intl.NumberFormat currentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String currentString = currentNumberFormat.format(current);
+    final intl.NumberFormat targetNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String targetString = targetNumberFormat.format(target);
+
+    return '$currentString / $targetString';
+  }
+
+  @override
+  String nutritionReference(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'متوسط إرشادي: $countString سعرة';
+  }
+
+  @override
+  String portions(double count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'الكمية: $countString';
+  }
+
+  @override
+  String unitGrams(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString غ';
+  }
+
+  @override
+  String foodPer100g(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString سعرة لكل 100 غ';
   }
 
   @override

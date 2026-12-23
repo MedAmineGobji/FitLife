@@ -139,6 +139,10 @@ abstract final class AppTheme {
         unselectedItemColor: scheme.onSurfaceVariant,
         elevation: 0,
       ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.onPrimary,
+      ),
       drawerTheme: DrawerThemeData(backgroundColor: scheme.surface),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant),
       snackBarTheme: const SnackBarThemeData(

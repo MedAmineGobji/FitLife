@@ -769,6 +769,456 @@ abstract class AppLocalizations {
   /// **'Calories estimées selon la durée, le type d\'exercice et votre poids (70 kg par défaut).'**
   String get summaryCaloriesHint;
 
+  /// No description provided for @actionCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get actionCancel;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get actionDelete;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get actionEdit;
+
+  /// No description provided for @actionMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d\'options'**
+  String get actionMore;
+
+  /// No description provided for @goalsAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel objectif'**
+  String get goalsAdd;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun objectif'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fixez-vous un cap et suivez votre avancement.'**
+  String get goalsEmptyHint;
+
+  /// No description provided for @goalsCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Atteints'**
+  String get goalsCompleted;
+
+  /// No description provided for @goalEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'objectif'**
+  String get goalEdit;
+
+  /// No description provided for @goalSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif enregistré.'**
+  String get goalSaved;
+
+  /// No description provided for @goalDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif supprimé.'**
+  String get goalDeleted;
+
+  /// No description provided for @goalDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cet objectif ?'**
+  String get goalDeleteTitle;
+
+  /// No description provided for @goalDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint'**
+  String get goalDone;
+
+  /// No description provided for @goalUpdateWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour mon poids'**
+  String get goalUpdateWeight;
+
+  /// No description provided for @goalAutomaticHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'avancement se calcule tout seul à partir des séances faites après la création de l\'objectif.'**
+  String get goalAutomaticHint;
+
+  /// No description provided for @goalTypeWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids'**
+  String get goalTypeWeight;
+
+  /// No description provided for @goalTypeWorkouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nombre de séances'**
+  String get goalTypeWorkouts;
+
+  /// No description provided for @goalTypeMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes d\'activité'**
+  String get goalTypeMinutes;
+
+  /// No description provided for @fieldGoalType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type d\'objectif'**
+  String get fieldGoalType;
+
+  /// No description provided for @fieldCurrentWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids actuel (kg)'**
+  String get fieldCurrentWeight;
+
+  /// No description provided for @fieldTargetWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids visé (kg)'**
+  String get fieldTargetWeight;
+
+  /// No description provided for @fieldTargetWorkouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séances à faire'**
+  String get fieldTargetWorkouts;
+
+  /// No description provided for @fieldTargetMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes à atteindre'**
+  String get fieldTargetMinutes;
+
+  /// No description provided for @fieldDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date limite'**
+  String get fieldDeadline;
+
+  /// No description provided for @validationPositiveInteger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez un nombre entier positif.'**
+  String get validationPositiveInteger;
+
+  /// No description provided for @validationGoalSame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le poids visé doit être différent.'**
+  String get validationGoalSame;
+
+  /// No description provided for @validationGoalTooLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce poids est trop bas pour votre taille. Parlez-en à un professionnel de santé.'**
+  String get validationGoalTooLow;
+
+  /// No description provided for @validationDeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une date à venir.'**
+  String get validationDeadline;
+
+  /// No description provided for @errorLoadGoals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger vos objectifs. Réessayez.'**
+  String get errorLoadGoals;
+
+  /// No description provided for @errorGoalNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet objectif est introuvable.'**
+  String get errorGoalNotFound;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petit-déjeuner'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjeuner'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dîner'**
+  String get mealDinner;
+
+  /// No description provided for @mealSnack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collation'**
+  String get mealSnack;
+
+  /// No description provided for @nutritionToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui'**
+  String get nutritionToday;
+
+  /// No description provided for @nutritionPreviousDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour précédent'**
+  String get nutritionPreviousDay;
+
+  /// No description provided for @nutritionNextDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour suivant'**
+  String get nutritionNextDay;
+
+  /// No description provided for @nutritionAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un aliment'**
+  String get nutritionAdd;
+
+  /// No description provided for @nutritionEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l\'aliment'**
+  String get nutritionEdit;
+
+  /// No description provided for @nutritionEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun repas ce jour-là'**
+  String get nutritionEmpty;
+
+  /// No description provided for @nutritionEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez ce que vous avez mangé pour suivre vos calories.'**
+  String get nutritionEmptyHint;
+
+  /// No description provided for @nutritionTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total du jour'**
+  String get nutritionTotal;
+
+  /// No description provided for @nutritionSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aliment enregistré.'**
+  String get nutritionSaved;
+
+  /// No description provided for @nutritionDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aliment supprimé.'**
+  String get nutritionDeleted;
+
+  /// No description provided for @nutritionDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cet aliment ?'**
+  String get nutritionDeleteTitle;
+
+  /// No description provided for @nutritionCaloriesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez les calories pour toute la quantité mangée.'**
+  String get nutritionCaloriesHint;
+
+  /// No description provided for @fieldMeal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repas'**
+  String get fieldMeal;
+
+  /// No description provided for @fieldFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aliment'**
+  String get fieldFood;
+
+  /// No description provided for @fieldCalories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calories (kcal)'**
+  String get fieldCalories;
+
+  /// No description provided for @fieldQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Portions'**
+  String get fieldQuantity;
+
+  /// No description provided for @validationFoodRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'aliment est requis.'**
+  String get validationFoodRequired;
+
+  /// No description provided for @validationFoodTooLong.
+  ///
+  /// In fr, this message translates to:
+  /// **'80 caractères maximum.'**
+  String get validationFoodTooLong;
+
+  /// No description provided for @validationCalories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 1 et 10 000 kcal.'**
+  String get validationCalories;
+
+  /// No description provided for @validationQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez une quantité positive.'**
+  String get validationQuantity;
+
+  /// No description provided for @errorLoadNutrition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger vos repas. Réessayez.'**
+  String get errorLoadNutrition;
+
+  /// No description provided for @errorEntryNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet aliment est introuvable.'**
+  String get errorEntryNotFound;
+
+  /// No description provided for @progressMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minutes'**
+  String get progressMinutes;
+
+  /// No description provided for @progressCalories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calories (est.)'**
+  String get progressCalories;
+
+  /// No description provided for @progressHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get progressHistory;
+
+  /// No description provided for @lessThanOneMinute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins d\'une minute'**
+  String get lessThanOneMinute;
+
+  /// No description provided for @actionChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir'**
+  String get actionChoose;
+
+  /// No description provided for @foodSearchTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un aliment'**
+  String get foodSearchTitle;
+
+  /// No description provided for @foodSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Yaourt, riz, pomme…'**
+  String get foodSearchHint;
+
+  /// No description provided for @foodSearchTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisissez au moins 2 lettres.'**
+  String get foodSearchTooShort;
+
+  /// No description provided for @foodSearchEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun aliment trouvé'**
+  String get foodSearchEmpty;
+
+  /// No description provided for @foodSearchEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez un mot plus simple, ou saisissez l\'aliment à la main.'**
+  String get foodSearchEmptyHint;
+
+  /// No description provided for @foodSource.
+  ///
+  /// In fr, this message translates to:
+  /// **'Données : Open Food Facts, licence ODbL. Valeurs saisies par ses contributeurs.'**
+  String get foodSource;
+
+  /// No description provided for @foodCommon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aliments courants, valeurs moyennes'**
+  String get foodCommon;
+
+  /// No description provided for @foodOfflineResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voici nos aliments courants.'**
+  String get foodOfflineResults;
+
+  /// No description provided for @foodErrorOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion à Internet.'**
+  String get foodErrorOffline;
+
+  /// No description provided for @foodErrorTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le service met trop de temps à répondre.'**
+  String get foodErrorTimeout;
+
+  /// No description provided for @foodErrorBusy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de recherches. Patientez une minute.'**
+  String get foodErrorBusy;
+
+  /// No description provided for @foodErrorUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le service est indisponible pour le moment.'**
+  String get foodErrorUnavailable;
+
+  /// No description provided for @fieldGrams.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité (g ou ml)'**
+  String get fieldGrams;
+
+  /// No description provided for @validationGrams.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 1 et 5 000.'**
+  String get validationGrams;
+
   /// No description provided for @activeWorkoutTitle.
   ///
   /// In fr, this message translates to:
@@ -1248,6 +1698,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, one{Démarrer la séance} other{Démarrer la séance ({count} exercices)}}'**
   String workoutStartAll(int count);
+
+  /// No description provided for @goalUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu\'au {date}'**
+  String goalUntil(String date);
+
+  /// No description provided for @goalLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'En retard : {date}'**
+  String goalLate(String date);
+
+  /// No description provided for @goalReachWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Atteindre {weight} kg'**
+  String goalReachWeight(double weight);
+
+  /// No description provided for @goalWeightStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'{current} kg · départ {start} kg'**
+  String goalWeightStatus(double current, double start);
+
+  /// No description provided for @goalDoWorkouts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Faire 1 séance} other{Faire {count} séances}}'**
+  String goalDoWorkouts(int count);
+
+  /// No description provided for @goalDoMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Bouger 1 minute} other{Bouger {count} minutes}}'**
+  String goalDoMinutes(int count);
+
+  /// No description provided for @goalCountStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'{current} / {target}'**
+  String goalCountStatus(int current, int target);
+
+  /// No description provided for @nutritionReference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repère moyen indicatif : {count} kcal'**
+  String nutritionReference(int count);
+
+  /// No description provided for @portions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité : {count}'**
+  String portions(double count);
+
+  /// No description provided for @unitGrams.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} g'**
+  String unitGrams(double value);
+
+  /// No description provided for @foodPer100g.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} kcal pour 100 g'**
+  String foodPer100g(int count);
 
   /// No description provided for @unitMinutes.
   ///

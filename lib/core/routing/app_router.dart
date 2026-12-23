@@ -3,9 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/auth/screens/forgot_password_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
+import '../../features/goals/screens/goal_form_screen.dart';
 import '../../features/goals/screens/goals_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/notifications/screens/notifications_screen.dart';
+import '../../features/nutrition/screens/food_search_screen.dart';
+import '../../features/nutrition/screens/nutrition_form_screen.dart';
 import '../../features/nutrition/screens/nutrition_screen.dart';
 import '../../features/profile/screens/edit_profile_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
@@ -24,8 +27,15 @@ import 'app_routes.dart';
 
 abstract final class AppRouter {
   /// Navigateur principal : écrans plein écran, au-dessus des onglets.
-  static Route<void> root(RouteSettings settings) {
+  static Route<Object?> root(RouteSettings settings) {
     final arguments = settings.arguments;
+    // Seul écran qui rend un résultat : sa route doit être typée.
+    if (settings.name == AppRoutes.foodSearch) {
+      return MaterialPageRoute<FoodSelection>(
+        settings: settings,
+        builder: (_) => const FoodSearchScreen(),
+      );
+    }
     return _page(settings, switch (settings.name) {
       AppRoutes.splash => const SplashScreen(),
       AppRoutes.login => const LoginScreen(),
@@ -43,7 +53,13 @@ abstract final class AppRouter {
           justFinished: arguments.justFinished,
         ),
       AppRoutes.goals => const GoalsScreen(),
+      AppRoutes.goalForm => GoalFormScreen(
+        goalId: arguments is GoalFormArgs ? arguments.goalId : null,
+      ),
       AppRoutes.nutrition => const NutritionScreen(),
+      AppRoutes.nutritionForm => NutritionFormScreen(
+        entryId: arguments is NutritionFormArgs ? arguments.entryId : null,
+      ),
       AppRoutes.editProfile => const EditProfileScreen(),
       AppRoutes.settings => const SettingsScreen(),
       AppRoutes.notifications => const NotificationsScreen(),
