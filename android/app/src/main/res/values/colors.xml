@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Memes valeurs que primary et backgroundDark dans app_colors.dart. -->
+<resources>
+    <color name="launcher_background">#A4E8B9</color>
+    <color name="launch_background">#111B19</color>
+</resources>

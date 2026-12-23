@@ -161,7 +161,12 @@ Toutes les annonces utilisent les [identifiants de test de Google](https://devel
 
 - **Sans annonce** (hors ligne, échec) : la bannière n'occupe aucune place et l'interstitielle est reportée. L'application n'attend jamais une publicité.
 - **Vie privée** : les annonces demandées sont non personnalisées, et aucune donnée de sport ou de santé n'est transmise.
+- **Version release** : `android/app/proguard-rules.pro` garde deux classes dont les publicités ont besoin. Sans ce fichier, l'application se ferme dès l'ouverture.
 - **Avant une vraie publication** : il faudrait un compte AdMob, de vrais identifiants et un message de consentement (UMP) pour les pays qui l'exigent.
+
+### Icône et images
+
+L'icône et le logo (une haltère) ont été dessinés pour ce projet : aucun droit à demander. Les exercices sont illustrés par des icônes Material. Pour ajouter des photos, choisir des images libres de droits et noter leur source ici.
 
 ## Relier Firebase
 
