@@ -32,6 +32,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Identifiant AdMob de TEST publie par Google. Obligatoire au
+             demarrage. Ne jamais mettre un vrai identifiant ici. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
         <!-- Notifications push. L'appareil n'est enregistre aupres de Firebase
              qu'apres l'accord de l'utilisateur. -->
         <meta-data

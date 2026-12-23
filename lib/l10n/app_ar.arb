@@ -184,6 +184,7 @@
   "notificationGoalTitle": "تم تحقيق الهدف!",
   "notificationChannel": "الحصص والأهداف",
   "errorLoadNotifications": "تعذّر تحميل الإشعارات.",
+  "adLabel": "إعلان",
   "actionChoose": "اختيار",
   "foodSearchTitle": "البحث عن طعام",
   "foodSearchHint": "زبادي، أرز، تفاح…",

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'data/data_source.dart';
+import 'data/services/admob_service.dart';
 import 'data/services/push_service.dart';
 
 Future<void> main() async {
@@ -20,6 +21,7 @@ Future<void> main() async {
       preferences: preferences,
       data: data,
       push: DevicePushService(hasFirebase: data.isFirebaseReady),
+      ads: AdMobService(),
     ),
   );
 }
