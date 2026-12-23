@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/progress_ring.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/stat_card.dart';
+import '../../coach/widgets/coach_card.dart';
 import '../../profile/providers/profile_provider.dart';
 import '../../shell/screens/main_shell.dart';
 import '../../shell/widgets/menu_button.dart';
@@ -120,6 +121,7 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
+          const CoachCard(),
           SectionHeader(title: l10n.homeQuickAccess),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

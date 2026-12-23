@@ -4,6 +4,7 @@ import '../../data/models/exercise.dart';
 import '../../data/models/goal.dart';
 import '../../data/models/nutrition_entry.dart';
 import '../../data/repositories/data_exception.dart';
+import '../../data/services/coach_service.dart';
 import '../../data/services/food_api.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -25,6 +26,17 @@ extension FoodL10n on AppLocalizations {
     FoodFailure.timeout => foodErrorTimeout,
     FoodFailure.busy => foodErrorBusy,
     FoodFailure.unavailable => foodErrorUnavailable,
+  };
+}
+
+extension CoachL10n on AppLocalizations {
+  String coachFailure(CoachFailure failure) => switch (failure) {
+    CoachFailure.offline => coachErrorOffline,
+    CoachFailure.timeout => coachErrorTimeout,
+    CoachFailure.busy => coachErrorBusy,
+    CoachFailure.notConfigured => coachErrorNotConfigured,
+    CoachFailure.refused => coachErrorRefused,
+    CoachFailure.unavailable => coachErrorUnavailable,
   };
 }
 

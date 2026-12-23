@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/auth/screens/forgot_password_screen.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/register_screen.dart';
+import '../../features/coach/screens/coach_screen.dart';
 import '../../features/goals/screens/goal_form_screen.dart';
 import '../../features/goals/screens/goals_screen.dart';
 import '../../features/home/screens/home_screen.dart';
@@ -63,6 +64,10 @@ abstract final class AppRouter {
       AppRoutes.editProfile => const EditProfileScreen(),
       AppRoutes.settings => const SettingsScreen(),
       AppRoutes.notifications => const NotificationsScreen(),
+      AppRoutes.coach => const CoachScreen(),
+      // Fiche ouverte depuis le coach, au-dessus des onglets.
+      AppRoutes.exerciseDetails when arguments is ExerciseDetailsArgs =>
+        ExerciseDetailsScreen(exerciseId: arguments.exerciseId),
       _ => const NotFoundScreen(),
     });
   }

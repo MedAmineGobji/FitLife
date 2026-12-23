@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'data/data_source.dart';
 import 'data/services/admob_service.dart';
+import 'data/services/gemini_coach_service.dart';
 import 'data/services/push_service.dart';
 import 'data/services/voice_service.dart';
 
@@ -24,6 +25,7 @@ Future<void> main() async {
       push: DevicePushService(hasFirebase: data.isFirebaseReady),
       ads: AdMobService(),
       voice: DeviceVoiceService(),
+      coach: data.isFirebaseReady ? GeminiCoachService() : null,
     ),
   );
 }

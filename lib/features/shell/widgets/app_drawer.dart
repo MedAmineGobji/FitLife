@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/widgets/fitlife_logo.dart';
+import '../../coach/providers/coach_provider.dart';
 import '../screens/main_shell.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -46,6 +48,12 @@ class AppDrawer extends StatelessWidget {
               Icons.restaurant_rounded,
               l10n.navNutrition,
             ),
+            if (context.read<CoachProvider>().isSupported)
+              page(
+                AppRoutes.coach,
+                Icons.auto_awesome_rounded,
+                l10n.coachTitle,
+              ),
             page(
               AppRoutes.notifications,
               Icons.notifications_rounded,
