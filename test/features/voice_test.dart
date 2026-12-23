@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:fitlife/app.dart';
@@ -17,6 +19,10 @@ class FakeVoice implements VoiceService {
   Set<String> languages = {'fr', 'en', 'ar'};
   final said = <String>[];
   int stops = 0;
+  final broken = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get failures => broken.stream;
 
   @override
   Future<bool> prepare(String language) async => languages.contains(language);
@@ -154,9 +160,65 @@ void main() {
     voice.languages = {'fr', 'en'};
     await start(tester, language: 'ar');
     expect(voice.said, isEmpty);
+    // Dit dès le départ, puis à nouveau si on insiste.
+    expect(find.textContaining('الإرشاد الصوتي غير متاح'), findsOneWidget);
     await tester.tap(find.byTooltip('تشغيل الإرشاد الصوتي'));
     await step(tester);
-    expect(find.textContaining('لا يوجد صوت لهذه اللغة'), findsOneWidget);
+    expect(find.textContaining('الإرشاد الصوتي غير متاح'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('voix en panne : prévenu une fois, séance normale', (
+    tester,
+  ) async {
+    await start(tester);
+    voice.broken.add(null);
+    await step(tester);
+    expect(find.textContaining('Guide vocal indisponible'), findsOneWidget);
+    expect(find.byTooltip('Activer le guide vocal'), findsOneWidget);
+    voice.said.clear();
+    await tester.tap(find.text('Passer'));
+    await step(tester);
+    expect(voice.said, isEmpty);
+    expect(find.text('répétitions'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('choix de la voix Android', () {
+    Map<String, String> v(
+      String name,
+      String locale, {
+      String online = '0',
+      String quality = 'normal',
+      String features = '',
+    }) => {
+      'name': name,
+      'locale': locale,
+      'network_required': online,
+      'quality': quality,
+      'features': features,
+    };
+    String? choose(List<Map<String, String>> voices) =>
+        chooseVoice(voices, 'fr')?['name'];
+
+    expect(
+      choose([
+        v('en', 'en-US'),
+        v('en ligne', 'fr-FR', online: '1', quality: 'very high'),
+        v('basse', 'fr-CA', quality: 'low'),
+        v('locale', 'fr-FR', quality: 'high'),
+      ]),
+      'locale',
+    );
+    expect(
+      choose([
+        v('absente', 'fr-FR', features: 'x\tnotInstalled'),
+        v('en ligne', 'fr-FR', online: '1'),
+      ]),
+      'en ligne',
+    );
+    expect(choose([v('absente', 'fr-FR', features: 'notInstalled')]), isNull);
+    expect(choose([v('en', 'en-US')]), isNull);
+    expect(chooseVoice(null, 'fr'), isNull);
   });
 }

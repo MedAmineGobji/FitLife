@@ -197,7 +197,7 @@
   "adLabel": "Publicité",
   "voiceTurnOn": "Activer le guide vocal",
   "voiceTurnOff": "Couper le guide vocal",
-  "voiceUnavailable": "Ce téléphone n'a pas de voix dans cette langue. Vous pouvez l'ajouter dans ses réglages.",
+  "voiceUnavailable": "Guide vocal indisponible. Installez la voix dans les réglages du téléphone, rubrique Synthèse vocale.",
   "voiceFinished": "Séance terminée. Bravo !",
   "actionChoose": "Choisir",
   "foodSearchTitle": "Rechercher un aliment",

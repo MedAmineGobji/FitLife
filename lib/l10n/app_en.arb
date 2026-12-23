@@ -197,7 +197,7 @@
   "adLabel": "Advertisement",
   "voiceTurnOn": "Turn on voice guidance",
   "voiceTurnOff": "Turn off voice guidance",
-  "voiceUnavailable": "This phone has no voice for this language. You can add one in its settings.",
+  "voiceUnavailable": "Voice guidance is unavailable. Install the voice in your phone settings, under Text-to-speech.",
   "voiceFinished": "Workout complete. Well done!",
   "actionChoose": "Choose",
   "foodSearchTitle": "Search for a food",

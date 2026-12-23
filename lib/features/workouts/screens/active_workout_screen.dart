@@ -7,7 +7,6 @@ import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/duration_format.dart';
 import '../../../core/widgets/buttons.dart';
-import '../../../core/widgets/messages.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../data/models/exercise.dart';
 import '../../profile/providers/profile_provider.dart';
@@ -61,14 +60,33 @@ class _SessionViewState extends State<_SessionView> {
   String? _language;
   bool _wasPaused = false;
 
+  /// Message affiché en haut : une SnackBar cacherait les boutons.
+  bool _voiceProblem = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice.addListener(_onVoice);
+  }
+
+  void _onVoice() {
+    if (mounted && _voice.takeFailure()) {
+      setState(() => _voiceProblem = true);
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final language = Localizations.localeOf(context).languageCode;
     if (language == _language) return;
     _language = language;
-    _voice.prepare(language).then((_) {
-      if (mounted) _talk();
+    _voice.prepare(language).then((found) {
+      if (!mounted) return;
+      if (found) return _talk();
+      if (_voice.isSupported && _voice.isEnabled) {
+        setState(() => _voiceProblem = true);
+      }
     });
   }
 
@@ -80,13 +98,13 @@ class _SessionViewState extends State<_SessionView> {
   }
 
   Future<void> _toggleVoice() async {
-    final l10n = context.l10n;
     if (_voice.isSpeaking) return _voice.setEnabled(false);
     await _voice.setEnabled(true);
     // La langue a pu être installée entre-temps.
     final found = await _voice.prepare(_language!);
     if (!mounted) return;
-    if (!found) return showMessage(context, l10n.voiceUnavailable);
+    setState(() => _voiceProblem = !found);
+    if (!found) return;
     _coach.repeat();
     _talk();
   }
@@ -96,6 +114,7 @@ class _SessionViewState extends State<_SessionView> {
 
   @override
   void dispose() {
+    _voice.removeListener(_onVoice);
     // En fin de séance, la dernière phrase se termine sur le résumé.
     if (_session.phase != SessionPhase.finished) _voice.stop();
     _session.dispose();
@@ -220,6 +239,22 @@ class _SessionViewState extends State<_SessionView> {
       body: SafeArea(
         child: Column(
           children: [
+            if (_voiceProblem)
+              ListTile(
+                leading: Icon(
+                  Icons.volume_off_rounded,
+                  color: theme.colorScheme.tertiary,
+                ),
+                title: Text(
+                  l10n.voiceUnavailable,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                trailing: IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  icon: const Icon(Icons.close_rounded),
+                  onPressed: () => setState(() => _voiceProblem = false),
+                ),
+              ),
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
