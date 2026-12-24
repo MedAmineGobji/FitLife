@@ -140,6 +140,8 @@ void main() {
 
   testWidgets('inscription : le nom saisi est dans le profil', (tester) async {
     await open(tester);
+    await tester.ensureVisible(find.text('Créer un compte'));
+    await tester.pump();
     await tester.tap(find.text('Créer un compte'));
     await _settle(tester);
     await fill(tester, ['Amine G', 'amine@example.com', 'secret12', 'secret12']);

@@ -44,8 +44,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final l10n = context.l10n;
     final running = context.watch<AuthProvider>().running;
     return AuthLayout(
-      title: l10n.forgotTitle,
-      subtitle: l10n.forgotSubtitle,
+      header: AuthHeader(
+        title: l10n.forgotTitle,
+        subtitle: l10n.forgotSubtitle,
+      ),
       children: [
         Form(
           key: _formKey,

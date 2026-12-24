@@ -49,8 +49,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final validators = Validators(l10n);
     final running = context.watch<AuthProvider>().running;
     return AuthLayout(
-      title: l10n.registerTitle,
-      subtitle: l10n.registerSubtitle,
+      header: AuthHeader(
+        title: l10n.registerTitle,
+        subtitle: l10n.registerSubtitle,
+      ),
       children: [
         Form(
           key: _formKey,

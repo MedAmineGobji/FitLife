@@ -93,6 +93,8 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);
+    await tester.ensureVisible(find.text('Explorer en mode démo'));
+    await tester.pump();
     await tester.tap(find.text('Explorer en mode démo'));
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);

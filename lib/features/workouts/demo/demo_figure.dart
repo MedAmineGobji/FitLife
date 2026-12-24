@@ -20,6 +20,7 @@ class DemoFigure extends StatelessWidget {
     required this.motion,
     required this.time,
     this.isTight = false,
+    this.showGround = true,
   });
 
   final ExerciseDemo demo;
@@ -28,6 +29,7 @@ class DemoFigure extends StatelessWidget {
 
   /// Cadré au plus près du mouvement, pour les petits espaces.
   final bool isTight;
+  final bool showGround;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +44,7 @@ class DemoFigure extends StatelessWidget {
         frame: isTight
             ? demo.correct.outline.inflate(20)
             : Rect.fromLTRB(0, demo.top, 240, 190),
+        showGround: showGround,
         body: identical(motion, demo.mistake)
             ? AppColors.error
             : AppColors.primary,
