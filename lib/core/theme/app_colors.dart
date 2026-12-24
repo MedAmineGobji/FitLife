@@ -18,6 +18,15 @@ abstract final class AppColors {
   static const textLight = Color(0xFF17211C);
   static const mutedLight = Color(0xFF55665D);
 
+  // Athlète : écran de connexion et démonstrations.
+  static const athleteSkin = Color(0xFFD99A73);
+  static const athleteSkinShade = Color(0xFFB87A57);
+  static const athleteHair = Color(0xFF1E2B26);
+  static const athleteTopShade = Color(0xFF7CC596);
+  static const athleteMistakeShade = Color(0xFFC25757);
+  static const athleteShorts = Color(0xFF3B4C55);
+  static const athleteShortsShade = Color(0xFF2A373E);
+
   static const warning = Color(0xFFF4B860);
   static const error = Color(0xFFE57373);
 

@@ -100,7 +100,14 @@ class GeminiCoachService implements CoachService {
     if (has(['socketexception', 'clientexception', 'failed host lookup'])) {
       return CoachFailure.offline;
     }
-    if (has(['app check', 'app-check', 'appcheck', 'app attestation'])) {
+    if (has([
+      'app check',
+      'app-check',
+      'appcheck',
+      'app attestation',
+      // AI Logic pas encore activé dans la console Firebase.
+      'permission denied on the service',
+    ])) {
       return CoachFailure.notConfigured;
     }
     if (has(['blocked'])) return CoachFailure.refused;

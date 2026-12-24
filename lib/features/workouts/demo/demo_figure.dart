@@ -42,11 +42,7 @@ class DemoFigure extends StatelessWidget {
         frame: isTight
             ? demo.correct.outline.inflate(20)
             : Rect.fromLTRB(0, demo.top, 240, 190),
-        body: identical(motion, demo.mistake)
-            ? AppColors.error
-            : AppColors.primary,
-        arms: AppColors.textDark,
-        ground: AppColors.primaryDark,
+        isMistake: identical(motion, demo.mistake),
       ),
     );
   }
@@ -54,15 +50,22 @@ class DemoFigure extends StatelessWidget {
 
 /// Pose caractéristique d'un exercice, cadrée au plus près pour une vignette.
 class DemoThumbnail extends StatelessWidget {
-  const DemoThumbnail({super.key, required this.demo});
+  const DemoThumbnail({
+    super.key,
+    required this.demo,
+    this.hasBackground = true,
+  });
 
   final ExerciseDemo demo;
+  final bool hasBackground;
 
   @override
   Widget build(BuildContext context) {
     final pose = demo.correct.frames[demo.poster].pose;
     return DecoratedBox(
-      decoration: const BoxDecoration(gradient: demoBackground),
+      decoration: BoxDecoration(
+        gradient: hasBackground ? demoBackground : null,
+      ),
       child: CustomPaint(
         size: Size.infinite,
         painter: FigurePainter(
@@ -72,9 +75,6 @@ class DemoThumbnail extends StatelessWidget {
           farLeg: demo.farLeg,
           frame: pose.outline.inflate(24),
           showGround: false,
-          body: AppColors.primary,
-          arms: AppColors.textDark,
-          ground: AppColors.primaryDark,
         ),
       ),
     );

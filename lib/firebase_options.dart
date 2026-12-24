@@ -56,13 +56,14 @@ class DefaultFirebaseOptions {
     projectId: 'fitlife-ba44d',
     storageBucket: 'fitlife-ba44d.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyB3Cvgv6xmAoQWm0BZmtlDVwLhoZi_DrGI',
     appId: '1:535883277512:ios:cd6624d109da6a2e54f1fd',
     messagingSenderId: '535883277512',
     projectId: 'fitlife-ba44d',
     storageBucket: 'fitlife-ba44d.firebasestorage.app',
+    androidClientId: '535883277512-d8sa32i4mtr1j4shi9o9cp5fcrrfsleo.apps.googleusercontent.com',
+    iosClientId: '535883277512-fic9rln9b2h56h28dc2cscqr0v432uib.apps.googleusercontent.com',
     iosBundleId: 'com.fitlife.fitlife',
   );
 }

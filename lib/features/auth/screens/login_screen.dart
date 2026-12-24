@@ -9,6 +9,7 @@ import '../../../core/widgets/buttons.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/auth_feedback.dart';
 import '../widgets/auth_layout.dart';
+import '../widgets/login_hero.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -50,8 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final validators = Validators(l10n);
     final running = context.watch<AuthProvider>().running;
     return AuthLayout(
-      title: l10n.loginTitle,
-      subtitle: l10n.loginSubtitle,
+      header: const LoginHero(),
       children: [
         Form(
           key: _formKey,
@@ -95,7 +95,16 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 14),
-          child: Text(l10n.loginOr, textAlign: TextAlign.center),
+          child: Row(
+            children: [
+              const Expanded(child: Divider()),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Text(l10n.loginOr),
+              ),
+              const Expanded(child: Divider()),
+            ],
+          ),
         ),
         SecondaryButton(
           label: l10n.loginGoogle,

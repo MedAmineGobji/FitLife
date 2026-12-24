@@ -1,6 +1,30 @@
 # FitLife
 
-Train · Track · Achieve. Application Flutter (Android/iOS) de fitness et de suivi du bien-être.
+[![Tests](https://github.com/MedAmineGobji/FitLife/actions/workflows/tests.yml/badge.svg)](https://github.com/MedAmineGobji/FitLife/actions/workflows/tests.yml)
+
+Application mobile de fitness faite avec **Flutter** et **Firebase** : exercices animés, séances guidées, suivi des progrès et coach IA, en français, anglais et arabe.
+
+*FitLife is a fitness app built with Flutter and Firebase: animated exercises, guided workouts, progress tracking and an AI coach, in French, English and Arabic.*
+
+<p>
+  <img src="docs/screenshots/fr_sombre_02_login.png" width="19%" alt="Écran de connexion">
+  <img src="docs/screenshots/fr_sombre_14_home_user.png" width="19%" alt="Accueil">
+  <img src="docs/screenshots/fr_sombre_08_details.png" width="19%" alt="Fiche d'un exercice">
+  <img src="docs/screenshots/fr_sombre_22_work.png" width="19%" alt="Séance en cours">
+  <img src="docs/screenshots/ar_clair_05_home.png" width="19%" alt="Accueil en arabe, thème clair">
+</p>
+
+## Fonctionnalités
+
+- **11 exercices animés**, dessinés par le code : bon geste, erreur à éviter et consignes
+- **Séance guidée** : séries, repos, pause et voix
+- **Coach IA** (Gemini) : il propose une séance avec les exercices de l'application
+- **Suivi** : historique, graphiques, objectifs et nutrition avec l'API Open Food Facts
+- **Notifications** push et locales, qui ouvrent le bon écran
+- **Comptes** par email ou Google, et un mode démo sans compte
+- **Trois langues**, dont l'arabe de droite à gauche, et thème clair ou sombre
+
+Technologies : Flutter, Provider, Firebase (Auth, Firestore, Messaging, App Check, AI Logic), Dio, Google Mobile Ads. Toutes les captures sont dans [docs/screenshots](docs/screenshots).
 
 > Les durées et calories affichées sont indicatives et ne constituent pas un conseil médical.
 
@@ -103,7 +127,8 @@ La fiche de chaque exercice montre un personnage animé : bon geste ou erreur co
 |---|---|
 | `pose.dart` | Une pose, le calcul des coudes et genoux, le passage d'une pose à l'autre |
 | `exercise_demos.dart` | Les poses des 11 exercices, bon geste et erreur |
-| `figure_painter.dart` | Le dessin (`CustomPainter`) |
+| `figure_painter.dart` | Le dessin de l'athlète (`CustomPainter`), de profil et de face |
+| `athlete_shapes.dart` | Tête, baskets et membres, communs avec l'écran de connexion |
 | `demo_figure.dart` | Le personnage pendant la séance, et la vignette des listes |
 | `exercise_guides.dart` | Les conseils traduits |
 | `exercise_demo_view.dart` | L'affichage et les boutons |
@@ -140,7 +165,7 @@ L'utilisateur pose une question en français, anglais ou arabe. Le coach répond
 
 #### Activer le coach
 
-1. Console Firebase > AI Services > AI Logic > Commencer, puis choisir **Gemini Developer API**.
+1. Console Firebase > AI Services > AI Logic > Commencer, puis choisir **Gemini Developer API** (déjà fait pour `fitlife-ba44d`). Si la page reste bloquée, la recharger et recommencer. L'activation prend quelques minutes.
 2. Sur chaque PC, lancer `activer_coach_ia.cmd` : il crée `app_check.json`, un jeton de développement qui ne doit pas être partagé, et le copie.
 3. Console > Security > App Check > Apps > FitLife Android > menu > **Manage debug tokens** : coller ce jeton.
 4. Lancer `flutter run --release --dart-define-from-file=app_check.json`.

@@ -4,6 +4,8 @@ import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../data/models/exercise.dart';
+import '../demo/demo_figure.dart';
+import '../demo/exercise_demos.dart';
 import 'exercise_artwork.dart';
 
 /// Grande carte de mise en avant d'un exercice (accueil).
@@ -23,6 +25,7 @@ class WorkoutCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    final demo = exerciseDemos[exercise.id];
     return Card(
       child: Stack(
         children: [
@@ -34,11 +37,13 @@ class WorkoutCard extends StatelessWidget {
                 child: SizedBox(
                   width: 150,
                   height: 130,
-                  child: Icon(
-                    categoryIcon(exercise.category),
-                    size: 110,
-                    color: AppColors.primaryDark,
-                  ),
+                  child: demo == null
+                      ? Icon(
+                          categoryIcon(exercise.category),
+                          size: 110,
+                          color: AppColors.primaryDark,
+                        )
+                      : DemoThumbnail(demo: demo, hasBackground: false),
                 ),
               ),
             ),
@@ -53,9 +58,9 @@ class WorkoutCard extends StatelessWidget {
                   style: text.bodyMedium?.copyWith(color: AppColors.mutedDark),
                 ),
                 const SizedBox(height: 4),
-                // Laisse la place de l'icône à droite.
+                // Laisse la place de l'athlète à droite.
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 100),
+                  padding: const EdgeInsetsDirectional.only(end: 118),
                   child: Text(
                     l10n.exerciseText(exercise.nameKey),
                     style: text.headlineSmall?.copyWith(

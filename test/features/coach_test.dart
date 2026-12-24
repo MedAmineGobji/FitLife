@@ -158,6 +158,27 @@ void main() {
     expect(find.text('Que voulez-vous savoir ?'), findsOneWidget);
   });
 
+  testWidgets('le début d’une longue réponse reste visible', (tester) async {
+    final coach = FakeCoach()
+      ..answer = const CoachMessage.coach('Début de la réponse', [
+        'squats',
+        'plank',
+        'push_ups',
+        'lunges',
+        'burpees',
+      ]);
+    await _open(tester, coach, route: AppRoutes.coach);
+    await tester.tap(find.text('Accepter et commencer'));
+    await tester.pumpAndSettle();
+    tester.view.physicalSize = const Size(1080, 2100);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Une séance');
+    await tester.tap(find.byTooltip('Envoyer'));
+    await _pump(tester);
+    expect(find.text('Début de la réponse').hitTestable(), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('sans Firebase, le coach est masqué', (tester) async {
     await _open(tester, null);
     expect(find.text('Coach IA'), findsNothing);
@@ -251,6 +272,10 @@ void main() {
     expect(of(ServiceApiNotEnabled('projects/x')), CoachFailure.notConfigured);
     expect(
       of(ServerException('Firebase App Check token is invalid.')),
+      CoachFailure.notConfigured,
+    );
+    expect(
+      of(ServerException('Permission denied on the service.')),
       CoachFailure.notConfigured,
     );
     expect(

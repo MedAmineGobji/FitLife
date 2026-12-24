@@ -97,6 +97,150 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
+  /// No description provided for @coachTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coach IA'**
+  String get coachTitle;
+
+  /// No description provided for @coachCardHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une question, une séance sur mesure'**
+  String get coachCardHint;
+
+  /// No description provided for @coachNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle conversation'**
+  String get coachNew;
+
+  /// No description provided for @coachWelcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre coach répond à vos questions et vous propose des séances.'**
+  String get coachWelcome;
+
+  /// No description provided for @coachPrivacySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyés à Google (Gemini) : vos messages, vos séances des 14 derniers jours et l\'avancement de vos objectifs.'**
+  String get coachPrivacySent;
+
+  /// No description provided for @coachPrivacyKept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais ajoutés par FitLife : votre nom, votre email, votre taille et votre poids.'**
+  String get coachPrivacyKept;
+
+  /// No description provided for @coachPrivacyAdvice.
+  ///
+  /// In fr, this message translates to:
+  /// **'N\'écrivez rien de personnel ou de confidentiel : Google peut utiliser les messages pour améliorer ses services.'**
+  String get coachPrivacyAdvice;
+
+  /// No description provided for @coachNotDoctor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach peut se tromper et ne remplace pas un professionnel de santé.'**
+  String get coachNotDoctor;
+
+  /// No description provided for @coachAccept.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter et commencer'**
+  String get coachAccept;
+
+  /// No description provided for @coachEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que voulez-vous savoir ?'**
+  String get coachEmptyTitle;
+
+  /// No description provided for @coachAskShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Propose-moi une séance de 10 minutes'**
+  String get coachAskShort;
+
+  /// No description provided for @coachAskWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que faire après mes dernières séances ?'**
+  String get coachAskWeek;
+
+  /// No description provided for @coachAskSquat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment bien faire un squat ?'**
+  String get coachAskSquat;
+
+  /// No description provided for @coachAskFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que manger avant de s\'entraîner ?'**
+  String get coachAskFood;
+
+  /// No description provided for @coachHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez votre question'**
+  String get coachHint;
+
+  /// No description provided for @coachSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get coachSend;
+
+  /// No description provided for @coachThinking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach réfléchit…'**
+  String get coachThinking;
+
+  /// No description provided for @coachDisclaimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'IA peut se tromper. Ceci n\'est pas un avis médical.'**
+  String get coachDisclaimer;
+
+  /// No description provided for @coachErrorOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion Internet.'**
+  String get coachErrorOffline;
+
+  /// No description provided for @coachErrorTimeout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach met trop de temps à répondre.'**
+  String get coachErrorTimeout;
+
+  /// No description provided for @coachErrorBusy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach est très demandé. Réessayez dans une minute.'**
+  String get coachErrorBusy;
+
+  /// No description provided for @coachErrorNotConfigured.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach n\'est pas encore activé sur cet appareil.'**
+  String get coachErrorNotConfigured;
+
+  /// No description provided for @coachErrorRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach ne peut pas répondre à ce message. Reformulez-le.'**
+  String get coachErrorRefused;
+
+  /// No description provided for @coachErrorUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le coach est indisponible pour le moment.'**
+  String get coachErrorUnavailable;
+
   /// No description provided for @appTagline.
   ///
   /// In fr, this message translates to:
@@ -214,13 +358,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Bon retour !'**
+  /// **'Chaque effort compte'**
   String get loginTitle;
 
   /// No description provided for @loginSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Connectez-vous pour continuer'**
+  /// **'Connectez-vous pour reprendre l\'entraînement'**
   String get loginSubtitle;
 
   /// No description provided for @loginButton.
@@ -528,6 +672,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Muscles sollicités'**
   String get detailsMuscles;
+
+  /// No description provided for @demoCorrect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon geste'**
+  String get demoCorrect;
+
+  /// No description provided for @demoMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Erreur'**
+  String get demoMistake;
+
+  /// No description provided for @demoPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer la démonstration'**
+  String get demoPlay;
+
+  /// No description provided for @demoPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get demoPause;
+
+  /// No description provided for @demoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démonstration animée de l\'exercice'**
+  String get demoLabel;
+
+  /// No description provided for @guideMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'À éviter'**
+  String get guideMistake;
+
+  /// No description provided for @guideBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respiration'**
+  String get guideBreath;
+
+  /// No description provided for @guideAdapt.
+  ///
+  /// In fr, this message translates to:
+  /// **'À votre niveau'**
+  String get guideAdapt;
+
+  /// No description provided for @guideEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus facile'**
+  String get guideEasier;
+
+  /// No description provided for @guideHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus difficile'**
+  String get guideHarder;
 
   /// No description provided for @detailsHowTo.
   ///
@@ -1201,6 +1405,36 @@ abstract class AppLocalizations {
   /// **'Impossible de charger les notifications.'**
   String get errorLoadNotifications;
 
+  /// No description provided for @adLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publicité'**
+  String get adLabel;
+
+  /// No description provided for @voiceTurnOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer le guide vocal'**
+  String get voiceTurnOn;
+
+  /// No description provided for @voiceTurnOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couper le guide vocal'**
+  String get voiceTurnOff;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guide vocal indisponible. Installez la voix dans les réglages du téléphone, rubrique Synthèse vocale.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @voiceFinished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séance terminée. Bravo !'**
+  String get voiceFinished;
+
   /// No description provided for @actionChoose.
   ///
   /// In fr, this message translates to:
@@ -1711,6 +1945,336 @@ abstract class AppLocalizations {
   /// **'Passez un bras devant la poitrine et maintenez-le avec l\'autre. Gardez l\'épaule basse, puis changez de côté.'**
   String get exerciseShoulderStretchDesc;
 
+  /// No description provided for @guidePushUpsSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mains un peu plus larges que les épaules, corps bien aligné.\nDescendez en pliant les coudes, la poitrine près du sol.\nPoussez dans les mains jusqu\'à tendre les bras.'**
+  String get guidePushUpsSteps;
+
+  /// No description provided for @guidePushUpsMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisser le bassin tomber et creuser le bas du dos.'**
+  String get guidePushUpsMistake;
+
+  /// No description provided for @guidePushUpsEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Posez les genoux au sol, ou poussez contre un mur.'**
+  String get guidePushUpsEasier;
+
+  /// No description provided for @guidePushUpsHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Descendez en trois secondes, ou surélevez les pieds.'**
+  String get guidePushUpsHarder;
+
+  /// No description provided for @guidePushUpsBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inspirez en descendant, soufflez en poussant.'**
+  String get guidePushUpsBreath;
+
+  /// No description provided for @guideSquatsSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Debout, pieds à largeur d\'épaules, dos droit.\nPoussez les hanches en arrière et pliez les genoux.\nRemontez en appuyant sur les talons.'**
+  String get guideSquatsSteps;
+
+  /// No description provided for @guideSquatsMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décoller les talons et arrondir le dos.'**
+  String get guideSquatsMistake;
+
+  /// No description provided for @guideSquatsEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Asseyez-vous sur une chaise, puis relevez-vous.'**
+  String get guideSquatsEasier;
+
+  /// No description provided for @guideSquatsHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restez deux secondes en bas avant de remonter.'**
+  String get guideSquatsHarder;
+
+  /// No description provided for @guideSquatsBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inspirez en descendant, soufflez en remontant.'**
+  String get guideSquatsBreath;
+
+  /// No description provided for @guidePlankSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant-bras au sol, coudes sous les épaules.\nDécollez les genoux et alignez tout le corps.\nSerrez le ventre et tenez la position.'**
+  String get guidePlankSteps;
+
+  /// No description provided for @guidePlankMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Monter les fesses trop haut, ou les laisser tomber.'**
+  String get guidePlankMistake;
+
+  /// No description provided for @guidePlankEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez les genoux au sol.'**
+  String get guidePlankEasier;
+
+  /// No description provided for @guidePlankHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Levez un pied de quelques centimètres, puis l\'autre.'**
+  String get guidePlankHarder;
+
+  /// No description provided for @guidePlankBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respirez lentement, sans bloquer l\'air.'**
+  String get guidePlankBreath;
+
+  /// No description provided for @guideLungesSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Debout, buste droit, regard devant vous.\nFaites un grand pas en avant et pliez les deux genoux.\nPoussez sur le pied avant pour revenir, puis changez de jambe.'**
+  String get guideLungesSteps;
+
+  /// No description provided for @guideLungesMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pencher le buste et décoller le talon avant.'**
+  String get guideLungesMistake;
+
+  /// No description provided for @guideLungesEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tenez un mur et descendez moins bas.'**
+  String get guideLungesEasier;
+
+  /// No description provided for @guideLungesHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enchaînez en marchant, sans revenir en arrière.'**
+  String get guideLungesHarder;
+
+  /// No description provided for @guideLungesBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inspirez en descendant, soufflez en revenant.'**
+  String get guideLungesBreath;
+
+  /// No description provided for @guideJumpingJacksSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Debout, pieds joints, bras le long du corps.\nSautez : écartez les pieds et montez les bras.\nSautez encore pour revenir au départ.'**
+  String get guideJumpingJacksSteps;
+
+  /// No description provided for @guideJumpingJacksMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne monter les bras qu\'à moitié et retomber lourdement.'**
+  String get guideJumpingJacksMistake;
+
+  /// No description provided for @guideJumpingJacksEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écartez un pied après l\'autre, sans sauter.'**
+  String get guideJumpingJacksEasier;
+
+  /// No description provided for @guideJumpingJacksHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accélérez, ou pliez davantage les genoux.'**
+  String get guideJumpingJacksHarder;
+
+  /// No description provided for @guideJumpingJacksBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respirez régulièrement, au rythme des sauts.'**
+  String get guideJumpingJacksBreath;
+
+  /// No description provided for @guideHighKneesSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Debout, buste droit, ventre serré.\nMontez un genou à hauteur de hanche.\nChangez de jambe en rythme, avec les bras.'**
+  String get guideHighKneesSteps;
+
+  /// No description provided for @guideHighKneesMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se pencher en arrière et lever à peine les genoux.'**
+  String get guideHighKneesMistake;
+
+  /// No description provided for @guideHighKneesEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marchez sur place en montant les genoux.'**
+  String get guideHighKneesEasier;
+
+  /// No description provided for @guideHighKneesHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accélérez pendant dix secondes, puis ralentissez.'**
+  String get guideHighKneesHarder;
+
+  /// No description provided for @guideHighKneesBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soufflez souvent et court, sans bloquer l\'air.'**
+  String get guideHighKneesBreath;
+
+  /// No description provided for @guideBurpeesSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accroupissez-vous et posez les mains au sol.\nLancez les pieds en arrière, puis ramenez-les.\nRelevez-vous et sautez, bras vers le haut.'**
+  String get guideBurpeesSteps;
+
+  /// No description provided for @guideBurpeesMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisser le bassin tomber quand les pieds partent en arrière.'**
+  String get guideBurpeesMistake;
+
+  /// No description provided for @guideBurpeesEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reculez un pied après l\'autre et ne sautez pas.'**
+  String get guideBurpeesEasier;
+
+  /// No description provided for @guideBurpeesHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez une pompe avant de ramener les pieds.'**
+  String get guideBurpeesHarder;
+
+  /// No description provided for @guideBurpeesBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inspirez en descendant, soufflez en sautant.'**
+  String get guideBurpeesBreath;
+
+  /// No description provided for @guideChildsPoseSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'À genoux, assis sur les talons.\nPenchez-vous et allongez les bras devant vous.\nPosez le front et relâchez le dos.'**
+  String get guideChildsPoseSteps;
+
+  /// No description provided for @guideChildsPoseMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décoller les fesses des talons et crisper les épaules.'**
+  String get guideChildsPoseMistake;
+
+  /// No description provided for @guideChildsPoseEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Glissez un coussin sous les fesses ou le front.'**
+  String get guideChildsPoseEasier;
+
+  /// No description provided for @guideChildsPoseHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacez les mains d\'un côté, puis de l\'autre.'**
+  String get guideChildsPoseHarder;
+
+  /// No description provided for @guideChildsPoseBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respirez lentement et profondément.'**
+  String get guideChildsPoseBreath;
+
+  /// No description provided for @guideDownwardDogSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'À quatre pattes, mains devant les épaules.\nLevez les hanches et allongez le dos.\nApprochez les talons du sol, sans forcer.'**
+  String get guideDownwardDogSteps;
+
+  /// No description provided for @guideDownwardDogMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrondir le dos et regarder devant soi.'**
+  String get guideDownwardDogMistake;
+
+  /// No description provided for @guideDownwardDogEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez les genoux pliés et les talons levés.'**
+  String get guideDownwardDogEasier;
+
+  /// No description provided for @guideDownwardDogHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Levez une jambe tendue, puis l\'autre.'**
+  String get guideDownwardDogHarder;
+
+  /// No description provided for @guideDownwardDogBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respirez lentement par le nez.'**
+  String get guideDownwardDogBreath;
+
+  /// No description provided for @guideHamstringStretchSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Assis, une jambe tendue, l\'autre pliée.\nPenchez le buste vers l\'avant, dos long.\nTenez sans à-coups, puis changez de jambe.'**
+  String get guideHamstringStretchSteps;
+
+  /// No description provided for @guideHamstringStretchMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrondir le dos pour toucher ses pieds.'**
+  String get guideHamstringStretchMistake;
+
+  /// No description provided for @guideHamstringStretchEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pliez un peu le genou, ou passez une serviette sous le pied.'**
+  String get guideHamstringStretchEasier;
+
+  /// No description provided for @guideHamstringStretchHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Penchez-vous un peu plus à chaque expiration.'**
+  String get guideHamstringStretchHarder;
+
+  /// No description provided for @guideHamstringStretchBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soufflez doucement en vous penchant.'**
+  String get guideHamstringStretchBreath;
+
+  /// No description provided for @guideShoulderStretchSteps.
+  ///
+  /// In fr, this message translates to:
+  /// **'Debout, passez un bras devant la poitrine.\nRapprochez-le avec l\'autre bras et tenez.\nRelâchez, puis changez de côté.'**
+  String get guideShoulderStretchSteps;
+
+  /// No description provided for @guideShoulderStretchMistake.
+  ///
+  /// In fr, this message translates to:
+  /// **'Monter les épaules vers les oreilles.'**
+  String get guideShoulderStretchMistake;
+
+  /// No description provided for @guideShoulderStretchEasier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tirez moins fort, ou gardez le coude plié.'**
+  String get guideShoulderStretchEasier;
+
+  /// No description provided for @guideShoulderStretchHarder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tenez quinze secondes de plus de chaque côté.'**
+  String get guideShoulderStretchHarder;
+
+  /// No description provided for @guideShoulderStretchBreath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Respirez calmement et relâchez les épaules.'**
+  String get guideShoulderStretchBreath;
+
   /// No description provided for @unitCm.
   ///
   /// In fr, this message translates to:
@@ -1830,6 +2394,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{title} · {duration} · {calories} kcal'**
   String notificationWorkoutBody(String title, String duration, int calories);
+
+  /// No description provided for @voiceRest.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Repos, {count} seconde.} other{Repos, {count} secondes.}}'**
+  String voiceRest(int count);
+
+  /// No description provided for @voiceNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prochain exercice : {name}.'**
+  String voiceNext(String name);
+
+  /// No description provided for @voiceHold.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Tenez {count} seconde.} other{Tenez {count} secondes.}}'**
+  String voiceHold(int count);
+
+  /// No description provided for @voiceReps.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{C\'est parti : {count} répétition.} other{C\'est parti : {count} répétitions.}}'**
+  String voiceReps(int count);
 
   /// No description provided for @unitGrams.
   ///

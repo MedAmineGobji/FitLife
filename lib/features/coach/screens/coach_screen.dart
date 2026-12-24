@@ -112,6 +112,7 @@ class _Conversation extends StatefulWidget {
 
 class _ConversationState extends State<_Conversation> {
   final _input = TextEditingController();
+  final _lastReply = GlobalKey();
 
   @override
   void dispose() {
@@ -135,24 +136,40 @@ class _ConversationState extends State<_Conversation> {
     );
   }
 
-  void _send(String text) {
+  /// Montre le début de la réponse, même suivie de plusieurs exercices.
+  void _showReply() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final reply = _lastReply.currentContext;
+      if (!mounted || reply == null) return;
+      // Liste inversée : 1 correspond au haut de l'écran.
+      Scrollable.ensureVisible(
+        reply,
+        alignment: 1,
+        duration: const Duration(milliseconds: 250),
+      );
+    });
+  }
+
+  Future<void> _send(String text) async {
     final coach = context.read<CoachProvider>();
     if (coach.isReplying || text.trim().isEmpty) return;
     _input.clear();
     final data = _context();
-    coach.send(
+    await coach.send(
       text,
       instructions: data.instructions,
       exerciseIds: data.exerciseIds,
     );
+    _showReply();
   }
 
-  void _retry() {
+  Future<void> _retry() async {
     final data = _context();
-    context.read<CoachProvider>().retry(
+    await context.read<CoachProvider>().retry(
       instructions: data.instructions,
       exerciseIds: data.exerciseIds,
     );
+    _showReply();
   }
 
   @override
@@ -166,7 +183,11 @@ class _ConversationState extends State<_Conversation> {
       if (coach.isReplying) const _Typing(),
       if (coach.failure case final failure?)
         _Failure(message: l10n.coachFailure(failure), onRetry: _retry),
-      for (final message in messages.reversed) _Message(message: message),
+      for (final message in messages.reversed)
+        _Message(
+          key: message == messages.last && !message.isUser ? _lastReply : null,
+          message: message,
+        ),
     ];
     return Column(
       children: [
@@ -267,7 +288,7 @@ class _Suggestions extends StatelessWidget {
 }
 
 class _Message extends StatelessWidget {
-  const _Message({required this.message});
+  const _Message({super.key, required this.message});
 
   final CoachMessage message;
 
