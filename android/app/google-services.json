@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "535883277512",
+    "project_id": "fitlife-ba44d",
+    "storage_bucket": "fitlife-ba44d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535883277512:android:f726efebfa563da354f1fd",
+        "android_client_info": {
+          "package_name": "com.fitlife.fitlife"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiXNAUh2VUJ7OEbCaiA0Oq6dKseuk2DvY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -10,6 +10,83 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get coachTitle => 'المدرب الذكي';
+
+  @override
+  String get coachCardHint => 'اسأل واحصل على حصة تناسبك';
+
+  @override
+  String get coachNew => 'محادثة جديدة';
+
+  @override
+  String get coachWelcome => 'مدربك يجيب عن أسئلتك ويقترح عليك حصصًا تدريبية.';
+
+  @override
+  String get coachPrivacySent =>
+      'يُرسَل إلى Google (‏Gemini): رسائلك وحصصك خلال آخر 14 يومًا ومدى تقدّم أهدافك.';
+
+  @override
+  String get coachPrivacyKept =>
+      'لا يضيف FitLife أبدًا: اسمك وبريدك الإلكتروني وطولك ووزنك.';
+
+  @override
+  String get coachPrivacyAdvice =>
+      'لا تكتب أي معلومات شخصية أو سرية: قد تستخدم Google الرسائل لتحسين خدماتها.';
+
+  @override
+  String get coachNotDoctor => 'قد يخطئ المدرب، وهو لا يغني عن مختص في الصحة.';
+
+  @override
+  String get coachAccept => 'موافق، لنبدأ';
+
+  @override
+  String get coachEmptyTitle => 'ماذا تريد أن تعرف؟';
+
+  @override
+  String get coachAskShort => 'اقترح عليّ حصة مدتها 10 دقائق';
+
+  @override
+  String get coachAskWeek => 'ماذا أفعل بعد حصصي الأخيرة؟';
+
+  @override
+  String get coachAskSquat => 'كيف أؤدي القرفصاء بشكل صحيح؟';
+
+  @override
+  String get coachAskFood => 'ماذا آكل قبل التمرين؟';
+
+  @override
+  String get coachHint => 'اكتب سؤالك';
+
+  @override
+  String get coachSend => 'إرسال';
+
+  @override
+  String get coachThinking => 'المدرب يفكّر…';
+
+  @override
+  String get coachDisclaimer =>
+      'قد يخطئ الذكاء الاصطناعي. هذه ليست نصيحة طبية.';
+
+  @override
+  String get coachErrorOffline => 'لا يوجد اتصال بالإنترنت.';
+
+  @override
+  String get coachErrorTimeout => 'يستغرق المدرب وقتًا طويلًا للرد.';
+
+  @override
+  String get coachErrorBusy => 'المدرب مشغول جدًا. حاول بعد دقيقة.';
+
+  @override
+  String get coachErrorNotConfigured => 'المدرب غير مفعّل على هذا الجهاز بعد.';
+
+  @override
+  String get coachErrorRefused =>
+      'لا يستطيع المدرب الرد على هذه الرسالة. أعد صياغتها.';
+
+  @override
+  String get coachErrorUnavailable => 'المدرب غير متاح حاليًا.';
+
+  @override
   String get appTagline => 'تدرّب · تابع · أنجز';
 
   @override
@@ -67,10 +144,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorExerciseNotFound => 'هذا التمرين غير موجود.';
 
   @override
-  String get loginTitle => 'مرحبًا بعودتك!';
+  String get loginTitle => 'كل مجهود له قيمة';
 
   @override
-  String get loginSubtitle => 'سجّل الدخول للمتابعة';
+  String get loginSubtitle => 'سجّل الدخول لمواصلة تمارينك';
 
   @override
   String get loginButton => 'تسجيل الدخول';
@@ -225,6 +302,36 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get detailsMuscles => 'العضلات المستهدفة';
+
+  @override
+  String get demoCorrect => 'الأداء الصحيح';
+
+  @override
+  String get demoMistake => 'الخطأ';
+
+  @override
+  String get demoPlay => 'تشغيل العرض';
+
+  @override
+  String get demoPause => 'إيقاف مؤقت';
+
+  @override
+  String get demoLabel => 'عرض متحرك للتمرين';
+
+  @override
+  String get guideMistake => 'تجنّب';
+
+  @override
+  String get guideBreath => 'التنفس';
+
+  @override
+  String get guideAdapt => 'حسب مستواك';
+
+  @override
+  String get guideEasier => 'أسهل';
+
+  @override
+  String get guideHarder => 'أصعب';
 
   @override
   String get detailsHowTo => 'طريقة الأداء';
@@ -568,6 +675,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorLoadNotifications => 'تعذّر تحميل الإشعارات.';
 
   @override
+  String get adLabel => 'إعلان';
+
+  @override
+  String get voiceTurnOn => 'تشغيل الإرشاد الصوتي';
+
+  @override
+  String get voiceTurnOff => 'إيقاف الإرشاد الصوتي';
+
+  @override
+  String get voiceUnavailable =>
+      'الإرشاد الصوتي غير متاح. ثبّت الصوت من إعدادات الهاتف، قسم تحويل النص إلى كلام.';
+
+  @override
+  String get voiceFinished => 'انتهت الحصة. أحسنت!';
+
+  @override
   String get actionChoose => 'اختيار';
 
   @override
@@ -840,6 +963,187 @@ class AppLocalizationsAr extends AppLocalizations {
       'مرّر ذراعك أمام صدرك وثبّتها بالأخرى. أبقِ كتفك منخفضًا ثم بدّل الجانب.';
 
   @override
+  String get guidePushUpsSteps =>
+      'ضع يديك أوسع قليلًا من كتفيك وجسمك مستقيم.\nاثنِ مرفقيك وأنزل صدرك قرب الأرض.\nادفع بيديك حتى تستقيم ذراعاك.';
+
+  @override
+  String get guidePushUpsMistake => 'ترك الحوض يهبط وتقوّس أسفل الظهر.';
+
+  @override
+  String get guidePushUpsEasier => 'ضع ركبتيك على الأرض أو ادفع مقابل الحائط.';
+
+  @override
+  String get guidePushUpsHarder => 'انزل في ثلاث ثوانٍ أو ارفع قدميك.';
+
+  @override
+  String get guidePushUpsBreath => 'خذ شهيقًا عند النزول وازفر عند الدفع.';
+
+  @override
+  String get guideSquatsSteps =>
+      'قف وقدماك بعرض كتفيك وظهرك مستقيم.\nادفع وركيك إلى الخلف واثنِ ركبتيك.\nاصعد بالضغط على كعبيك.';
+
+  @override
+  String get guideSquatsMistake => 'رفع الكعبين وتقويس الظهر.';
+
+  @override
+  String get guideSquatsEasier => 'اجلس على كرسي ثم انهض.';
+
+  @override
+  String get guideSquatsHarder => 'اثبت ثانيتين في الأسفل قبل الصعود.';
+
+  @override
+  String get guideSquatsBreath => 'خذ شهيقًا عند النزول وازفر عند الصعود.';
+
+  @override
+  String get guidePlankSteps =>
+      'ضع ساعديك على الأرض ومرفقيك تحت كتفيك.\nارفع ركبتيك واجعل جسمك كله مستقيمًا.\nشدّ بطنك واثبت في الوضعية.';
+
+  @override
+  String get guidePlankMistake => 'رفع الوركين كثيرًا أو تركهما يهبطان.';
+
+  @override
+  String get guidePlankEasier => 'أبقِ ركبتيك على الأرض.';
+
+  @override
+  String get guidePlankHarder => 'ارفع قدمًا بضعة سنتيمترات ثم الأخرى.';
+
+  @override
+  String get guidePlankBreath => 'تنفّس ببطء ولا تحبس نفسك.';
+
+  @override
+  String get guideLungesSteps =>
+      'قف وصدرك مرفوع وانظر أمامك.\nتقدّم خطوة واسعة واثنِ ركبتيك.\nادفع بالقدم الأمامية للعودة ثم بدّل الساق.';
+
+  @override
+  String get guideLungesMistake => 'إمالة الجذع إلى الأمام ورفع الكعب الأمامي.';
+
+  @override
+  String get guideLungesEasier => 'استند إلى حائط وانزل أقل.';
+
+  @override
+  String get guideLungesHarder => 'واصل المشي من خطوة إلى أخرى دون الرجوع.';
+
+  @override
+  String get guideLungesBreath => 'خذ شهيقًا عند النزول وازفر عند العودة.';
+
+  @override
+  String get guideJumpingJacksSteps =>
+      'قف وقدماك متلاصقتان وذراعاك بجانبك.\nاقفز مع إبعاد القدمين ورفع الذراعين.\nاقفز مجددًا للعودة إلى البداية.';
+
+  @override
+  String get guideJumpingJacksMistake =>
+      'رفع الذراعين نصف المسافة والهبوط بثقل.';
+
+  @override
+  String get guideJumpingJacksEasier => 'أبعد قدمًا تلو الأخرى دون قفز.';
+
+  @override
+  String get guideJumpingJacksHarder => 'زد السرعة أو اثنِ ركبتيك أكثر.';
+
+  @override
+  String get guideJumpingJacksBreath => 'تنفّس بانتظام مع إيقاع القفز.';
+
+  @override
+  String get guideHighKneesSteps =>
+      'قف وصدرك مرفوع وبطنك مشدود.\nارفع ركبة إلى مستوى الورك.\nبدّل الساقين بإيقاع مع تحريك الذراعين.';
+
+  @override
+  String get guideHighKneesMistake =>
+      'الميل إلى الخلف ورفع الركبتين قليلًا فقط.';
+
+  @override
+  String get guideHighKneesEasier => 'امشِ في مكانك مع رفع الركبتين.';
+
+  @override
+  String get guideHighKneesHarder => 'أسرع عشر ثوانٍ ثم خفّف السرعة.';
+
+  @override
+  String get guideHighKneesBreath => 'تنفّس بأنفاس قصيرة ومتكررة دون حبسها.';
+
+  @override
+  String get guideBurpeesSteps =>
+      'انزل إلى القرفصاء وضع يديك على الأرض.\nادفع قدميك إلى الخلف ثم أعدهما.\nانهض واقفز وذراعاك إلى الأعلى.';
+
+  @override
+  String get guideBurpeesMistake => 'ترك الحوض يهبط عند دفع القدمين إلى الخلف.';
+
+  @override
+  String get guideBurpeesEasier => 'أرجع قدمًا تلو الأخرى ودون قفز.';
+
+  @override
+  String get guideBurpeesHarder => 'أضف تمرين ضغط قبل إعادة القدمين.';
+
+  @override
+  String get guideBurpeesBreath => 'خذ شهيقًا عند النزول وازفر عند القفز.';
+
+  @override
+  String get guideChildsPoseSteps =>
+      'اجثُ واجلس على كعبيك.\nانحنِ ومدّ ذراعيك أمامك.\nأنزل جبهتك وأرخِ ظهرك.';
+
+  @override
+  String get guideChildsPoseMistake => 'رفع الوركين عن الكعبين وشدّ الكتفين.';
+
+  @override
+  String get guideChildsPoseEasier => 'ضع وسادة تحت الوركين أو الجبهة.';
+
+  @override
+  String get guideChildsPoseHarder => 'حرّك يديك إلى جانب ثم إلى الآخر.';
+
+  @override
+  String get guideChildsPoseBreath => 'تنفّس ببطء وعمق.';
+
+  @override
+  String get guideDownwardDogSteps =>
+      'ارتكز على يديك وركبتيك ويداك أمام كتفيك.\nارفع وركيك ومدّ ظهرك.\nقرّب كعبيك من الأرض دون إجبار.';
+
+  @override
+  String get guideDownwardDogMistake => 'تقويس الظهر والنظر إلى الأمام.';
+
+  @override
+  String get guideDownwardDogEasier => 'أبقِ ركبتيك مثنيتين وكعبيك مرفوعين.';
+
+  @override
+  String get guideDownwardDogHarder => 'ارفع ساقًا ممدودة ثم الأخرى.';
+
+  @override
+  String get guideDownwardDogBreath => 'تنفّس ببطء من الأنف.';
+
+  @override
+  String get guideHamstringStretchSteps =>
+      'اجلس بساق ممدودة والأخرى مثنية.\nأمِل جذعك إلى الأمام وظهرك ممدود.\nاثبت دون اهتزاز ثم بدّل الساق.';
+
+  @override
+  String get guideHamstringStretchMistake => 'تقويس الظهر للوصول إلى القدمين.';
+
+  @override
+  String get guideHamstringStretchEasier =>
+      'اثنِ ركبتك قليلًا أو لفّ منشفة حول قدمك.';
+
+  @override
+  String get guideHamstringStretchHarder => 'انحنِ أكثر قليلًا مع كل زفير.';
+
+  @override
+  String get guideHamstringStretchBreath => 'ازفر بهدوء عند الانحناء.';
+
+  @override
+  String get guideShoulderStretchSteps =>
+      'قف ومرّر ذراعًا أمام صدرك.\nقرّبها بالذراع الأخرى واثبت.\nأرخِ ثم بدّل الجانب.';
+
+  @override
+  String get guideShoulderStretchMistake => 'رفع الكتفين نحو الأذنين.';
+
+  @override
+  String get guideShoulderStretchEasier =>
+      'اسحب بلطف أكثر أو أبقِ مرفقك مثنيًا.';
+
+  @override
+  String get guideShoulderStretchHarder =>
+      'اثبت خمس عشرة ثانية إضافية لكل جانب.';
+
+  @override
+  String get guideShoulderStretchBreath => 'تنفّس بهدوء وأرخِ كتفيك.';
+
+  @override
   String unitCm(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -1042,6 +1346,44 @@ class AppLocalizationsAr extends AppLocalizations {
     final String caloriesString = caloriesNumberFormat.format(calories);
 
     return '$title · $duration · $caloriesString سعرة';
+  }
+
+  @override
+  String voiceRest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'راحة، $count ثانية.',
+      few: 'راحة، $count ثوانٍ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voiceNext(String name) {
+    return 'التمرين التالي: $name.';
+  }
+
+  @override
+  String voiceHold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اثبت $count ثانية.',
+      few: 'اثبت $count ثوانٍ.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voiceReps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'هيا بنا: $count تكرارًا.',
+      few: 'هيا بنا: $count تكرارات.',
+    );
+    return '$_temp0';
   }
 
   @override

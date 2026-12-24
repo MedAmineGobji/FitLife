@@ -97,6 +97,22 @@ void main() {
     expect(request.headers['User-Agent'], contains('FitLife'));
   });
 
+  test('marques lisibles', () {
+    String? brand(Object? value) => Food.fromOpenFoodFacts(
+      {
+        'product_name': 'Yaourt',
+        'brands': value,
+        'nutriments': {'energy-kcal_100g': 60},
+      },
+      ['fr'],
+    )!.brand;
+    expect(brand(['xx:carrefour-bio']), 'Carrefour bio');
+    expect(brand('xx:Maison Bordier'), 'Maison Bordier');
+    expect(brand('Coca-Cola, Autre'), 'Coca-Cola');
+    expect(brand('xx:'), isNull);
+    expect(brand(null), isNull);
+  });
+
   test('même recherche : une seule requête', () async {
     final foods = repository((_) async => _json({'hits': []}));
     await foods.search('pomme', 'fr');

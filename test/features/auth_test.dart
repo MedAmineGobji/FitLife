@@ -144,7 +144,12 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Créer un compte'));
     await _settle(tester);
-    await fill(tester, ['Amine G', 'amine@example.com', 'secret12', 'secret12']);
+    await fill(tester, [
+      'Amine G',
+      'amine@example.com',
+      'secret12',
+      'secret12',
+    ]);
     await tester.tap(find.text("S'inscrire"));
     await _settle(tester);
     expect(find.text('Bonjour Amine'), findsOneWidget);

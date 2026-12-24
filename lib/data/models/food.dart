@@ -36,9 +36,21 @@ class Food {
     return Food(
       id: '${json['code'] ?? name}',
       name: name,
-      brand: _text(json['brands'], languages)?.split(',').first.trim(),
+      brand: _brand(_text(json['brands'], languages)),
       kcalPer100g: kcal,
     );
+  }
+
+  /// Le service renvoie parfois un identifiant (`xx:carrefour-bio`) à la place
+  /// du nom de la marque.
+  static String? _brand(String? value) {
+    var brand = value?.split(',').first.trim() ?? '';
+    final prefix = RegExp('^[a-z]{2}:').firstMatch(brand);
+    if (prefix != null) {
+      brand = brand.substring(prefix.end).replaceAll('-', ' ').trim();
+    }
+    if (brand.isEmpty) return null;
+    return brand[0].toUpperCase() + brand.substring(1);
   }
 
   static double? _number(Object? value) => switch (value) {

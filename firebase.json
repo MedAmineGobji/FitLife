@@ -1,10 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
-  "emulators": {
-    "firestore": { "port": 8080 },
-    "ui": { "enabled": false }
-  }
-}
+{"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"},"emulators":{"firestore":{"port":8080},"ui":{"enabled":false}},"flutter":{"platforms":{"android":{"default":{"projectId":"fitlife-ba44d","appId":"1:535883277512:android:f726efebfa563da354f1fd","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"fitlife-ba44d","configurations":{"android":"1:535883277512:android:f726efebfa563da354f1fd","ios":"1:535883277512:ios:cd6624d109da6a2e54f1fd"}}}}}}

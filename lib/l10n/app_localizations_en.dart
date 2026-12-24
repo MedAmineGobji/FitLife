@@ -10,6 +10,86 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get coachTitle => 'AI coach';
+
+  @override
+  String get coachCardHint => 'Ask a question, get a tailored workout';
+
+  @override
+  String get coachNew => 'New conversation';
+
+  @override
+  String get coachWelcome =>
+      'Your coach answers your questions and suggests workouts.';
+
+  @override
+  String get coachPrivacySent =>
+      'Sent to Google (Gemini): your messages, your workouts from the last 14 days and your goal progress.';
+
+  @override
+  String get coachPrivacyKept =>
+      'Never added by FitLife: your name, email, height and weight.';
+
+  @override
+  String get coachPrivacyAdvice =>
+      'Don\'t write anything personal or confidential: Google may use messages to improve its services.';
+
+  @override
+  String get coachNotDoctor =>
+      'The coach can make mistakes and doesn\'t replace a health professional.';
+
+  @override
+  String get coachAccept => 'Accept and start';
+
+  @override
+  String get coachEmptyTitle => 'What would you like to know?';
+
+  @override
+  String get coachAskShort => 'Suggest a 10-minute workout';
+
+  @override
+  String get coachAskWeek => 'What should I do after my recent workouts?';
+
+  @override
+  String get coachAskSquat => 'How do I do a proper squat?';
+
+  @override
+  String get coachAskFood => 'What should I eat before a workout?';
+
+  @override
+  String get coachHint => 'Type your question';
+
+  @override
+  String get coachSend => 'Send';
+
+  @override
+  String get coachThinking => 'The coach is thinking…';
+
+  @override
+  String get coachDisclaimer =>
+      'AI can make mistakes. This is not medical advice.';
+
+  @override
+  String get coachErrorOffline => 'No internet connection.';
+
+  @override
+  String get coachErrorTimeout => 'The coach is taking too long to answer.';
+
+  @override
+  String get coachErrorBusy => 'The coach is very busy. Try again in a minute.';
+
+  @override
+  String get coachErrorNotConfigured =>
+      'The coach isn\'t enabled on this device yet.';
+
+  @override
+  String get coachErrorRefused =>
+      'The coach can\'t answer this message. Try rephrasing it.';
+
+  @override
+  String get coachErrorUnavailable => 'The coach is unavailable right now.';
+
+  @override
   String get appTagline => 'Train · Track · Achieve';
 
   @override
@@ -68,10 +148,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorExerciseNotFound => 'This exercise can\'t be found.';
 
   @override
-  String get loginTitle => 'Welcome back!';
+  String get loginTitle => 'Every effort counts';
 
   @override
-  String get loginSubtitle => 'Sign in to continue';
+  String get loginSubtitle => 'Sign in to get back to training';
 
   @override
   String get loginButton => 'Sign in';
@@ -226,6 +306,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailsMuscles => 'Target muscles';
+
+  @override
+  String get demoCorrect => 'Correct';
+
+  @override
+  String get demoMistake => 'Mistake';
+
+  @override
+  String get demoPlay => 'Play the demonstration';
+
+  @override
+  String get demoPause => 'Pause';
+
+  @override
+  String get demoLabel => 'Animated demonstration of the exercise';
+
+  @override
+  String get guideMistake => 'Avoid this';
+
+  @override
+  String get guideBreath => 'Breathing';
+
+  @override
+  String get guideAdapt => 'At your level';
+
+  @override
+  String get guideEasier => 'Easier';
+
+  @override
+  String get guideHarder => 'Harder';
 
   @override
   String get detailsHowTo => 'How to do it';
@@ -574,6 +684,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorLoadNotifications => 'Couldn\'t load your notifications.';
 
   @override
+  String get adLabel => 'Advertisement';
+
+  @override
+  String get voiceTurnOn => 'Turn on voice guidance';
+
+  @override
+  String get voiceTurnOff => 'Turn off voice guidance';
+
+  @override
+  String get voiceUnavailable =>
+      'Voice guidance is unavailable. Install the voice in your phone settings, under Text-to-speech.';
+
+  @override
+  String get voiceFinished => 'Workout complete. Well done!';
+
+  @override
   String get actionChoose => 'Choose';
 
   @override
@@ -845,6 +971,216 @@ class AppLocalizationsEn extends AppLocalizations {
       'Bring one arm across your chest and hold it with the other. Keep your shoulder down, then switch sides.';
 
   @override
+  String get guidePushUpsSteps =>
+      'Set your hands slightly wider than your shoulders, body in one line.\nBend your elbows and lower your chest close to the floor.\nPush through your hands until your arms are straight.';
+
+  @override
+  String get guidePushUpsMistake =>
+      'Letting your hips sag and your lower back arch.';
+
+  @override
+  String get guidePushUpsEasier =>
+      'Rest your knees on the floor, or push against a wall.';
+
+  @override
+  String get guidePushUpsHarder =>
+      'Take three seconds to go down, or raise your feet.';
+
+  @override
+  String get guidePushUpsBreath =>
+      'Breathe in on the way down, out as you push.';
+
+  @override
+  String get guideSquatsSteps =>
+      'Stand tall with your feet shoulder-width apart.\nPush your hips back and bend your knees.\nStand up by pressing through your heels.';
+
+  @override
+  String get guideSquatsMistake => 'Lifting your heels and rounding your back.';
+
+  @override
+  String get guideSquatsEasier => 'Sit down on a chair, then stand back up.';
+
+  @override
+  String get guideSquatsHarder =>
+      'Hold for two seconds at the bottom before standing up.';
+
+  @override
+  String get guideSquatsBreath =>
+      'Breathe in on the way down, out on the way up.';
+
+  @override
+  String get guidePlankSteps =>
+      'Place your forearms on the floor, elbows under your shoulders.\nLift your knees and bring your whole body into line.\nBrace your stomach and hold.';
+
+  @override
+  String get guidePlankMistake =>
+      'Raising your hips too high, or letting them drop.';
+
+  @override
+  String get guidePlankEasier => 'Keep your knees on the floor.';
+
+  @override
+  String get guidePlankHarder =>
+      'Lift one foot a few centimetres, then the other.';
+
+  @override
+  String get guidePlankBreath => 'Breathe slowly and never hold your breath.';
+
+  @override
+  String get guideLungesSteps =>
+      'Stand tall and look straight ahead.\nTake a long step forward and bend both knees.\nPush off your front foot to come back, then switch legs.';
+
+  @override
+  String get guideLungesMistake =>
+      'Leaning forward and lifting your front heel.';
+
+  @override
+  String get guideLungesEasier =>
+      'Hold on to a wall and do not go down as far.';
+
+  @override
+  String get guideLungesHarder => 'Walk forward from one lunge to the next.';
+
+  @override
+  String get guideLungesBreath =>
+      'Breathe in on the way down, out as you come back.';
+
+  @override
+  String get guideJumpingJacksSteps =>
+      'Stand with your feet together, arms by your sides.\nJump your feet apart and raise your arms.\nJump again to return to the start.';
+
+  @override
+  String get guideJumpingJacksMistake =>
+      'Raising your arms only halfway and landing heavily.';
+
+  @override
+  String get guideJumpingJacksEasier =>
+      'Step out one foot at a time, without jumping.';
+
+  @override
+  String get guideJumpingJacksHarder => 'Speed up, or bend your knees more.';
+
+  @override
+  String get guideJumpingJacksBreath =>
+      'Breathe steadily, in time with your jumps.';
+
+  @override
+  String get guideHighKneesSteps =>
+      'Stand tall and brace your stomach.\nLift one knee to hip height.\nSwitch legs in rhythm, moving your arms too.';
+
+  @override
+  String get guideHighKneesMistake =>
+      'Leaning back and barely lifting your knees.';
+
+  @override
+  String get guideHighKneesEasier => 'March on the spot, lifting your knees.';
+
+  @override
+  String get guideHighKneesHarder =>
+      'Go faster for ten seconds, then slow down.';
+
+  @override
+  String get guideHighKneesBreath =>
+      'Take short, quick breaths and never hold them.';
+
+  @override
+  String get guideBurpeesSteps =>
+      'Squat down and put your hands on the floor.\nKick your feet back, then bring them in again.\nStand up and jump with your arms overhead.';
+
+  @override
+  String get guideBurpeesMistake =>
+      'Letting your hips sag when your feet go back.';
+
+  @override
+  String get guideBurpeesEasier =>
+      'Step back one foot at a time and skip the jump.';
+
+  @override
+  String get guideBurpeesHarder =>
+      'Add a push-up before bringing your feet in.';
+
+  @override
+  String get guideBurpeesBreath =>
+      'Breathe in on the way down, out as you jump.';
+
+  @override
+  String get guideChildsPoseSteps =>
+      'Kneel and sit back on your heels.\nFold forward and stretch your arms in front of you.\nRest your forehead down and relax your back.';
+
+  @override
+  String get guideChildsPoseMistake =>
+      'Lifting your hips off your heels and tensing your shoulders.';
+
+  @override
+  String get guideChildsPoseEasier =>
+      'Slide a cushion under your hips or forehead.';
+
+  @override
+  String get guideChildsPoseHarder =>
+      'Walk your hands to one side, then the other.';
+
+  @override
+  String get guideChildsPoseBreath => 'Take slow, deep breaths.';
+
+  @override
+  String get guideDownwardDogSteps =>
+      'Start on all fours, hands just in front of your shoulders.\nLift your hips and lengthen your back.\nBring your heels towards the floor without forcing.';
+
+  @override
+  String get guideDownwardDogMistake => 'Rounding your back and looking ahead.';
+
+  @override
+  String get guideDownwardDogEasier =>
+      'Keep your knees bent and your heels up.';
+
+  @override
+  String get guideDownwardDogHarder =>
+      'Raise one straight leg, then the other.';
+
+  @override
+  String get guideDownwardDogBreath => 'Breathe slowly through your nose.';
+
+  @override
+  String get guideHamstringStretchSteps =>
+      'Sit with one leg straight and the other bent.\nLean forward from your hips, keeping your back long.\nHold without bouncing, then switch legs.';
+
+  @override
+  String get guideHamstringStretchMistake =>
+      'Rounding your back to reach your toes.';
+
+  @override
+  String get guideHamstringStretchEasier =>
+      'Bend your knee a little, or loop a towel around your foot.';
+
+  @override
+  String get guideHamstringStretchHarder =>
+      'Lean in slightly further with each breath out.';
+
+  @override
+  String get guideHamstringStretchBreath =>
+      'Breathe out gently as you lean forward.';
+
+  @override
+  String get guideShoulderStretchSteps =>
+      'Stand and bring one arm across your chest.\nDraw it closer with your other arm and hold.\nRelease, then switch sides.';
+
+  @override
+  String get guideShoulderStretchMistake =>
+      'Raising your shoulders towards your ears.';
+
+  @override
+  String get guideShoulderStretchEasier =>
+      'Pull more gently, or keep your elbow bent.';
+
+  @override
+  String get guideShoulderStretchHarder =>
+      'Hold for fifteen more seconds on each side.';
+
+  @override
+  String get guideShoulderStretchBreath =>
+      'Breathe calmly and let your shoulders drop.';
+
+  @override
   String unitCm(double value) {
     final intl.NumberFormat valueNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -1041,6 +1377,44 @@ class AppLocalizationsEn extends AppLocalizations {
     final String caloriesString = caloriesNumberFormat.format(calories);
 
     return '$title · $duration · $caloriesString kcal';
+  }
+
+  @override
+  String voiceRest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Rest, $count seconds.',
+      one: 'Rest, $count second.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voiceNext(String name) {
+    return 'Next exercise: $name.';
+  }
+
+  @override
+  String voiceHold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hold for $count seconds.',
+      one: 'Hold for $count second.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voiceReps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Let\'s go: $count reps.',
+      one: 'Let\'s go: $count rep.',
+    );
+    return '$_temp0';
   }
 
   @override
