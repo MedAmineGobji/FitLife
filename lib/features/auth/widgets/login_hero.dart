@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../workouts/demo/demo_figure.dart';
-import '../../workouts/demo/exercise_demos.dart';
+import 'runner_painter.dart';
 
-/// Bandeau de l'écran de connexion : marque, accroche et personnage qui
-/// saute. Même fond que les démonstrations, dans les deux thèmes.
+/// Bandeau de l'écran de connexion : marque, accroche et coureur.
+/// Même fond que les démonstrations, dans les deux thèmes.
 class LoginHero extends StatelessWidget {
   const LoginHero({super.key});
 
@@ -51,7 +51,7 @@ class LoginHero extends StatelessWidget {
             const Expanded(
               flex: 2,
               child: ExcludeSemantics(
-                child: SizedBox(height: 170, child: _Athlete()),
+                child: SizedBox(height: 170, child: _Runner()),
               ),
             ),
           ],
@@ -96,27 +96,29 @@ class _Brand extends StatelessWidget {
   }
 }
 
-/// Fait deux jumping jacks à l'ouverture, puis reste bras levés.
-class _Athlete extends StatelessWidget {
-  const _Athlete();
-
-  /// Fin du deuxième saut dans la démonstration, en secondes.
-  static const _armsUp = 2.5;
+/// Arrive en courant à l'ouverture, puis reste en place.
+class _Runner extends StatelessWidget {
+  const _Runner();
 
   @override
   Widget build(BuildContext context) {
-    final demo = exerciseDemos['jumping_jacks']!;
+    final isMirrored = Directionality.of(context) == TextDirection.rtl;
     return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: _armsUp),
+      tween: Tween(begin: 0, end: 1),
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
-          : const Duration(milliseconds: 2500),
-      builder: (_, time, _) => DemoFigure(
-        demo: demo,
-        motion: demo.correct,
-        time: time,
-        isTight: true,
-        showGround: false,
+          : const Duration(milliseconds: 700),
+      curve: Curves.easeOutCubic,
+      builder: (_, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset((isMirrored ? 48 : -48) * (1 - value), 0),
+          child: child,
+        ),
+      ),
+      child: CustomPaint(
+        size: Size.infinite,
+        painter: RunnerPainter(isMirrored: isMirrored),
       ),
     );
   }
