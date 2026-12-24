@@ -103,7 +103,8 @@ La fiche de chaque exercice montre un personnage animé : bon geste ou erreur co
 |---|---|
 | `pose.dart` | Une pose, le calcul des coudes et genoux, le passage d'une pose à l'autre |
 | `exercise_demos.dart` | Les poses des 11 exercices, bon geste et erreur |
-| `figure_painter.dart` | Le dessin (`CustomPainter`) |
+| `figure_painter.dart` | Le dessin de l'athlète (`CustomPainter`), de profil et de face |
+| `athlete_shapes.dart` | Tête, baskets et membres, communs avec l'écran de connexion |
 | `demo_figure.dart` | Le personnage pendant la séance, et la vignette des listes |
 | `exercise_guides.dart` | Les conseils traduits |
 | `exercise_demo_view.dart` | L'affichage et les boutons |
@@ -140,7 +141,7 @@ L'utilisateur pose une question en français, anglais ou arabe. Le coach répond
 
 #### Activer le coach
 
-1. Console Firebase > AI Services > AI Logic > Commencer, puis choisir **Gemini Developer API**.
+1. Console Firebase > AI Services > AI Logic > Commencer, puis choisir **Gemini Developer API** (déjà fait pour `fitlife-ba44d`). Si la page reste bloquée, la recharger et recommencer. L'activation prend quelques minutes.
 2. Sur chaque PC, lancer `activer_coach_ia.cmd` : il crée `app_check.json`, un jeton de développement qui ne doit pas être partagé, et le copie.
 3. Console > Security > App Check > Apps > FitLife Android > menu > **Manage debug tokens** : coller ce jeton.
 4. Lancer `flutter run --release --dart-define-from-file=app_check.json`.

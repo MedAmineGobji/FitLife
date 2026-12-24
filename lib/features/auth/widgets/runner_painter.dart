@@ -3,11 +3,11 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../workouts/demo/athlete_shapes.dart';
 
 /// Coureur de l'écran de connexion, dessiné sur une grille de 220 × 240.
 ///
-/// Illustration propre à cet écran, sans lien avec le personnage articulé des
-/// démonstrations.
+/// Même athlète que les démonstrations d'exercices, dans une pose fixe.
 class RunnerPainter extends CustomPainter {
   const RunnerPainter({required this.isMirrored});
 
@@ -56,7 +56,7 @@ class RunnerPainter extends CustomPainter {
       (62, 190, 7.4),
       (48, 208, 4.2),
     ]);
-    _shoe(
+    AthleteShapes.shoe(
       canvas,
       const Offset(45, 212),
       angle: 0.95,
@@ -77,7 +77,7 @@ class RunnerPainter extends CustomPainter {
       (147, 162, 8.6),
       (141, 186, 4.4),
     ]);
-    _shoe(
+    AthleteShapes.shoe(
       canvas,
       const Offset(141, 192),
       angle: -0.12,
@@ -90,7 +90,7 @@ class RunnerPainter extends CustomPainter {
       (136, 140, 10.8),
     ]);
     // Bande du short.
-    _fill(
+    AthleteShapes.fill(
       canvas,
       _top,
       Path()
@@ -103,7 +103,7 @@ class RunnerPainter extends CustomPainter {
 
   void _body(Canvas canvas) {
     _limb(canvas, _skinShade, [(121, 62, 7), (126, 48, 6.2)]);
-    _fill(
+    AthleteShapes.fill(
       canvas,
       _top,
       Path()
@@ -116,7 +116,7 @@ class RunnerPainter extends CustomPainter {
         ..cubicTo(97, 74, 100, 64, 108, 60),
     );
     // Ombre du dos.
-    _fill(
+    AthleteShapes.fill(
       canvas,
       _topShade,
       Path()
@@ -130,46 +130,11 @@ class RunnerPainter extends CustomPainter {
   }
 
   void _head(Canvas canvas) {
-    _fill(
-      canvas,
-      _skin,
-      Path()
-        ..moveTo(119, 32)
-        ..cubicTo(119, 22, 128, 17, 136, 19)
-        ..cubicTo(144, 21, 146, 28, 145.5, 33)
-        ..lineTo(149, 38)
-        ..cubicTo(149, 40, 146, 40, 146, 40)
-        ..cubicTo(146, 46, 144, 50, 139, 51)
-        ..cubicTo(132, 52, 126, 49, 122, 44)
-        ..cubicTo(120, 40, 119, 36, 119, 32),
-    );
-    // Cheveux.
-    _fill(
-      canvas,
-      AppColors.athleteHair,
-      Path()
-        ..moveTo(146, 27)
-        ..cubicTo(141, 29, 135, 28, 132, 31)
-        ..cubicTo(131, 35, 130, 37, 128, 38)
-        ..cubicTo(126, 42, 124, 44, 121, 44)
-        ..cubicTo(114, 38, 114, 24, 122, 17)
-        ..cubicTo(130, 10, 144, 13, 146, 27),
-    );
-    // Bandeau.
-    _fill(
-      canvas,
-      _top,
-      Path()
-        ..moveTo(116.5, 27)
-        ..lineTo(117.5, 23)
-        ..lineTo(146, 25)
-        ..lineTo(146, 28.5),
-    );
-    canvas.drawCircle(
-      const Offset(128.5, 37.5),
-      2.8,
-      Paint()..color = _skinShade,
-    );
+    canvas
+      ..save()
+      ..translate(132, 33);
+    AthleteShapes.headSide(canvas, _top);
+    canvas.restore();
   }
 
   void _nearArm(Canvas canvas) {
@@ -177,7 +142,7 @@ class RunnerPainter extends CustomPainter {
     _limb(canvas, _skin, [(82, 91, 6.4), (86, 103, 6.6), (97, 118, 4)]);
     _limb(canvas, _skin, [(99, 120, 5.2), (102, 123, 4.8)]);
     // Manche.
-    _fill(
+    AthleteShapes.fill(
       canvas,
       _top,
       Path()
@@ -188,70 +153,10 @@ class RunnerPainter extends CustomPainter {
     );
   }
 
-  void _shoe(
-    Canvas canvas,
-    Offset ankle, {
-    required double angle,
-    required Color upper,
-    required Color sole,
-  }) {
-    canvas.save();
-    canvas.translate(ankle.dx, ankle.dy);
-    canvas.rotate(angle);
-    _fill(
-      canvas,
-      upper,
-      Path()
-        ..moveTo(-8, -7)
-        ..lineTo(-2, -9)
-        ..cubicTo(5, -8, 8, -2, 18, -1)
-        ..cubicTo(23, 0, 23, 5, 22, 6)
-        ..lineTo(-8, 6)
-        ..cubicTo(-10, 2, -9, -3, -8, -7),
-    );
-    _fill(
-      canvas,
-      sole,
-      Path()
-        ..moveTo(-9, 5)
-        ..lineTo(22.5, 5)
-        ..cubicTo(23, 9, 21, 9, 19, 9)
-        ..lineTo(-7, 9)
-        ..cubicTo(-9, 9, -9.5, 7, -9, 5),
-    );
-    canvas.restore();
-  }
-
-  /// Membre qui s'affine : cercles (x, y, rayon) reliés par leurs tangentes.
-  void _limb(Canvas canvas, Color color, List<(double, double, double)> dots) {
-    for (var i = 1; i < dots.length; i++) {
-      final (x1, y1, r1) = dots[i - 1];
-      final (x2, y2, r2) = dots[i];
-      final line = Offset(x2 - x1, y2 - y1);
-      final direction = line.direction;
-      final spread = math.acos(((r1 - r2) / line.distance).clamp(-1.0, 1.0));
-      _fill(
-        canvas,
-        color,
-        Path()
-          ..arcTo(
-            Rect.fromCircle(center: Offset(x1, y1), radius: r1),
-            direction + spread,
-            2 * (math.pi - spread),
-            true,
-          )
-          ..arcTo(
-            Rect.fromCircle(center: Offset(x2, y2), radius: r2),
-            direction - spread,
-            2 * spread,
-            false,
-          ),
-      );
-    }
-  }
-
-  void _fill(Canvas canvas, Color color, Path path) =>
-      canvas.drawPath(path..close(), Paint()..color = color);
+  void _limb(Canvas canvas, Color color, List<(double, double, double)> dots) =>
+      AthleteShapes.limb(canvas, color, [
+        for (final (x, y, radius) in dots) (Offset(x, y), radius),
+      ]);
 
   @override
   bool shouldRepaint(RunnerPainter oldDelegate) =>
